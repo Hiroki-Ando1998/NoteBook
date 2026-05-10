@@ -548,16 +548,654 @@ X_i^T\beta
 という平均モデルが適切であれば、OLS推定量は一致性を持つ。
 
 
-
-
-
-
-
-
-
 % ==================================================
 % Part 3
 % ==================================================
+\subsection{平均因果項のセミパラメトリック推測}
+
+\textbf{サンドイッチ分散量}は修正ポアソン回帰のようなセミパラメトリックな方法で、平均構造は正しく指定されているが分散構造が誤指定されている場合に、推定量の分散を正確に推定するための方法である。   
+
+独立な観測
+\[
+O_i=(Y_i,X_i), \qquad i=1,\dots,n
+\]
+を考える。推定方程式
+\[
+\sum_{i=1}^n U_i(\beta)=0
+\]
+によって推定量
+\[
+\hat{\beta}
+\]
+を得る。
+
+M-estimation theory より、
+\[
+\sqrt{n}(\hat{\beta}-\beta_0)
+\]
+は漸近的に正規分布へ収束し、その分散は
+
+\[
+\mathrm{Var}(\hat{\beta})
+\simeq
+A^{-1}BA^{-1}
+\]
+で与えられる。これをサンドイッチ分散量という。
+
+ここで
+
+\[
+A
+=
+- E\left[
+\frac{\partial U_i(\beta_0)}
+{\partial \beta^\top}
+\right]
+\]
+
+を bread 行列、
+
+\[
+B
+=
+E\left[
+U_i(\beta_0)
+U_i(\beta_0)^\top
+\right]
+\]
+
+を meat 行列という。
+
+標本版では
+
+\[
+\hat{A}
+=
+-\frac1n
+\sum_{i=1}^n
+\frac{\partial U_i(\hat{\beta})}
+{\partial \beta^\top}
+\]
+
+\[
+\hat{B}
+=
+\frac1n
+\sum_{i=1}^n
+U_i(\hat{\beta})
+U_i(\hat{\beta})^\top
+\]
+
+として、
+
+\[
+\widehat{\mathrm{Var}}(\hat{\beta})
+=
+\frac1n
+\hat{A}^{-1}
+\hat{B}
+\hat{A}^{-1}
+\]
+
+を用いる。
+
+一般化線形モデル(GLM)では
+\[
+\mu_i
+=
+E(Y_i|X_i)
+\]
+
+とし、リンク関数
+\[
+g(\mu_i)=X_i^\top \beta
+\]
+を考える。尤度スコアは一般に
+
+\[
+U_i(\beta)
+=
+X_i
+\frac{Y_i-\mu_i}
+{\mathrm{Var}(Y_i)}
+\frac{\partial \mu_i}
+{\partial \eta_i}
+\]
+
+で与えられる。
+
+\[
+\eta_i=X_i^\top \beta
+\]
+
+である。
+
+\textbf{(具体例)} 修正ポアソン回帰
+
+二値アウトカム
+\[
+Y_i \in \{0,1\}
+\]
+に対して、relative risk を直接推定したいとする。修正ポアソン回帰では
+
+\[
+Y_i \sim \text{Poisson}(\mu_i)
+\]
+
+を仮定して
+
+\[
+\log(\mu_i)=X_i^\top\beta
+\]
+
+を当てはめる。
+
+ただし実際には$Y_i$は Bernoulli 分布なので、ポアソン分布仮定は誤っている。そのため通常のポアソン分散は不正確になる。
+そこで robust sandwich variance を用いる。
+修正ポアソン回帰のスコア関数では
+\[
+\mu_i=\exp(X_i^\top\beta)
+\]
+であり、
+\[
+\frac{\partial \mu_i}{\partial \eta_i}
+=
+\mu_i
+\]
+さらにポアソン分布では
+\[
+\mathrm{Var}(Y_i)=\mu_i
+\]
+
+なので、
+
+\[
+U_i(\beta)
+=
+X_i(Y_i-\mu_i)
+\]
+
+となる。
+
+全体スコアは
+
+\[
+U(\beta)
+=
+\sum_{i=1}^n
+X_i(Y_i-\mu_i)
+\]
+
+である。
+
+\textbf{bread 行列}に関してスコアを微分すると
+\[
+\frac{\partial U_i(\beta)}
+{\partial \beta^\top}
+=
+-
+X_iX_i^\top \mu_i
+\]
+
+したがって
+
+\[
+A
+=
+E(X_iX_i^\top \mu_i)
+\]
+
+標本版は
+
+\[
+\hat{A}
+=
+\frac1n
+\sum_{i=1}^n
+X_iX_i^\top \hat{\mu}_i
+\]
+
+となる。
+
+\textbf{meat 行列}に関して
+\[
+U_i(\beta)=X_i(Y_i-\mu_i)
+\]
+
+なので
+
+\[
+B
+=
+E\left[
+X_iX_i^\top
+(Y_i-\mu_i)^2
+\right]
+\]
+
+標本版では
+
+\[
+\hat{B}
+=
+\frac1n
+\sum_{i=1}^n
+X_iX_i^\top
+(Y_i-\hat{\mu}_i)^2
+\]
+
+となる。
+
+\textbf{最終的なサンドイッチ分散}は
+\[
+\widehat{\mathrm{Var}}(\hat{\beta})
+=
+\frac1n
+\hat{A}^{-1}
+\hat{B}
+\hat{A}^{-1}
+\]
+
+すなわち
+
+\[
+\widehat{\mathrm{Var}}(\hat{\beta})
+=
+\left(
+\sum_{i=1}^n
+X_iX_i^\top \hat{\mu}_i
+\right)^{-1}
+\left(
+\sum_{i=1}^n
+X_iX_i^\top
+(Y_i-\hat{\mu}_i)^2
+\right)
+\left(
+\sum_{i=1}^n
+X_iX_i^\top \hat{\mu}_i
+\right)^{-1}
+\]
+
+である。
+
+\textbf{(具体例)}
+曝露変数
+\[
+A_i \in \{0,1\}
+\]
+のみを説明変数に持つモデルを考える。
+
+\[
+\log(\mu_i)
+=
+\beta_0+\beta_1A_i
+\]
+
+とする。ただし、
+\[
+X_i=
+\begin{pmatrix}
+1\\
+A_i
+\end{pmatrix}
+\]
+である。
+
+例えばデータが
+\[
+\begin{array}{ccc}
+i & A_i & Y_i\\
+1 & 0 & 0\\
+2 & 0 & 1\\
+3 & 1 & 1\\
+4 & 1 & 1
+\end{array}
+\]
+
+だったとする。
+
+群ごとの平均は
+
+\[
+\hat{\mu}_0=\frac12
+\]
+
+\[
+\hat{\mu}_1=1
+\]
+
+である。
+
+したがって
+
+\[
+\hat{\beta}_0=\log(0.5)
+\]
+
+\[
+\hat{\beta}_1=\log(1)-\log(0.5)
+=
+\log(2)
+\]
+
+となる。
+
+relative risk 推定値は
+
+\[
+RR=\exp(\hat{\beta}_1)=2
+\]
+
+である。
+
+次に\textbf{bread の計算}をする。各観測について
+
+\[
+X_iX_i^\top
+=
+\begin{pmatrix}
+1 & A_i\\
+A_i & A_i
+\end{pmatrix}
+\]
+
+なので、
+
+\[
+\sum_i
+X_iX_i^\top \hat{\mu}_i
+=
+\begin{pmatrix}
+3 & 2\\
+2 & 2
+\end{pmatrix}
+\]
+
+となる。
+
+次に\textbf{meat の計算}をする。残差平方は
+\[
+(Y_i-\hat{\mu}_i)^2
+\]
+
+であり、
+
+\[
+\begin{array}{cccc}
+i & Y_i & \hat{\mu}_i & (Y_i-\hat{\mu}_i)^2\\
+1 & 0 & 0.5 & 0.25\\
+2 & 1 & 0.5 & 0.25\\
+3 & 1 & 1 & 0\\
+4 & 1 & 1 & 0
+\end{array}
+\]
+
+したがって
+
+\[
+\sum_i
+X_iX_i^\top
+(Y_i-\hat{\mu}_i)^2
+=
+\begin{pmatrix}
+0.5 & 0\\
+0 & 0
+\end{pmatrix}
+\]
+
+となる。
+
+最終的な\textbf{robust variance}は
+\[
+\widehat{\mathrm{Var}}(\hat{\beta})
+=
+A^{-1}BA^{-1}
+\]
+
+を計算することで robust standard error を得る。
+
+この分散は、
+
+\begin{itemize}
+\item ポアソン分布の分散仮定が誤っていても
+\item 平均モデル
+\[
+E(Y_i|X_i)=\mu_i
+\]
+が正しければ
+\end{itemize}
+
+漸近的一致性を持つ。
+
+% ==================================================
+\textbf{拡張逆確率重み付け推定量(Augmented Inverse Probability Weighting estimator; AIPW)}は、因果推論における代表的な二重ロバスト推定量である。
+AIPWは、
+
+\begin{itemize}
+\item propensity score model
+\item outcome regression model
+\end{itemize}
+
+の両方を用いて推定を行う。最も重要な特徴は、どちらか一方のモデルが正しければ一致性を持つことであり、この性質をdouble robustnessという。
+
+観測データを
+\[
+O_i=(Y_i,A_i,X_i),
+\qquad i=1,\dots,n
+\]
+
+とする。ここで、
+
+\begin{itemize}
+\item $Y_i$: outcome
+\item $A_i \in \{0,1\}$: treatment indicator
+\item $X_i$: 共変量
+\end{itemize}
+
+である。
+
+推定したい causal estimand は
+平均処置効果
+(Average Treatment Effect; ATE)
+
+\[
+\psi
+=
+E(Y^1-Y^0)
+\]
+
+とする。
+
+propensity score を
+
+\[
+e(X_i)
+=
+P(A_i=1|X_i)
+\]
+
+と定義する。
+
+これは、
+「共変量 $X_i$ を持つ個体が treatment を受ける確率」
+を表す。
+
+次に outcome regression model を
+\[
+m_a(X_i)
+=
+E(Y_i|A_i=a,X_i)
+\]
+
+と定義する。つまり、
+
+\[
+m_1(X_i)
+\]
+
+は treatment 群における条件付き平均、
+
+\[
+m_0(X_i)
+\]
+
+は control 群における条件付き平均である。
+
+IPWでは、
+\[
+\frac{A_iY_i}{e(X_i)}
+\]
+
+を用いて
+
+\[
+E(Y^1)
+\]
+
+を推定する。同様に、
+
+\[
+\frac{(1-A_i)Y_i}{1-e(X_i)}
+\]
+
+を用いて
+
+\[
+E(Y^0)
+\]
+
+を推定する。したがってIPW推定量は
+
+\[
+\hat{\psi}_{IPW}
+=
+\frac1n
+\sum_{i=1}^n
+\left[
+\frac{A_iY_i}{e(X_i)}
+-
+\frac{(1-A_i)Y_i}{1-e(X_i)}
+\right]
+\]
+
+となる。しかしIPWは、
+
+\begin{itemize}
+\item propensity score model が misspecified
+\item $e(X_i)$ が 0 や 1 に近い
+\end{itemize}
+
+場合に不安定になりやすい。
+
+AIPWでは、outcome regression を augmentation として追加する。AIPWの推定関数は
+
+\[
+\phi_i
+=
+\left[
+m_1(X_i)
++
+\frac{A_i}{e(X_i)}
+\{Y_i-m_1(X_i)\}
+\right]
+-
+\left[
+m_0(X_i)
++
+\frac{1-A_i}{1-e(X_i)}
+\{Y_i-m_0(X_i)\}
+\right]
+\]
+
+である。したがってAIPW推定量は
+
+\[
+\hat{\psi}_{AIPW}
+=
+\frac1n
+\sum_{i=1}^n
+\phi_i
+\]
+
+となる。
+
+AIPWは\textbf{Regression adjustment}と\textbf{IPW residual correction}という構造を持つ。まず、
+\[
+m_1(X_i)-m_0(X_i)
+\]
+
+は outcome model に基づくATE推定である。
+
+一方、
+
+\[
+Y_i-m_a(X_i)
+\]
+
+は residual であり、
+モデル誤差を表す。
+
+AIPWではこの residual を
+inverse probability weighting によって補正している。
+
+AIPWの重要な性質はdouble robustness である。
+Outcome model が正しい場合
+\[
+m_a(X)
+=
+E(Y|A=a,X)
+\]
+
+が正しければ、
+
+\[
+E[Y-m_a(X)\mid A=a,X]=0
+\]
+
+となる。
+
+したがって augmentation term の期待値がゼロになり、
+
+\[
+E(\phi_i)=E(Y^1-Y^0)
+\]
+
+が成立する。
+
+Propensity score model が正しい場合、つまり
+\[
+e(X)=P(A=1|X)
+\]
+
+が正しければ、
+\[
+E\left[
+\frac{A}{e(X)}Y
+\right]
+=
+E(Y^1)
+\]
+
+が成立する。
+
+このとき、
+outcome model が多少誤っていても、
+augmentation term により bias が補正される。
+
+したがって、
+propensity score model が正しければAIPWは一致性を持つ。
+
+AIPWは、
+両方のモデルが正しい場合、\textbf{semiparametric efficiency bound}を達成する。
+実際、AIPWの推定関数は efficient influence function に一致する。
+
+そのためAIPWは、
+\begin{itemize}
+\item doubly robust
+\item semiparametric efficient
+\end{itemize}
+
+という強力な理論的性質を持つ。
 
 
 
