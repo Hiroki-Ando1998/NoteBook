@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  12 MAY 2026 22:16
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  13 MAY 2026 02:07
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -283,55 +283,55 @@ LaTeX Font Info:    Font shape `JY2/mc/bx/n' in size <14.4> not available
 (Font)              Font shape `JY2/gt/m/n' tried instead on input line 45.
 LaTeX Font Info:    Font shape `JY2/gt/m/n' will be
 (Font)              scaled to size 13.31541pt on input line 45.
-(./1_Introduction.tex
-LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
-(Font)              scaled to size 11.09619pt on input line 8.
-LaTeX Font Info:    Font shape `JY2/mc/m/n' will be
-(Font)              scaled to size 11.09619pt on input line 8.
-LaTeX Font Info:    Font shape `JT2/mc/bx/n' in size <12> not available
-(Font)              Font shape `JT2/gt/m/n' tried instead on input line 8.
-LaTeX Font Info:    Font shape `JT2/gt/m/n' will be
-(Font)              scaled to size 11.09619pt on input line 8.
-LaTeX Font Info:    Font shape `JY2/mc/bx/n' in size <12> not available
-(Font)              Font shape `JY2/gt/m/n' tried instead on input line 8.
-LaTeX Font Info:    Font shape `JY2/gt/m/n' will be
-(Font)              scaled to size 11.09619pt on input line 8.
 LaTeX Font Info:    Font shape `JT2/mc/bx/n' in size <10> not available
-(Font)              Font shape `JT2/gt/m/n' tried instead on input line 9.
+(Font)              Font shape `JT2/gt/m/n' tried instead on input line 52.
 LaTeX Font Info:    Font shape `JT2/gt/m/n' will be
-(Font)              scaled to size 9.24683pt on input line 9.
+(Font)              scaled to size 9.24683pt on input line 52.
 LaTeX Font Info:    Font shape `JY2/mc/bx/n' in size <10> not available
-(Font)              Font shape `JY2/gt/m/n' tried instead on input line 9.
+(Font)              Font shape `JY2/gt/m/n' tried instead on input line 52.
 LaTeX Font Info:    Font shape `JY2/gt/m/n' will be
-(Font)              scaled to size 9.24683pt on input line 9.
+(Font)              scaled to size 9.24683pt on input line 52.
 LaTeX Font Info:    Font shape `JY2/mc/m/n' will be
-(Font)              scaled to size 6.47278pt on input line 9.
+(Font)              scaled to size 6.47278pt on input line 52.
 LaTeX Font Info:    Font shape `JY2/mc/m/n' will be
-(Font)              scaled to size 4.62341pt on input line 9.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 9.
- (c:/texlive/2025/texmf-dist/tex/latex/amsfonts/umsa.fd
+(Font)              scaled to size 4.62341pt on input line 52.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 52.
+(c:/texlive/2025/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 9.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 52.
  (c:/texlive/2025/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 
 [1
 
-]
+] (./1_Introduction.tex
+LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
+(Font)              scaled to size 11.09619pt on input line 7.
+LaTeX Font Info:    Font shape `JY2/mc/m/n' will be
+(Font)              scaled to size 11.09619pt on input line 7.
+LaTeX Font Info:    Font shape `JT2/mc/bx/n' in size <12> not available
+(Font)              Font shape `JT2/gt/m/n' tried instead on input line 7.
+LaTeX Font Info:    Font shape `JT2/gt/m/n' will be
+(Font)              scaled to size 11.09619pt on input line 7.
+LaTeX Font Info:    Font shape `JY2/mc/bx/n' in size <12> not available
+(Font)              Font shape `JY2/gt/m/n' tried instead on input line 7.
+LaTeX Font Info:    Font shape `JY2/gt/m/n' will be
+(Font)              scaled to size 11.09619pt on input line 7.
 
-[2]) (./2_RegressionModel.tex
 
-[3]
+[2]
+
+[3]) (./2_RegressionModel.tex
 
 [4]
 
 [5]
 
-[6]) (./3_SemiParametric.tex
+[6]
 
-[7]
+[7]) (./3_SemiParametric.tex
 
 [8]
 LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
@@ -346,26 +346,24 @@ LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
 
 [11]
 
-[12])
+[12]
 
-[13] (./0_Main.aux)
+[13])
+
+[14] (./0_Main.aux)
  ***********
 pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-06-09>
  ***********
- )
-(\end occurred inside a group at level 1)
-
-### simple group (level 1) entered at line 108 ({)
-### bottom level 
+ ) 
 Here is how much of TeX's memory you used:
  4570 strings out of 468532
  66178 string characters out of 5452771
- 496129 words of memory out of 5000000
+ 497131 words of memory out of 5000000
  33102 multiletter control sequences out of 15000+600000
  638260 words of font info for 103 fonts, out of 8000000 for 9000
  934 hyphenation exceptions out of 8191
- 57i,7n,65p,834b,312s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,7n,65p,501b,230s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 0_Main.dvi (13 pages, 51580 bytes).
+Output written on 0_Main.dvi (14 pages, 56000 bytes).
