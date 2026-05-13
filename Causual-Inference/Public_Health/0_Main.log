@@ -1,10 +1,10 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  10 MAY 2026 01:10
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  12 MAY 2026 22:16
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**c:/NoteBook/NoteBook/Causual-Inference/Public_Health/1_Memo
-(c:/NoteBook/NoteBook/Causual-Inference/Public_Health/1_Memo.tex
+**c:/NoteBook/NoteBook/Causual-Inference/Public_Health/0_Main
+(c:/NoteBook/NoteBook/Causual-Inference/Public_Health/0_Main.tex
 pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-06-09>
@@ -191,8 +191,8 @@ File: l3backend-dvips.def 2025-06-09 L3 backend support: dvips
 \g__pdfannot_backend_int=\count300
 \g__pdfannot_backend_link_int=\count301
 \g__pdfannot_backend_link_sf_int=\count302
-) (./1_Memo.aux)
-\openout1 = `1_Memo.aux'.
+) (./0_Main.aux)
+\openout1 = `0_Main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 29.
 LaTeX Font Info:    ... okay on input line 29.
@@ -283,35 +283,36 @@ LaTeX Font Info:    Font shape `JY2/mc/bx/n' in size <14.4> not available
 (Font)              Font shape `JY2/gt/m/n' tried instead on input line 45.
 LaTeX Font Info:    Font shape `JY2/gt/m/n' will be
 (Font)              scaled to size 13.31541pt on input line 45.
+(./1_Introduction.tex
 LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
-(Font)              scaled to size 11.09619pt on input line 56.
+(Font)              scaled to size 11.09619pt on input line 8.
 LaTeX Font Info:    Font shape `JY2/mc/m/n' will be
-(Font)              scaled to size 11.09619pt on input line 56.
+(Font)              scaled to size 11.09619pt on input line 8.
 LaTeX Font Info:    Font shape `JT2/mc/bx/n' in size <12> not available
-(Font)              Font shape `JT2/gt/m/n' tried instead on input line 56.
+(Font)              Font shape `JT2/gt/m/n' tried instead on input line 8.
 LaTeX Font Info:    Font shape `JT2/gt/m/n' will be
-(Font)              scaled to size 11.09619pt on input line 56.
+(Font)              scaled to size 11.09619pt on input line 8.
 LaTeX Font Info:    Font shape `JY2/mc/bx/n' in size <12> not available
-(Font)              Font shape `JY2/gt/m/n' tried instead on input line 56.
+(Font)              Font shape `JY2/gt/m/n' tried instead on input line 8.
 LaTeX Font Info:    Font shape `JY2/gt/m/n' will be
-(Font)              scaled to size 11.09619pt on input line 56.
+(Font)              scaled to size 11.09619pt on input line 8.
 LaTeX Font Info:    Font shape `JT2/mc/bx/n' in size <10> not available
-(Font)              Font shape `JT2/gt/m/n' tried instead on input line 57.
+(Font)              Font shape `JT2/gt/m/n' tried instead on input line 9.
 LaTeX Font Info:    Font shape `JT2/gt/m/n' will be
-(Font)              scaled to size 9.24683pt on input line 57.
+(Font)              scaled to size 9.24683pt on input line 9.
 LaTeX Font Info:    Font shape `JY2/mc/bx/n' in size <10> not available
-(Font)              Font shape `JY2/gt/m/n' tried instead on input line 57.
+(Font)              Font shape `JY2/gt/m/n' tried instead on input line 9.
 LaTeX Font Info:    Font shape `JY2/gt/m/n' will be
-(Font)              scaled to size 9.24683pt on input line 57.
+(Font)              scaled to size 9.24683pt on input line 9.
 LaTeX Font Info:    Font shape `JY2/mc/m/n' will be
-(Font)              scaled to size 6.47278pt on input line 57.
+(Font)              scaled to size 6.47278pt on input line 9.
 LaTeX Font Info:    Font shape `JY2/mc/m/n' will be
-(Font)              scaled to size 4.62341pt on input line 57.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 57.
-(c:/texlive/2025/texmf-dist/tex/latex/amsfonts/umsa.fd
+(Font)              scaled to size 4.62341pt on input line 9.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 9.
+ (c:/texlive/2025/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 57.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 9.
  (c:/texlive/2025/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
@@ -320,7 +321,7 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 
 ]
 
-[2]
+[2]) (./2_RegressionModel.tex
 
 [3]
 
@@ -328,15 +329,15 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 
 [5]
 
-[6]
+[6]) (./3_SemiParametric.tex
 
 [7]
 
 [8]
 LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
-(Font)              scaled to size 6.47278pt on input line 682.
+(Font)              scaled to size 6.47278pt on input line 132.
 LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
-(Font)              scaled to size 4.62341pt on input line 682.
+(Font)              scaled to size 4.62341pt on input line 132.
 
 
 [9]
@@ -345,9 +346,9 @@ LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
 
 [11]
 
-[12]
+[12])
 
-[13] (./1_Memo.aux)
+[13] (./0_Main.aux)
  ***********
 pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2025-06-01> patch level 1
@@ -356,15 +357,15 @@ L3 programming layer <2025-06-09>
  )
 (\end occurred inside a group at level 1)
 
-### simple group (level 1) entered at line 156 ({)
+### simple group (level 1) entered at line 108 ({)
 ### bottom level 
 Here is how much of TeX's memory you used:
- 4552 strings out of 468532
- 65755 string characters out of 5452771
- 496131 words of memory out of 5000000
- 33093 multiletter control sequences out of 15000+600000
+ 4570 strings out of 468532
+ 66178 string characters out of 5452771
+ 496129 words of memory out of 5000000
+ 33102 multiletter control sequences out of 15000+600000
  638260 words of font info for 103 fonts, out of 8000000 for 9000
  934 hyphenation exceptions out of 8191
- 57i,7n,65p,807b,294s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,7n,65p,834b,312s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 1_Memo.dvi (13 pages, 51580 bytes).
+Output written on 0_Main.dvi (13 pages, 51580 bytes).
