@@ -23,7 +23,7 @@ summary(fit_1)
 
 ggplot(nhefs,　aes(x = smokeintensity, y = wt82_71, color = factor(qsmk))) +
   geom_point(alpha = 0.2) +
-  geom_smooth(method = "lm", formula = y ~ x )
+  geom_smooth(method = "lm", formula = y ~ x ) # +geom_smooth(method = "loess")
 
 
 
