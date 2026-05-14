@@ -12,6 +12,9 @@ View(nhefs_codebook)
 
 #-----------------------------------------------------------------------------------------Data set of causaldata
 
+
+
+
 #----------(1) Simple comparison
 tapply(nhefs$wt82_71, nhefs$qsmk, mean, na.rm = TRUE)
 
