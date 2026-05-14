@@ -7,10 +7,8 @@
 library(ForCausality)
 library(causaldata)
 
-#data(package = "causaldata")
 data(package = "ForCausality")
-
-#---------------------------------------------------------------------------------------Data set
+#---------------------------------------------------------------------------------------Data set of "ForCausality"
 
 Benzene_df      #Benzene Exposure and Chromosome Damage Data
 #Cloth_df        #Clothianidin Concentration in Maize Plants
@@ -32,3 +30,13 @@ Stroke_df       #Ischemic Stroke Case-Control Data
 
 df <- Stroke_df
 data(df)
+
+
+#-----------------------------------------------------------------------------------------Data set of causaldata
+data(package = "causaldata")
+#data("nhefs")
+nhefs
+View(nhefs_codebook)
+
+# qsmk: QUIT SMOKING BETWEEN 1ST QUESTIONNAIRE AND 1982
+# wt82_71: Weight change
