@@ -2,62 +2,326 @@
 % Part 3
 % ==================================================
 \section{平均因果項のセミパラメトリック推測}
+\subsection{周辺効果とg公式推定量}
+回帰モデルは、そのパラメータ自体が交絡変数の層ごとの条件付き効果として解釈できる。
+回帰パラメータに対する統計的な推測は、
+パラメトリック分布をサブグループ内のアウトカムに仮定する、パラメトリック推測と
+サブグループ内の期待値にのみパラメトリックモデルを仮定する、セミパラメトリック推測の2つに大別される。  
+回帰モデルは、共変量で条件付けた平均効果を推定されるために用いられることが多いが、
+\textbf{集団全体の効果(周辺効果)}を推定するためにも適用される。
+周辺効果は、その集団の介入効果を表すものであり、政策の全体的な効果を評価するために重要な指標である。
 
-\textbf{サンドイッチ分散量}は修正ポアソン回帰のようなセミパラメトリックな方法で、平均構造は正しく指定されているが分散構造が誤指定されている場合に、推定量の分散を正確に推定するための方法である。   
+交絡因子を調整した上で「もし全員がある介入を受けたら，平均アウトカムはどうなるか」を推定する方法として、
+因果推論で広く用いられているのが、\textbf{パラメトリックg公式推定量（parametric g-formula estimator）}である。
+g-formula は，交絡調整のために conditional modelを使いながら、
+最終的にはpopulation-level causal effectを推定するために平均化している。
+g公式推定量の基本アイデアは、「観察データからアウトカムの条件付き分布をモデル化し、
+そのモデルを用いて仮想的な介入下の世界を再構成する」というものである
+例えば，介入 $A$，交絡因子 $L$，アウトカム $Y$ を考える．
+まず，$E(Y \mid A, L)$
+のような回帰モデルを仮定する。
+これが「パラメトリック」の部分であり，線形回帰やロジスティック回帰などの統計モデルを用いる．
+次に，「全員が $A=a$ を受けた」と仮定して，各個体について
+$\hat{E}(Y \mid A=a, L_i)$
+を予測する。
+そして，それを全個体で平均する：
+\[
+\hat{\psi}(a)
+=　\frac{1}{n}\sum_{i=1}^{n}\hat{E}(Y \mid A=a, L_i)
+=　\frac{1}{n}\sum_{i=1}^{n}m(a,l;\beta)
+\]
+これが g公式推定量であり、「介入 $a$ を全員に適用した場合の平均潜在アウトカム」の推定値と解釈される．
+直感的には、
+(1) 観察データで「条件付き期待値」を学習する
+(2) 介入値を強制的に固定する
+(3) 母集団分布にわたって平均する
+、という3段階で因果効果を推定している。
+ただし、3番目の\underline{平均化の部分で様々な母集団を想定する}ことで、異なるATEの推定量が得られる。
+つまり、この方法は\textbf{標準化}の一般化とみなせる。
 
+\subsection{セミパラメトリックの原理と推定方程式}
+推定方程式とは、パラメータと観察データを含む方程式をパラメータについて解くことで推定量をえるために方程式である。
+推定関数（estimating function）とは、「真のパラメータの下で期待値が0になるように作られた関数」のことである。
+統計推定では，この性質を利用して未知パラメータを推定する。
+パラメータを $\theta$，観測データを $O_i$ とすると、推定関数は一般に
+$\psi(O_i,\theta)$の形で書かれる。
+そして，真のパラメータ $\theta_0$ において
+\[
+E\{\psi(O_i,\theta_0)\}=0
+\]
+が成り立つように設計する．
+例えば，母平均 $\mu$ を推定したい場合を考える．
+最も単純な推定関数は
+\[
+\psi(O_i,\mu)=O_i-\mu
+\]
+である。
+実際、
+\[
+E(O_i-\mu_0)=E(O_i)-\mu_0=0
+\]
+なので，真の平均 $\mu_0$ において期待値が0になる。
+ここで，理論上の期待値を標本平均で置き換えると、
+\[
+\frac{1}{n}\sum_{i=1}^n \psi(O_i,\mu)=0
+\]
+すなわち，
+\[
+\frac{1}{n}\sum_{i=1}^n (O_i-\mu)=0
+\]
+となる、
+これを解くと、
+\[
+\hat\mu=\frac{1}{n}\sum_{i=1}^n O_i
+\]
+が得られる．
+つまり、標本平均は「推定関数の標本平均を0にする解」として導かれる。
+
+この枠組みの重要な点は，非常に一般的であることである．
+最尤推定、GEE、IPW、TMLEなど多くの推定法は「推定関数を0にする解」を求めていると理解できる。
+一般に，推定量 $\hat\theta$ は
+\[
+\frac{1}{n}\sum_{i=1}^n \psi(O_i,\theta)=0
+\]
+を満たす解として定義される．
+これを estimating equation（推定方程式）という。
+なぜこれで一致推定量が得られるのかというと，大数の法則によって
+\[
+\frac{1}{n}\sum_{i=1}^n \psi(O_i,\theta)
+\overset{p}{\longrightarrow}
+E\{\psi(O_i,\theta)\}
+\]
+だからである．
+したがって，大標本では推定方程式は近似的に
+\[
+E\{\psi(O_i,\theta)\}=0
+\]
+を解いていることになる．
+もし真の値 $\theta_0$ だけがこの方程式を満たすなら，
+\[
+\hat\theta \overset{p}{\to} \theta_0
+\]
+となり，一致性が得られる．
+さらに，中心極限定理を使うと，
+\[
+\sqrt{n}
+\left(
+\frac{1}{n}\sum_{i=1}^n \psi(O_i,\theta_0)
+\right)
+\overset{d}{\longrightarrow}
+N(0,B)
+\]
+となる。ただし、
+$B=\mathrm{Var}\{\psi(O_i,\theta_0)\}$
+である。
+その後，推定方程式を $\theta_0$ の周りでテイラー展開すると，
+\[
+\sqrt{n}(\hat\theta-\theta_0)
+\overset{d}{\longrightarrow}
+N(0, A^{-1} B A^{-T})
+\]
+が得られる。ここで、
+\[
+A
+=
+E\left[
+\frac{\partial}{\partial\theta}
+\psi(O_i,\theta_0)
+\right]
+\]
+である。
+この$A^{-1} B A^{-T}$
+はサンドイッチ分散（sandwich variance）と呼ばれ、セミパラメトリック統計や因果推論で頻繁に現れる。
+
+推定方程式に基づく統計的推測は特定のパラメトリック分布を仮定する必要がなく、
+推定関数の構造に基づいて推定量の性質を導出できるため、セミパラメトリックな方法とされる。
+この手法は、
+(1)期待値0となる推定関数を作る 
+(2)標本平均版を0にする 
+(3)大数の法則で一致性
+(4)中心極限定理とテイラー展開で漸近正規性
+という流れで，推定量の理論が構成されている．
+
+\subsubsection{推定方程式の作り方}
+推定方程式（estimating equation）とは、
+\[
+\frac{1}{n}
+\sum_{i=1}^{n}
+\psi(O_i,\theta)=0
+\]
+という形の方程式である．
+ここで重要なのは、$\psi(O_i,\theta)$
+が「誤差」や「残差」のような役割を果たしていることである．
+つまり、(1)正しい $\theta$ なら平均的に偏りがない、(2)間違った $\theta$ なら平均的にズレる
+ような関数を構成する。
+推定方程式を構成する全体像は、
+(1)モデル・仮定を置く
+(2)モデルが正しければ平均0になる量を見つける
+(3)その標本平均を0にする
+(4)解を推定量にする
+という流れである。
+
+まずは、モデルの仮定が出発点である。
+例えば、線形回帰モデルを仮定する場合、
+\[
+Y_i = \beta X_i + \varepsilon_i
+\]
+\[
+E(\varepsilon_i \mid X_i)=0
+\]
+を仮定する．
+重要なのは、モデルを置くと、「こういう量は平均0になるはず」という条件が導かれることである。
+これが推定方程式の源になる。
+
+次にモデルから平均0となる条件を取り出す。
+例えば、線形回帰モデルでは、以下の二つが候補になる
+\[
+E(Y-\beta_0 X \mid X)=0
+\]
+\[
+E[X(Y-\beta_0 X)]=0
+\]
+下の方程式のみがパラメータ推定可能であり、これはOLS推定量の推定方程式と一致している(簡単な微分から確認できる)。
+これがOLSの推定方程式である。
+\[
+\psi(O_i,\beta)
+=
+X_i(Y_i-\beta X_i)
+\]
+なお、上の具体例では線形方程式の場合をみたが、他の代表的なモデルを使ったときは以下のような考え方になる。
+\begin{itemize}
+    \item 線形方程式を仮定→残差の平均が0
+    \item 指数関数を仮定→カウントの平均との残差が0
+    \item Logit関数を仮定→割合の平均との残差が0
+\end{itemize}
+これは、リンク関数とそれに対応するパラメトリック分布の関係と類似している。
+
+推定関数の構成は、平均0条件を、$\psi(O,\theta)$として書く。
+そして真の値で，
+\[
+E\{\psi(O,\theta_0)\}=0
+\]
+となるように構成する．
+ここで重要なのは，理論上の期待値は未知ということである．
+なぜなら，母集団全体を観測できないからである．
+そこで、標本平均で置き換える。
+つまり期待値$E\{\psi(O,\theta)\}$を標本平均で近似する．
+\[
+\frac{1}{n}
+\sum_{i=1}^{n}
+\psi(O_i,\theta)
+\]
+そして，
+\[
+\frac{1}{n}
+\sum_{i=1}^{n}
+\psi(O_i,\theta)=0
+\]
+を解く。
+これが推定方程式（estimating equation）である．
+
+\subsubsection{サンドイッチ分散量}
+サンドイッチ分散量は修正ポアソン回帰のようなセミパラメトリックな方法で、
+平均構造は正しく指定されているが分散構造が誤指定されている場合に、推定量の分散を正確に推定するための方法である。   
 独立な観測
 \[
 O_i=(Y_i,X_i), \qquad i=1,\dots,n
 \]
-を考える。推定方程式
+を考える。
+推定量 $\hat{\theta}$ は，
 \[
-\sum_{i=1}^n U_i(\beta)=0
+\frac{1}{n}
+\sum_{i=1}^{n}
+\psi(O_i,\hat{\theta})=0
 \]
-によって推定量
+を満たすとする。ここで、
 \[
-\hat{\beta}
-\]
-を得る。
-
-M-estimation theory より、
-\[
-\sqrt{n}(\hat{\beta}-\beta_0)
-\]
-は漸近的に正規分布へ収束し、その分散は
-
-\[
-\mathrm{Var}(\hat{\beta})
-\simeq
-A^{-1}BA^{-1}
-\]
-で与えられる。これをサンドイッチ分散量という。
-
-ここで
-
-\[
-A
+\Psi_n(\theta)
 =
-- E\left[
+\frac{1}{n}
+\sum_{i=1}^{n}
+\psi(O_i,\theta)
+\]
+と書く。すると，$\Psi_n(\hat{\theta})=0$である。
+$\Psi_n(\hat{\theta})$
+を $\theta_0$ の周りで一次展開する：
+\[
+0 = \Psi_n(\theta_0)
++ \frac{\partial \Psi_n(\theta_0)}{\partial\theta}
+(\hat{\theta}-\theta_0)
++ o_p(n^{-1/2})
+\]
+この式を整理すると，
+\[
+\hat{\theta}-\theta_0　=　
+-　\left(\frac{\partial \Psi_n(\theta_0)}{\partial\theta}\right)^{-1}\Psi_n(\theta_0)
++o_p(n^{-1/2})
+\]
+
+両辺に $\sqrt{n}$ を掛ける：
+\[
+\sqrt{n}(\hat{\theta}-\theta_0)　=
+-　\left(\frac{\partial \Psi_n(\theta_0)}{\partial\theta}\right)^{-1}\sqrt{n}\Psi_n(\theta_0)
++o_p(1)
+\]
+
+ここで，
+\[
+\Psi_n(\theta_0)
+=\frac{1}{n}\sum_{i=1}^{n}\psi(O_i,\theta_0)
+\]
+だから，
+\[
+\sqrt{n}\Psi_n(\theta_0)　=\frac{1}{\sqrt{n}}
+\sum_{i=1}^{n}\psi(O_i,\theta_0)
+\]
+であり，中心極限定理（CLT）より，
+\[
+\frac{1}{\sqrt{n}}
+\sum_{i=1}^{n}
+\psi(O_i,\theta_0)
+\overset{d}{\longrightarrow}
+N(0,B)
+\]
+となる。ただし、
+\[
+B　=　\mathrm{Var}\{\psi(O_i,\theta_0)\}
+\]
+である。
+さらに，
+\[
+\frac{\partial \Psi_n(\theta_0)}{\partial\theta}
+\overset{p}{\longrightarrow}
+A
+\]
+ただし，
+\[
+A=E\left[\frac{\partial}{\partial\theta}\psi(O_i,\theta_0)\right]
+\]
+である。
+Slutsky の定理による合成をすると，
+\[
+\sqrt{n}(\hat{\theta}-\theta_0)
+\overset{d}{\longrightarrow}
+N(0,A^{-1}BA^{-T})
+\]
+が得られる。ここで
+$
+A = - E\left[
 \frac{\partial U_i(\beta_0)}
 {\partial \beta^\top}
 \right]
-\]
-
+$
 を bread 行列、
-
-\[
-B
-=
-E\left[
+$
+B = E\left[
 U_i(\beta_0)
 U_i(\beta_0)^\top
 \right]
-\]
-
+$
 を meat 行列という。
 
 標本版では
-
 \[
 \hat{A}
 =
@@ -75,33 +339,14 @@ U_i(\beta_0)^\top
 U_i(\hat{\beta})
 U_i(\hat{\beta})^\top
 \]
-
-として、
-
 \[
 \widehat{\mathrm{Var}}(\hat{\beta})
-=
-\frac1n
-\hat{A}^{-1}
-\hat{B}
-\hat{A}^{-1}
-\]
-
+= \frac1n \hat{A}^{-1} \hat{B} \hat{A}^{-1}\]
 を用いる。
 
-一般化線形モデル(GLM)では
-\[
-\mu_i
-=
-E(Y_i|X_i)
-\]
-
-とし、リンク関数
-\[
-g(\mu_i)=X_i^\top \beta
-\]
+一般化線形モデル(GLM)では$\mu_i =E(Y_i|X_i)$
+とし、リンク関数$g(\mu_i)=X_i^\top \beta$
 を考える。尤度スコアは一般に
-
 \[
 U_i(\beta)
 =
@@ -111,35 +356,19 @@ X_i
 \frac{\partial \mu_i}
 {\partial \eta_i}
 \]
+で与えられる。$\eta_i=X_i^\top \beta$である。
 
-で与えられる。
-
-\[
-\eta_i=X_i^\top \beta
-\]
-
-である。
-
-\textbf{(具体例)} 修正ポアソン回帰
-
-二値アウトカム
-\[
-Y_i \in \{0,1\}
-\]
+\subsubsection{具体例: 修正ポアソン回帰}
+二値アウトカム$Y_i \in \{0,1\}$
 に対して、relative risk を直接推定したいとする。修正ポアソン回帰では
-
 \[
 Y_i \sim \text{Poisson}(\mu_i)
 \]
-
 を仮定して
-
 \[
 \log(\mu_i)=X_i^\top\beta
 \]
-
 を当てはめる。
-
 ただし実際には$Y_i$は Bernoulli 分布なので、ポアソン分布仮定は誤っている。そのため通常のポアソン分散は不正確になる。
 そこで robust sandwich variance を用いる。
 修正ポアソン回帰のスコア関数では
@@ -149,54 +378,40 @@ Y_i \sim \text{Poisson}(\mu_i)
 であり、
 \[
 \frac{\partial \mu_i}{\partial \eta_i}
-=
-\mu_i
+= \mu_i
 \]
 さらにポアソン分布では
 \[
 \mathrm{Var}(Y_i)=\mu_i
 \]
-
 なので、
-
 \[
-U_i(\beta)
-=
-X_i(Y_i-\mu_i)
+U_i(\beta)=X_i(Y_i-\mu_i)
 \]
-
 となる。
-
 全体スコアは
-
 \[
 U(\beta)
 =
 \sum_{i=1}^n
 X_i(Y_i-\mu_i)
 \]
-
 である。
 
 \textbf{bread 行列}に関してスコアを微分すると
 \[
 \frac{\partial U_i(\beta)}
-{\partial \beta^\top}
-=
+{\partial \beta^\top} =
 -
 X_iX_i^\top \mu_i
 \]
 
 したがって
-
 \[
 A
 =
 E(X_iX_i^\top \mu_i)
 \]
-
-標本版は
-
 \[
 \hat{A}
 =
@@ -204,16 +419,12 @@ E(X_iX_i^\top \mu_i)
 \sum_{i=1}^n
 X_iX_i^\top \hat{\mu}_i
 \]
-
 となる。
 
-\textbf{meat 行列}に関して
+\textbf{meat 行列}に関して同様に
 \[
 U_i(\beta)=X_i(Y_i-\mu_i)
 \]
-
-なので
-
 \[
 B
 =
@@ -222,9 +433,6 @@ X_iX_i^\top
 (Y_i-\mu_i)^2
 \right]
 \]
-
-標本版では
-
 \[
 \hat{B}
 =
@@ -233,21 +441,9 @@ X_iX_i^\top
 X_iX_i^\top
 (Y_i-\hat{\mu}_i)^2
 \]
-
 となる。
 
 \textbf{最終的なサンドイッチ分散}は
-\[
-\widehat{\mathrm{Var}}(\hat{\beta})
-=
-\frac1n
-\hat{A}^{-1}
-\hat{B}
-\hat{A}^{-1}
-\]
-
-すなわち
-
 \[
 \widehat{\mathrm{Var}}(\hat{\beta})
 =
@@ -265,22 +461,15 @@ X_iX_i^\top
 X_iX_i^\top \hat{\mu}_i
 \right)^{-1}
 \]
-
 である。
 
-\textbf{(具体例)}
-曝露変数
-\[
-A_i \in \{0,1\}
-\]
-のみを説明変数に持つモデルを考える。
-
+\subsubsection{具体的な計算事例})
+曝露変数$A_i \in \{0,1\}$のみを説明変数に持つモデルを考える。
 \[
 \log(\mu_i)
 =
 \beta_0+\beta_1A_i
 \]
-
 とする。ただし、
 \[
 X_i=
@@ -301,23 +490,10 @@ i & A_i & Y_i\\
 4 & 1 & 1
 \end{array}
 \]
-
 だったとする。
-
-群ごとの平均は
-
-\[
-\hat{\mu}_0=\frac12
-\]
-
-\[
-\hat{\mu}_1=1
-\]
-
+群ごとの平均は$\hat{\mu}_0=\frac12$、$\hat{\mu}_1=1$
 である。
-
 したがって
-
 \[
 \hat{\beta}_0=\log(0.5)
 \]
@@ -327,7 +503,6 @@ i & A_i & Y_i\\
 =
 \log(2)
 \]
-
 となる。
 
 relative risk 推定値は
@@ -339,7 +514,6 @@ RR=\exp(\hat{\beta}_1)=2
 である。
 
 次に\textbf{bread の計算}をする。各観測について
-
 \[
 X_iX_i^\top
 =
@@ -348,9 +522,7 @@ X_iX_i^\top
 A_i & A_i
 \end{pmatrix}
 \]
-
 なので、
-
 \[
 \sum_i
 X_iX_i^\top \hat{\mu}_i
@@ -363,13 +535,7 @@ X_iX_i^\top \hat{\mu}_i
 
 となる。
 
-次に\textbf{meat の計算}をする。残差平方は
-\[
-(Y_i-\hat{\mu}_i)^2
-\]
-
-であり、
-
+次に\textbf{meat の計算}をする。残差平方は$(Y_i-\hat{\mu}_i)^2$であり、
 \[
 \begin{array}{cccc}
 i & Y_i & \hat{\mu}_i & (Y_i-\hat{\mu}_i)^2\\
@@ -379,9 +545,7 @@ i & Y_i & \hat{\mu}_i & (Y_i-\hat{\mu}_i)^2\\
 4 & 1 & 1 & 0
 \end{array}
 \]
-
 したがって
-
 \[
 \sum_i
 X_iX_i^\top
@@ -406,115 +570,34 @@ A^{-1}BA^{-1}
 
 この分散は、
 
-\begin{itemize}
-\item ポアソン分布の分散仮定が誤っていても
-\item 平均モデル
-\[
-E(Y_i|X_i)=\mu_i
-\]
-が正しければ
-\end{itemize}
-
-漸近的一致性を持つ。
 
 % ==================================================
-\textbf{拡張逆確率重み付け推定量(Augmented Inverse Probability Weighting estimator; AIPW)}は、因果推論における代表的な二重ロバスト推定量である。
-AIPWは、
-
-\begin{itemize}
-\item propensity score model
-\item outcome regression model
-\end{itemize}
-
-の両方を用いて推定を行う。最も重要な特徴は、どちらか一方のモデルが正しければ一致性を持つことであり、この性質をdouble robustnessという。
+\subsection{拡張逆確率重み付け推定量}
+拡張逆確率重み付け推定量(Augmented Inverse Probability Weighting estimator; AIPW)は、
+因果推論における代表的な二重ロバスト推定量である。
+AIPWは、 \underline{propensity score modelとoutcome regression model}
+の両方を用いて推定を行う。
+最も重要な特徴は、どちらか一方のモデルが正しければ一致性を持つことであり、この性質をdouble robustnessという。
 
 観測データを
 \[
 O_i=(Y_i,A_i,X_i),
 \qquad i=1,\dots,n
 \]
-
-とする。ここで、
-
-\begin{itemize}
-\item $Y_i$: outcome
-\item $A_i \in \{0,1\}$: treatment indicator
-\item $X_i$: 共変量
-\end{itemize}
-
-である。
-
-推定したい causal estimand は
-平均処置効果
-(Average Treatment Effect; ATE)
-
-\[
-\psi
-=
-E(Y^1-Y^0)
-\]
-
 とする。
-
-propensity score を
-
+推定したい causal estimand は平均処置効果(ATE)
+$\psi=E(Y^1-Y^0)$
+とする。
+Propensity scoreを
 \[
 e(X_i)
 =
 P(A_i=1|X_i)
 \]
-
-と定義する。
-
-これは、
-「共変量 $X_i$ を持つ個体が treatment を受ける確率」
-を表す。
-
-次に outcome regression model を
-\[
-m_a(X_i)
-=
-E(Y_i|A_i=a,X_i)
-\]
-
-と定義する。つまり、
-
-\[
-m_1(X_i)
-\]
-
-は treatment 群における条件付き平均、
-
-\[
-m_0(X_i)
-\]
-
-は control 群における条件付き平均である。
-
-IPWでは、
-\[
-\frac{A_iY_i}{e(X_i)}
-\]
-
-を用いて
-
-\[
-E(Y^1)
-\]
-
-を推定する。同様に、
-
-\[
-\frac{(1-A_i)Y_i}{1-e(X_i)}
-\]
-
-を用いて
-
-\[
-E(Y^0)
-\]
-
-を推定する。したがってIPW推定量は
+と定義する。これは、「共変量 $X_i$ を持つ個体が treatment を受ける確率」を表す。
+IPWでは、$\frac{A_iY_i}{e(X_i)}$を用いて$E(Y^1)$を推定する。
+同様に、$\frac{(1-A_i)Y_i}{1-e(X_i)}$を用いて$E(Y^0)$を推定する。
+したがってIPW推定量は
 
 \[
 \hat{\psi}_{IPW}
@@ -527,97 +610,134 @@ E(Y^0)
 \frac{(1-A_i)Y_i}{1-e(X_i)}
 \right]
 \]
+となる。しかしIPWは、傾向モデルの誤特定や$e(X_i)$ が 0 や 1 に近い場合に不安定になりやすい。
 
-となる。しかしIPWは、
-
-\begin{itemize}
-\item propensity score model が misspecified
-\item $e(X_i)$ が 0 や 1 に近い
-\end{itemize}
-
-場合に不安定になりやすい。
-
-AIPWでは、outcome regression を augmentation として追加する。AIPWの推定関数は
-
+\subsubsection*{補講: IPWの推定関数}
+平均潜在アウトカム：$\psi = E(Y^1)$を考える．
+propensity score: $\pi_i = P(A_i=1 \mid L_i)$とすると、IPW推定量は
 \[
-\phi_i
+\hat{\psi}_{\mathrm{IPW}}= \frac{1}{n}
+\sum_{i=1}^{n}
+\frac{A_iY_i}{\pi_i}
+\]
+である。
+対応する推定関数は：
+\[
+\psi_i(\psi)
 =
-\left[
-m_1(X_i)
-+
-\frac{A_i}{e(X_i)}
-\{Y_i-m_1(X_i)\}
-\right]
+\frac{A_iY_i}{\pi_i}
 -
-\left[
-m_0(X_i)
-+
-\frac{1-A_i}{1-e(X_i)}
-\{Y_i-m_0(X_i)\}
+\psi
+\]
+\[
+E\{\psi_i(\psi_0)\}=0
+\]
+を満たす。
+
+ここでどんな$\psi$がこの条件を満たすかを考える。天下り式にはなるが、
+\[
+\frac{A_i}{\pi_i}(Y_i-\mu_1)
+\]
+を与える。すると、
+\[
+E\left[
+\frac{A}{\pi(L)}(Y-\mu)
+\middle| L
 \right]
 \]
+\[
+=
+\frac{1}{\pi(L)}
+E[A(Y-\mu_1)\mid L]
+\]
+となる。ここで、
+\[
+E[Y\mid A=1,L]=\mu_1
+\]
+だから，
+\[
+E[Y-\mu_1(L)\mid A=1,L]=0
+\]
+である。したがって、
+\[
+E[A(Y-\mu_1)\mid L]
+=\pi(L)\times 0=0
+\]
+となる。
+つまり、
+\[
+\frac{A}{\pi(L)}
+(Y-\mu_1)
+\]
+が推定関数として機能する。
 
-である。したがってAIPW推定量は
+\subsubsection{AIPWの導出}
+回帰モデルや傾向モデルの誤特定に対して頑健な推定量を構築するためにAIPWが開発された。
+AIPWでは、回帰モデルをaugmentationとして追加する。AIPWの推定関数は
+\[
+\left[
+\frac{A_i}{e(X_i)}
+\{Y_i-m_1(X_i)\}
++ m_1(X_i)
+- \mu_1
+\right]
+\qquad
+\left[
+\frac{1-A_i}{1-e(X_i)}
+\{Y_i-m_0(X_i)\}
++ m_0(X_i)
+- \mu_0
+\right]
+\]
+である。ただし、回帰モデルを
+\[
+m_a(X_i)
+=
+E(Y_i|A_i=a,X_i)
+\]
+と定義する。$m_1(X_i)$は 処置群における条件付き平均、
+$m_0(X_i)$は コントロール群における条件付き平均である。
+
+したがってAIPW推定量は
 
 \[
 \hat{\psi}_{AIPW}
 =
 \frac1n
 \sum_{i=1}^n
-\phi_i
+\left[
+\frac{A_i}{e(X_i)}
+\{Y_i-m_1(X_i)\}
++ m_1(X_i)
+\right]
+-
+\left[
+\frac{1-A_i}{1-e(X_i)}
+\{Y_i-m_0(X_i)\}
++ m_0(X_i)
+\right]
 \]
 
 となる。
 
 AIPWは\textbf{Regression adjustment}と\textbf{IPW residual correction}という構造を持つ。まず、
-\[
-m_1(X_i)-m_0(X_i)
-\]
-
-は outcome model に基づくATE推定である。
-
-一方、
-
-\[
-Y_i-m_a(X_i)
-\]
-
-は residual であり、
-モデル誤差を表す。
-
-AIPWではこの residual を
+$m_1(X_i)-m_0(X_i)$は、回帰モデルに基づくATE推定である。
+一方、$Y_i-m_a(X_i)$は残差であり、モデル誤差を表す。
+AIPWではこの 残差を
 inverse probability weighting によって補正している。
 
-AIPWの重要な性質はdouble robustness である。
-Outcome model が正しい場合
-\[
-m_a(X)
-=
-E(Y|A=a,X)
-\]
-
-が正しければ、
-
+AIPWの重要な性質はdouble robustnessである。
+回帰モデル$m_a(X)=E(Y|A=a,X)$が正しい場合では
 \[
 E[Y-m_a(X)\mid A=a,X]=0
 \]
-
-となる。
-
-したがって augmentation term の期待値がゼロになり、
-
+となる。したがって augmentation term の期待値がゼロになり、
 \[
 E(\phi_i)=E(Y^1-Y^0)
 \]
-
 が成立する。
 
-Propensity score model が正しい場合、つまり
-\[
-e(X)=P(A=1|X)
-\]
-
-が正しければ、
+傾向スコアモデルが正しい場合では、
 \[
 E\left[
 \frac{A}{e(X)}Y
@@ -625,24 +745,125 @@ E\left[
 =
 E(Y^1)
 \]
-
 が成立する。
-
-このとき、
-outcome model が多少誤っていても、
-augmentation term により bias が補正される。
-
-したがって、
-propensity score model が正しければAIPWは一致性を持つ。
-
+このとき、回帰モデルが多少誤っていても、
+augmentation termによりbiasが補正される。
+したがって、傾向スコアモデルが正しければAIPWは一致性を持つ。
 AIPWは、
 両方のモデルが正しい場合、\textbf{semiparametric efficiency bound}を達成する。
 実際、AIPWの推定関数は efficient influence function に一致する。
+そのためAIPWは、\underline{doubly robustとsemiparametric efficient}という強力な理論的性質を持つ。
 
-そのためAIPWは、
+
+\subsubsection{HT型とHájek型AIPW推定量}
+上記のAIPW推定量はHorvitz–Thompson型（HT型)であり、有限標本でもunbiasedとなる場合がある。
+理論的には綺麗な反面、有界性をもたないという実務的な課題がある。
+二重ロバスト性をもつ他のAIPW推定量としてHájek 型 doubly robust（DR）推定量がある
+\[
+\hat\mu_1^{H\text{-}DR}
+=
+\frac{
+\sum_{i=1}^n
+\frac{A_i}{e_i}
+\{Y_i-m_1(X_i)\}
+}{
+\sum_{i=1}^n
+\frac{A_i}{e_i}
+}
++
+\frac{1}{n}
+\sum_{i=1}^n
+m_1(X_i)
+\]
+である。
+この推定量は，
+(1)inverse probability weighting
+(2)augmentation
+(3)Hájek 正規化
+を組み合わせたものである．
+
+Hájek型の特徴として、極端な重みに対して安定であることが挙げられる。
+通常の Horvitz--Thompson 型 IPW では，$e_i \approx 0$
+となる観測が存在すると、$\frac{1}{e_i}$
+が非常に大きくなり、推定量が不安定になる。
+Hájek 型では，
+\[
+\sum_i \frac{A_i}{e_i}
+\]
+で正規化するため，重み全体が self-normalized される．
+その結果、
+(1) 有限標本で分散が小さくなる
+(2) 外れ値的な重みの影響を軽減できる
+(3) 数値的安定性が改善する
+という利点がある。
+
+一方で、Hájek 型は厳密な unbiasedness を失うというデメリットもある
+Hájek 型は ratio estimator：
+\[
+\frac{\sum_i w_iY_i}{\sum_i w_i}
+\]
+の形をしているため，
+\[
+E\left(
+\frac{\sum_i w_iY_i}{\sum_i w_i}
+\right)
+\neq
+\frac{
+E(\sum_i w_iY_i)
+}{
+E(\sum_i w_i)
+}
+\]
+であるので、小さい有限標本バイアスが導入される。
+つまり、\underline{variance reduction の代わりに少し bias を許容する}
+という bias--variance tradeoff が存在する．
+
+加えて、efficient influence function の形が変わるという点も見逃せない。
+通常の AIPW 推定量は efficient influence function（EIF）をそのまま平均した形になっている：
+\[
+\hat\psi
+=
+\frac{1}{n}
+\sum_{i=1}^n
+\phi(O_i)
+\]
+しかし Hájek 型では分母の正規化が入るため，
+\[
+\frac{
+\sum_i w_i r_i
+}{
+\sum_i w_i
+}
+\]
+という非線形構造になる．
+その結果，
+(1) EIF の解析
+(2) cross-fitting
+(3) semiparametric efficiency
+の理論が少し複雑になる．
+Hájek 型は ratio estimatorであるため、delta methodやratio asymptotics
+などを用いた解析が必要になる。
+結果として、Horvitz--Thompson 型より理論がやや複雑になる．
+
+Hájek型推定量は、positivity violation を隠す可能性がある点も注意が必要である。
+Hájek 正規化は極端重みの影響を弱めるが、
+根本的に overlap 問題を解決しているわけではない
+点には注意が必要である。
+むしろ instability が表面化しにくくなり、
+positivity violation を見逃す可能性もある。
+したがって、Hájek 型を使用する際には、重みの分布やpropensity score の分布を注意深く診断することが重要である。
+
+簡単にまとめると、Horvitz--Thompson 型は，理論的に素直で unbiasedな推定量である．
+一方，Hájek 型は、
+少し bias を許容する代わりに有限標本で安定化する
+という特徴を持つ。
+実務では、
 \begin{itemize}
-\item doubly robust
-\item semiparametric efficient
+    \item overlap が良い場合：HT 型
+    \item overlap が悪い場合：Hájek 型
 \end{itemize}
+が好まれることが多い。
 
-という強力な理論的性質を持つ。
+\subsection{標的最尤推定法}
+
+
