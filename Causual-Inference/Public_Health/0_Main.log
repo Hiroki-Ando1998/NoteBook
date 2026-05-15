@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  13 MAY 2026 21:49
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  14 MAY 2026 23:40
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -306,7 +306,13 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 
 [1
 
-] (./1_Introduction.tex
+] (./0_Main.toc)
+\tf@toc=\write3
+\openout3 = `0_Main.toc'.
+
+
+
+[2] (./1_Introduction.tex
 LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
 (Font)              scaled to size 11.09619pt on input line 7.
 LaTeX Font Info:    Font shape `JY2/mc/m/n' will be
@@ -321,48 +327,56 @@ LaTeX Font Info:    Font shape `JY2/gt/m/n' will be
 (Font)              scaled to size 11.09619pt on input line 7.
 
 
-[2]
+[3]
 
-[3])
+[4])
 
-[4] (./2_RegressionModel.tex
+[5] (./2_RegressionModel.tex
 
-[5]
+[6]
 
-[6])
+[7]
 
-[7] (./3_SemiParametric.tex
+[8])
 
-[8]
-
-[9]
+[9] (./3_SemiParametric.tex
 
 [10]
+
+[11]
+
+[12]
 LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
 (Font)              scaled to size 6.47278pt on input line 365.
 LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
 (Font)              scaled to size 4.62341pt on input line 365.
 
 
-[11]
-
-[12]
-
 [13]
 
 [14]
 
-[15])
+[15]
 
-[16] (./4_Matching.tex
+[16]
 
 [17])
 
-[18] (./5_Instrumental_Variable_Method.tex
+[18] (./4_Matching.tex
 
 [19])
 
-[20] (./0_Main.aux)
+[20] (./5_Instrumental_Variable_Method.tex
+
+[21])
+
+[22] (./7_Time_dependent_treatment.tex
+
+[23]
+
+[24])
+
+[25] (./0_Main.aux)
  ***********
 pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2025-06-01> patch level 1
@@ -370,12 +384,12 @@ L3 programming layer <2025-06-09>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 4595 strings out of 468532
- 66756 string characters out of 5452771
+ 4608 strings out of 468532
+ 67046 string characters out of 5452771
  498131 words of memory out of 5000000
- 33120 multiletter control sequences out of 15000+600000
+ 33127 multiletter control sequences out of 15000+600000
  638565 words of font info for 104 fonts, out of 8000000 for 9000
  934 hyphenation exceptions out of 8191
- 57i,8n,65p,440b,230s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,8n,65p,480b,230s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 0_Main.dvi (20 pages, 94056 bytes).
+Output written on 0_Main.dvi (25 pages, 128644 bytes).

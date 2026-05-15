@@ -116,7 +116,8 @@ positivity violation に対する脆弱性などの限界も存在する。
 
 % ==================================================
 \subsection{回帰モデルのセミパラメトリック推測}
-\textbf{セミパラメトリックな方法}では、平均モデルについてはパラメトリックに仮定する一方、データの分散構造については完全には仮定しない。
+\textbf{セミパラメトリックな方法}では、平均モデルについてはパラメトリックに仮定する一方、
+データの分散構造については正確な仮定を必要としない。
 修正ポアソン回帰がセミパラメトリックな方法の1つでありある。
 セミパラメトリックな方法は平均構造が正しく指定されていれば、回帰係数推定量の一致性（consistency）は保たれる。
 一方で、分散構造の仮定は主として推定効率（efficiency）や標準誤差推定に影響する。
@@ -181,4 +182,87 @@ $E[Y_i \mid X_i] = X_i^T\beta$
 という平均モデルが適切であれば、OLS推定量は一致性を持つ。
 
 % ==================================================
+\subsubsection{具体例: 恒等リンクと正規分布}
+誤差項に正規分布を仮定すると、応答変数は
+\[
+Y_i \sim N(a + b x_i,\sigma^2)
+\]
+に従う。平均構造は
+\[
+E[Y_i \mid x_i] = a + b x_i
+\]
+である。
+定数項を省略すると、対数尤度は
+\[
+\ell(a,b)
+=
+- \frac{1}{2\sigma^2}\sum_{i=1}^n(y_i-a-bx_i)^2
+\]
+となる。
+対数尤度を \(b\) で微分すると、
+\[
+\frac{\partial \ell}{\partial b}
+= -\frac{1}{2\sigma^2}\cdot2
+\sum_{i=1}^n(y_i-a-bx_i)(-x_i)
+\]
+整理すると、
+\[
+\frac{\partial \ell}{\partial b}
+=\frac{1}{\sigma^2}\sum_{i=1}^nx_i(y_i-a-bx_i)
+\]
+MLEではこれを0と置くと、尤度方程式は以下のようになる。
+\[
+\sum_{i=1}^n
+x_i(y_i-a-bx_i)=0
+\]
 
+切片 \(a\) も同時に推定すると、
+\[
+\hat b
+=
+\frac{\sum_{i=1}^n(x_i-\bar x)(y_i-\bar y)}{
+\sum_{i=1}^n(x_i-\bar x)^2}
+\]
+を得る。
+
+次に、推定値の平均と分散を調べるために\(\hat b\) を誤差項で書き直す
+モデル
+\[y_i=a+b x_i+\varepsilon_i\]
+\[\bar y=a+b\bar x+\bar\varepsilon\]
+なので、
+
+\[
+y_i-\bar y
+=
+b(x_i-\bar x)
++
+(\varepsilon_i-\bar\varepsilon)
+\]
+
+となる。
+これを \(\hat b\) に代入すると、
+\[
+\hat b=\frac{\sum_{i=1}^n(x_i-\bar x)\left[b(x_i-\bar x)
++(\varepsilon_i-\bar\varepsilon)\right]}{\sum_{i=1}^n(x_i-\bar x)^2}
+\]
+
+展開すると、
+\[
+\hat b
+=b+\frac{\sum_{i=1}^n(x_i-\bar x)(\varepsilon_i-\bar\varepsilon)}{S_{xx}}
+\]
+
+ただし、
+\[
+\sum_{i=1}^n(x_i-\bar x)\bar\varepsilon
+=\bar\varepsilon\sum_{i=1}^n(x_i-\bar x)=0
+\]
+よって、
+\[
+\hat b=
+b+\frac{\sum_{i=1}^n(x_i-\bar x)\varepsilon_i}{S_{xx}}
+\]
+となる。
+
+この式より、平均構造が正しく推定されていればパラメータ$beta$は正しく推定される。
+また誤差の分散を仮定することで、パラメータ$beta$の信頼区間が得られる。
