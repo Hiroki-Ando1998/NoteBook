@@ -5,3 +5,7 @@
 
 install.package{"gfoRmula"}
 
+library("gfoRmula")
+data("basicdata")
+head(basicdata)
+
