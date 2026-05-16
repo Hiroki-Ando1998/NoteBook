@@ -38,3 +38,6 @@
 \contentsline {subsection}{\numberline {7.3}生存時間データに対する構造ネスト平均モデル}{29}{}%
 \contentsline {subsection}{\numberline {7.4}構造ネスト加速モデル}{29}{}%
 \contentsline {section}{\numberline {8}周辺構造モデル}{30}{}%
+\contentsline {subsection}{\numberline {8.1}通常のIPW推定との違い}{31}{}%
+\contentsline {subsection}{\numberline {8.2}g-formulaとの関係}{32}{}%
+\contentsline {section}{\numberline {9}媒介分析}{34}{}%
