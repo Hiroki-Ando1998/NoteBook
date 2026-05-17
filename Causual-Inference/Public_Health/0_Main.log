@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  16 MAY 2026 14:17
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  17 MAY 2026 15:13
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -392,9 +392,15 @@ LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
 
 [32])
 
-[33] (./10_Mediation_Analysis.tex)
+[33] (./10_Mediation_Analysis.tex
 
-[34] (./0_Main.aux)
+[34]
+
+[35])
+
+[36] (./11_Dynamic_Treatment_Regime.tex)
+
+[37] (./0_Main.aux)
  ***********
 pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2025-06-01> patch level 1
@@ -402,12 +408,12 @@ L3 programming layer <2025-06-09>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 4626 strings out of 468532
- 67613 string characters out of 5452771
+ 4632 strings out of 468532
+ 67822 string characters out of 5452771
  498131 words of memory out of 5000000
- 33136 multiletter control sequences out of 15000+600000
+ 33139 multiletter control sequences out of 15000+600000
  638565 words of font info for 104 fonts, out of 8000000 for 9000
  934 hyphenation exceptions out of 8191
- 57i,8n,65p,480b,230s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,8n,65p,480b,242s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 0_Main.dvi (34 pages, 180056 bytes).
+Output written on 0_Main.dvi (37 pages, 196056 bytes).

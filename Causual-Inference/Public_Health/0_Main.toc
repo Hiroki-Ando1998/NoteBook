@@ -41,3 +41,5 @@
 \contentsline {subsection}{\numberline {8.1}通常のIPW推定との違い}{31}{}%
 \contentsline {subsection}{\numberline {8.2}g-formulaとの関係}{32}{}%
 \contentsline {section}{\numberline {9}媒介分析}{34}{}%
+\contentsline {subsection}{\numberline {9.1}推定アルゴリズム}{36}{}%
+\contentsline {section}{\numberline {10}動的治療レジメン}{37}{}%
