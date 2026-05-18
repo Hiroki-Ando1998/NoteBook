@@ -1,0 +1,47 @@
+\section{Randomized Experiment}
+Randomization ensures that those missing values occurred by chance.
+As a result, effect measures can be computed or, more rigorously, 
+consistently estimated in randomized experiments despite the missing data.
+Also, Randomization is so highly valued because it is expected to produce exchangeabilit.
+In randomirized experiments, it is expected to realized that the counterfactual outcome and the actual treatment are independent, 
+for all values, $Y_i(a) \perp A_i$.  
+
+\subsection{Meaning of Exchangeability}
+Exchangeability is defined as $Y^{a} \perp\!\!\!\perp A$
+This means that the treated and untreated groups would have, on average, 
+the same distribution of outcomes if they were assigned the same treatment level \(a\).
+Intuitively, this implies that individuals who received treatment 
+and those who did not are comparable under the hypothetical scenario 
+in which they had received the same treatment.
+In randomized controlled trials, this assumption usually holds because treatment assignment is randomized.
+On the other hand, $Y \perp\!\!\!\perp A$
+means that the observed outcome \(Y\) is independent of the actual treatment \(A\).
+This corresponds to a situation close to having \uline{no treatment effect}.
+
+\subsection{Confounders and effect modification}
+\begin{itemize}
+    \item Confounders: Variables associated with both the treatment and the outcome that may induce spurious associations.
+    \item Conditional exchangeability: $ Y^{a} \perp\!\!\!\perp A \mid L$
+    \item Stratification: A method that compares treated and untreated individuals within strata of the confounders.
+    \item Modeling approach: A statistical approach that adjusts for confounders through regression or other outcome/treatment models.
+    \item Marginal average: The population-level average outcome obtained after averaging over the distribution of covariates.
+\end{itemize}
+
+
+\subsection{IP weighting and standarization}
+IP weighting yielded the same result as standardization—causal risk ratio.
+This is no coincidence: standardization and IP weighting are mathematically equivalent 
+Each method uses a different set of the probabilities to build the counterfactual tree:  
+IP weighting uses the conditional probability of treatment $A$ given the covariate $L$, 
+standardization uses the probability of the covariate $L$ and 
+the conditional probability of outcome $Y$ given $A$ and $L$.
+
+\subsection{Feasiblity of randomiztion}
+Unfortunately, randomized experiments are often unethical, impractical, or un- timely
+Also, one could question the feasibility of the study even if ethical issues were ignored: 
+(1) double-blind assignment is impossible, 
+(2) individuals assigned to medical treatment may not resign themselves to forego a transplant, and 
+(3) there may not be compatible hearts for those assigned to transplant.  
+Even if the study were feasible, 
+it would still take several years to complete it, and decisions must be made in the interim.  
+Frequently, conducting an observational study is the least bad option.

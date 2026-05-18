@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+
+% --- パッケージの読み込みと余白設定 ---
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{natbib}
+
+\usepackage{titlesec} % 見出し（Section）の書式を制御するために使用
+\usepackage{lipsum}   % サンプルの文章を生成するために使用（不要なら削除可）
+\usepackage[margin=20mm]{geometry} % 上下左右の余白を20mmに設定
+\usepackage{indentfirst} % ★ 追加：全ての段落の先頭にインデントを入れる
+\usepackage[normalem]{ulem}
+
+
+% --- 見出しデザイン統一 ---
+\titleformat{\section}
+{\Large\bfseries}
+{\thesection}{1em}{}
+
+\titleformat{\subsection}
+{\large\bfseries}
+{\thesubsection}{1em}{}
+
+% --- 余白調整 ---
+\titlespacing*{\section}
+{0pt}{20pt}{10pt}
+
+\titlespacing*{\subsection}
+{0pt}{14pt}{6pt}
+
+
+\begin{document}
+
+
+% ==================================================
+\begin{center}
+    {\Huge\bfseries Causual Inference: What If}
+\end{center}
+
+\begin{flushright}
+    {\LARGE\bfseries Hiroki Ando}
+\end{flushright}
+
+\tableofcontents
+
+% ==================================================
+% Import
+% ==================================================
+\newpage
+\section*{\Huge Part 1: Causal inference without models}
+\input{WhatIf_01_definition_of_causal_effect.tex}
+\newpage
+\input{WhatIf_02_Randomized_Experiment.tex}
+\newpage
+\input{WhatIf_03_Observational_Studies.tex}
+
+% ==================================================
+% ==================================================
+
+
+
+\end{document}

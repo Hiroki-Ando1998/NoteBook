@@ -1,0 +1,8 @@
+\contentsline {section}{\numberline {1}Definition of Causual effect}{2}{}%
+\contentsline {subsection}{\numberline {1.1}Assocaition does not mean causual relationship}{2}{}%
+\contentsline {section}{\numberline {2}Randomized Experiment}{3}{}%
+\contentsline {subsection}{\numberline {2.1}Meaning of Exchangeability}{3}{}%
+\contentsline {subsection}{\numberline {2.2}Confounders and effect modification}{3}{}%
+\contentsline {subsection}{\numberline {2.3}IP weighting and standarization}{3}{}%
+\contentsline {subsection}{\numberline {2.4}Feasiblity of randomiztion}{3}{}%
+\contentsline {section}{\numberline {3}Observational Studies}{4}{}%
