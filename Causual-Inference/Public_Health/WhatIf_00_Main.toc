@@ -6,4 +6,6 @@
 \contentsline {subsection}{\numberline {2.3}IP weighting and standarization}{3}{}%
 \contentsline {subsection}{\numberline {2.4}Feasiblity of randomiztion}{3}{}%
 \contentsline {section}{\numberline {3}Observational Studies}{4}{}%
-\contentsline {subsection}{\numberline {3.1}Confounders and effect modification}{4}{}%
+\contentsline {subsection}{\numberline {3.1}Consistency}{4}{}%
+\contentsline {subsection}{\numberline {3.2}Target trial}{4}{}%
+\contentsline {subsection}{\numberline {3.3}What is intervention?}{5}{}%

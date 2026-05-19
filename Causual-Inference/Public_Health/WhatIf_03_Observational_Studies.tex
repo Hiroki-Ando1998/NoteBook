@@ -1,14 +1,95 @@
 \section{Observational Studies}
+Informally, an observational study can be conceptualized as a conditionally randomized experiment 
+if the following conditions (\textbf{identifibility condition}) hold:
+\begin{enumerate}
+    \item The values of treatment under comparison correspond to well-defined interventions (Consistency)
+    \item The conditional probability of receiving every value of treatment, though not decided by the investigators, 
+    depends only on measured covariates $L$ (exchangibility) 
+    \item The probability of receiving every value of treatment conditional on $L$ is greater than zero (Positivity)
+\end{enumerate}
 
 
-\subsection{Confounders and effect modification}
-\begin{itemize}
-    \item Confounders: Variables associated with both the treatment and the outcome that may induce spurious associations.
-    \item Conditional exchangeability: $ Y^{a} \perp\!\!\!\perp A \mid L$
-    \item Stratification: A method that compares treated and untreated individuals within strata of the confounders.
-    \item Modeling approach: A statistical approach that adjusts for confounders through regression or other outcome/treatment models.
-    \item Marginal average: The population-level average outcome obtained after averaging over the distribution of covariates.
-\end{itemize}
+\subsection{Consistency}
+Consistency requires two distinct conditions. 
+
+(1) The intervention defining the counterfactual outcome must be sufficiently well-defined 
+so that the treatment under consideration corresponds to a specific and unambiguous intervention. 
+Merely assigning a treatment label such as “heart transplant,” “exercise,” or “medical therapy” is not sufficient 
+if multiple clinically meaningful versions of the intervention remain possible. 
+The counterfactual outcome $Y^a$ is only scientifically interpretable 
+when the intervention $a$ is defined precisely enough to eliminate substantive ambiguity about what treatment is being contrasted.
+However, a well-defined intervention alone is not sufficient for consistency. 
+
+(2) The observed data must also correspond to that intervention. 
+In other words, individuals with observed treatment value $A=a$ must actually have received the intervention represented by a. 
+If the observed treatment variable only partially captures the intervention of interest—for example, 
+if the data record only whether surgery occurred but not the specific surgical technique, perioperative management, 
+or medication regimen—then the observed outcome $Y$ for individuals with A=a may not equal the counterfactual outcome $Y^a$.
+Therefore, consistency requires both a precise specification of the intervention and a valid linkage between the hypothetical intervention defining the counterfactual and the treatment information available in the observed data.
+
+Achieving consistency may be challenging in observational studies.
+A good practice is to make our reasoning as transparent as possible, 
+so that others can directly challenge our arguments for consistency and 
+our interpretation of the results.
+
+\subsection{Target trial}
+The target trial framework provides a principled way to interpret observational studies within the causal inference framework. 
+The central idea is that an observational analysis should be viewed as an attempt to emulate a hypothetical randomized experiment, 
+referred to as the \textbf{target trial}, that would estimate the causal effect of interest if it could actually be conducted. 
+Under the assumptions of exchangeability, positivity, and consistency, 
+the observational study can be interpreted as approximating a conditionally randomized experiment.
+
+Rather than beginning with the available observational data and then deciding which analyses to perform, 
+the target trial framework reverses the process. 
+Investigators first specify the protocol of the ideal randomized trial they would like to conduct, 
+including the eligibility criteria, treatment strategies, treatment assignment procedures, outcomes, start and end of follow-up, and causal contrasts. 
+They then determine how the available observational data can be used to emulate that trial. 
+If the emulation were perfect, the observational analysis would produce the same result as the target trial itself.
+
+Specifying the target trial also clarifies the meaning of counterfactual outcomes. 
+In randomized experiments, \uline{the treatment variable corresponds directly to interventions implemented} by investigators according to a study protocol. 
+Consequently, the counterfactual outcomes $Y^a$ are well-defined because each treatment value $a$ represents a specific intervention. 
+In observational studies, counterfactual outcomes are similarly well-defined 
+only if the observed treatment variable corresponds to interventions that could, at least conceptually, be implemented in practice.
+
+The framework also highlights that \uline{not all observed variables correspond naturally to interventions}. 
+Variables such as genetic variants, blood pressure, or socioeconomic status may not themselves represent manipulable treatments. 
+In these cases, causal interpretations require consideration of hypothetical interventions that could modify the variable of interest without otherwise affecting the outcome. 
+Therefore, debates about whether a causal effect is meaningful are often equivalent to debates about whether a coherent target trial can be conceptualized.
+Overall, the target trial framework emphasizes that causal inference is fundamentally linked to the specification of interventions. 
+Defining a causal effect requires defining the hypothetical experiment that would generate the corresponding counterfactual outcomes.
+
+
+\subsection{What is intervention?}
+The target trial framework emphasizes that causal effects are only scientifically meaningful 
+when they can be linked to well-defined interventions. 
+When a variable $A$ directly represents an intervention, such as assignment to a medication, 
+the target trial can be conceptualized as a randomized experiment in which individuals are assigned to different values of $A$. 
+However, \uline{many variables of interest in observational studies, such as blood pressure, genetic variants, or socioeconomic status, 
+are not themselves interventions}. 
+In these settings, causal interpretation requires the existence of hypothetical interventions $X$ 
+that could modify the value of A without affecting the outcome Y through pathways other than $A$. 
+These are referred to as DNDE interventions.
+
+For variables such as systolic blood pressure, 
+many researchers believe that some pharmacological or behavioral interventions approximately satisfy these conditions, 
+at least for modest changes in blood pressure. 
+In this case, the causal effect of blood pressure can be interpreted through a target trial 
+in which individuals are randomly assigned to interventions that alter blood pressure levels. 
+In contrast, for variables such as socioeconomic status, 
+many experts doubt that interventions exist which could modify socioeconomic status 
+without simultaneously affecting numerous other determinants of health. 
+As a result, the causal effect of socioeconomic status is often considered poorly defined 
+because no coherent target trial can be clearly specified.
+The framework also highlights that observational analyses implicitly correspond to hypothetical interventions, 
+some of which may be unrealistic. 
+For example, comparing individuals with different body mass index values at baseline 
+may implicitly assume an instantaneous weight-change intervention that does not exist in practice. 
+A more scientifically meaningful analysis would instead emulate a target trial involving gradual 
+and sustained weight reduction over time. 
+Therefore, anchoring observational analyses to explicit target trials helps ensure that causal questions remain connected to feasible 
+or at least conceptually coherent interventions, 
+thereby improving the interpretability and policy relevance of causal inference.
 
 
 

@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  18 MAY 2026 04:17
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  19 MAY 2026 01:28
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -317,9 +317,11 @@ LaTeX Font Info:    Font shape `JY2/gt/m/n' will be
 
 [2] (./WhatIf_02_Randomized_Experiment.tex)
 
-[3] (./WhatIf_03_Observational_Studies.tex)
+[3] (./WhatIf_03_Observational_Studies.tex
 
-[4] (./WhatIf_00_Main.aux)
+[4])
+
+[5] (./WhatIf_00_Main.aux)
  ***********
 pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2025-06-01> patch level 1
@@ -327,12 +329,12 @@ L3 programming layer <2025-06-09>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 3916 strings out of 468532
- 60308 string characters out of 5452771
- 558489 words of memory out of 5000000
- 32438 multiletter control sequences out of 15000+600000
+ 3918 strings out of 468532
+ 60370 string characters out of 5452771
+ 560489 words of memory out of 5000000
+ 32440 multiletter control sequences out of 15000+600000
  639587 words of font info for 103 fonts, out of 8000000 for 9000
  929 hyphenation exceptions out of 8191
  75i,5n,78p,364b,216s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on WhatIf_00_Main.dvi (4 pages, 11200 bytes).
+Output written on WhatIf_00_Main.dvi (5 pages, 22416 bytes).
