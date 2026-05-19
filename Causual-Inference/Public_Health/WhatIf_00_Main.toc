@@ -9,3 +9,6 @@
 \contentsline {subsection}{\numberline {3.1}Consistency}{4}{}%
 \contentsline {subsection}{\numberline {3.2}Target trial}{4}{}%
 \contentsline {subsection}{\numberline {3.3}What is intervention?}{5}{}%
+\contentsline {section}{\numberline {4}Effect modification}{6}{}%
+\contentsline {subsection}{\numberline {4.1}Effect modification or surrogate effect modification}{6}{}%
+\contentsline {subsection}{\numberline {4.2}Why is it important to identify effect modification?}{6}{}%

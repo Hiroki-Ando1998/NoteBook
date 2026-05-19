@@ -1,0 +1,79 @@
+\section{Effect modification}
+
+\subsection{Effect modification or surrogate effect modification}
+It is possible that nationality is simply a marker for the causal factor 
+that is truly responsible for the modification of the effect.  
+For example,  suppose that the quality of heart surgery is better in Greece than in Rome.  
+One would then find effect modification by nationality. 
+An intervention to improve the quality of heart surgery in Rome could eliminate the modification of the causal effect by passport-defined nationality.  
+Whenever we want to emphasize this distinction, 
+we will refer to nationality as a \textbf{surrogate effect  modifier}, and 
+to quality of care as a causal effect modifier.
+Therefore, our use of the term effect modification by $V$ does not necessarily
+imply that V plays a causal role in the modification of the effect.  
+To avoid potential confusions, 
+some authors prefer to use the more neutral term “effect heterogeneity across strata of V ” 
+rather than “effect modification by V.
+
+\subsection{Why is it important to identify effect modification?}
+\begin{enumerate}
+    \item If a factor $V$ modifies the effect of treatment $A$ on outcome $Y$, then the average causal effect may differ across populations with different prevalences of $V$.
+    \item Identifying effect modification helps determine which groups of individuals are most likely to benefit from an intervention.
+    \item The identification of effect modification may provide insight into the biological, social, or other mechanisms leading to the outcome.
+\end{enumerate}
+
+
+\subsection{Stratification, Adjustment, and Effect Modification}
+Stratification can serve two different purposes in causal inference: 
+(1) identifying effect modification and 
+(2) adjusting for confounding. 
+Although these two roles are conceptually distinct, 
+they are often treated as equivalent in practice.
+
+Investigators are interested in determining 
+whether the causal effect of heart transplant treatment $A$ on mortality $Y$ differed between Greeks and Romans. 
+Here, nationality $V$ was considered a potential effect modifier, 
+while other variables $L$ were treated as confounders. 
+To assess effect modification, the population was stratified according to $V$, and 
+standardization or inverse probability weighting (IP weighting) was then used to adjust for $L$. 
+In this framework, stratification is used to examine heterogeneity of treatment effects, 
+whereas standardization or IP weighting is used to remove confounding bias.
+However, in epidemiologic practice, stratification is often used directly as a method for adjustment. 
+Investigators commonly divide the data into strata defined by the confounder $L$ and 
+compute effect measures separately within each stratum. 
+For example, they may calculate the stratum-specific risk ratio
+\[
+\frac{\Pr(Y=1 \mid A=1, L=l)}
+{\Pr(Y=1 \mid A=0, L=l)}
+\]
+for each value of $l$. Under the assumption of conditional exchangeability,
+\[
+Y^a \perp\!\!\!\perp A \mid L,
+\]
+these stratum-specific associational measures can be interpreted causally because
+\[
+\Pr(Y=1 \mid A=a, L=l)
+=
+\Pr(Y^a=1 \mid L=l).
+\]
+Thus, the risk ratio within each stratum measures the average causal effect among individuals with $L=l$.
+A key distinction is that these stratum-specific effects are conditional effect measures, 
+whereas the quantities obtained through standardization or IP weighting are typically marginal effect measures 
+that describe the average causal effect in the entire population. 
+Stratification therefore produces multiple causal effect estimates, 
+each corresponding to a different subgroup, rather than a single population-average effect.
+This also emphasizes an important practical limitation of stratification. 
+To achieve conditional exchangeability, 
+one must stratify on all variables required for confounding adjustment. 
+One cannot estimate the causal effect among Romans simply by restricting to the stratum $V=0$, 
+because nationality alone may not sufficiently control confounding. 
+As the number of confounders increases, the number of strata grows rapidly, making stratification difficult to implement in practice.
+Another limitation is positivity. 
+If a stratum contains only treated or only untreated individuals, the causal effect cannot be estimated within that subgroup. 
+This problem becomes increasingly severe as strata become more finely divided.
+For these reasons, modern causal inference methods often separate the tasks of 
+confounding adjustment and effect modification assessment. 
+Standardization or IP weighting is used to control for confounding variables $L$, 
+while stratification is reserved for examining 
+whether the treatment effect varies across levels of an effect modifier $V$. 
+This separation provides a more flexible and scalable framework for causal inference.
