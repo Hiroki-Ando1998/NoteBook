@@ -1,1 +1,51 @@
 \section{Graphical representation of causual effect}
+
+Causal diagrams are a simple way to encode our subject-matter knowledge, and our assumptions, 
+about the qualitative causal structure of a problem. 
+But, as  described  in  the  next  sections, causal diagrams also encode information about potential associations 
+between the variables in the causal network.  
+It is precisely this simultaneous representation of association 
+and causation that makes causal diagrams such an attractive too.
+
+\subsection{d-separation}
+\begin{itemize}
+    \item \textbf{Rule 1 (Collider blocks a path):}  
+    If no variables are conditioned on, a path is blocked when two arrowheads collide at a variable on the path (a collider).  
+    Example:
+    \[
+    A \to Y \leftarrow L
+    \]
+    The path between \(A\) and \(L\) is blocked by the collider \(Y\).
+
+    \item \textbf{Rule 2 (Conditioning on a non-collider blocks a path):}  
+    A path is blocked if it contains a non-collider that has been conditioned on.  
+    Example:
+    \[
+    A \to B \to Y
+    \]
+    Conditioning on \(B\) blocks the path between \(A\) and \(Y\).
+
+    \item \textbf{Rule 3 (Conditioning on a collider opens a path):}  
+    A collider does not block a path if the collider itself has been conditioned on.  
+    Example:
+    \[
+    A \to L \leftarrow Y
+    \]
+    Conditioning on \(L\) opens the path between \(A\) and \(Y\).
+
+    \item \textbf{Rule 4 (Conditioning on a descendant of a collider opens a path):}  
+    A collider does not block a path if one of its descendants has been conditioned on.  
+    Example:
+    \[
+    A \to L \leftarrow Y \to C
+    \]
+    Conditioning on the descendant \(C\) opens the path through the collider \(L\).
+\end{itemize}
+
+A path is blocked if and only if:
+\begin{enumerate}
+    \item it contains a non-collider that has been conditioned on, or
+    \item it contains a collider that has not been conditioned on and has no conditioned descendants.
+\end{enumerate}
+
+Two variables are said to be \emph{d-separated} if all paths between them are blocked; otherwise, they are \emph{d-connected}.
