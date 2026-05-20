@@ -12,3 +12,8 @@
 \contentsline {section}{\numberline {4}Effect modification}{6}{}%
 \contentsline {subsection}{\numberline {4.1}Effect modification or surrogate effect modification}{6}{}%
 \contentsline {subsection}{\numberline {4.2}Why is it important to identify effect modification?}{6}{}%
+\contentsline {subsection}{\numberline {4.3}Stratification, Adjustment, and Effect Modification}{6}{}%
+\contentsline {section}{\numberline {5}Interaction}{8}{}%
+\contentsline {subsection}{\numberline {5.1}Definition}{8}{}%
+\contentsline {subsection}{\numberline {5.2}Counterfactual Interaction vs. Sufficient-Cause Interaction}{8}{}%
+\contentsline {section}{\numberline {6}Graphical representation of causual effect}{9}{}%

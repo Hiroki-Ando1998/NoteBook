@@ -1,0 +1,74 @@
+\section{Interaction}
+\subsection{Definition}
+When the causal effect is measured on the risk difference scale, 
+we say that there is interaction between $A$ and $E$ on the additive scale if
+\[
+\Pr\left(Y^{a=1,e=1}=1\right)
+-
+\Pr\left(Y^{a=0,e=1}=1\right)
+\neq
+\Pr\left(Y^{a=1,e=0}=1\right)
+-
+\Pr\left(Y^{a=0,e=0}=1\right)
+\]
+Notably, the concept of interaction completly differs from the concept of effect modification,
+although mathematical exressions are similar to each other.
+Indeed, when treatment $E $is randomly assigned, then the concepts of interaction and effect modification coincide.
+However, it is important to understand the difference of them.
+The concept of interation refers to the causal effect of $V$
+While, the concept of effect modification refers to the causal effect of $A$.
+The concept is relevant to identification requirements.
+Because interaction is concerned with the joint effect of two (or more) treatments $A$ and $E$, 
+identifying interaction requires exchangeability, positivity, and consistency for both treatments.
+One may be willing to assume (conditional) exchangeability for Treatment $A$ but not for treatment $E$,
+when estimating the causal effect of $A$ in subgroups defined by $E$ in a randomized experiment. 
+In that case, one cannot generally assess the presence of interaction between $A$ and $E$, 
+but can still assess the presence of effect modification by $E$.
+
+\subsection{Counterfactual Interaction vs. Sufficient-Cause Interaction}
+It is important to distinguish between two different concepts of interaction in causal inference: 
+(1) counterfactual interaction (What happens?) and 
+(2) sufficient-cause interaction (How does it happen?). 
+Although these concepts are related, 
+they operate at different conceptual levels and answer different scientific questions.
+
+Counterfactual interaction is defined 
+in terms of contrasts between population-level counterfactual outcomes. 
+Specifically, interaction between treatments $A$ and $E$ exists 
+when the causal effect of $A$ differs according to the level of $E$. 
+For example, there is interaction on the additive scale if
+\[
+\Pr(Y^{a=1,e=1}=1)-\Pr(Y^{a=0,e=1}=1)
+\neq
+\Pr(Y^{a=1,e=0}=1)-\Pr(Y^{a=0,e=0}=1).
+\]
+This definition is entirely based on comparisons of counterfactual risks under different hypothetical interventions. 
+Importantly, it does not require any knowledge about the biological, chemical, or social mechanisms 
+through which the treatments operate. 
+As long as the assumptions of exchangeability, positivity, and consistency 
+hold for both treatments, counterfactual interaction can in principle be identified from an ideal randomized experiment. 
+Therefore, counterfactual interaction is fundamentally 
+a population-level concept based on contrasts of average causal effects.
+
+In contrast, sufficient-cause interaction refers to an \uline{individual-level causal mechanism}. 
+Under the sufficient-component-cause framework, 
+an interaction exists when two treatments jointly participate in the same sufficient cause of the outcome. 
+In other words, neither treatment alone is sufficient to produce the outcome, 
+but their combined presence is sufficient in some individuals. 
+For example, suppose there exists an individual for whom
+\[
+Y^{a=1,e=1}=1,
+\qquad
+Y^{a=1,e=0}=0,
+\qquad
+Y^{a=0,e=1}=0.
+\]
+In this case, the outcome occurs only when both treatments are present simultaneously. 
+This represents a mechanistic form of interaction 
+because the two treatments work together to generate the outcome in that individual.
+Thus, the key distinction is that 
+counterfactual interaction concerns differences in average causal effects across intervention scenarios 
+at the population level, 
+whereas sufficient-cause interaction concerns the underlying causal mechanisms operating within individuals. 
+A statistical interaction observed at the population level 
+does not necessarily imply the existence of a mechanistic sufficient-cause interaction, and vice versa.
