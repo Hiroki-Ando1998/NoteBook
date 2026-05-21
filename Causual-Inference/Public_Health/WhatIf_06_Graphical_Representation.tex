@@ -8,6 +8,18 @@ It is precisely this simultaneous representation of association
 and causation that makes causal diagrams such an attractive too.
 
 \subsection{d-separation}
+d-separation is a graphical criterion used in causal directed acyclic graphs (DAGs) 
+to determine whether the paths transmitting statistical association between two variables are blocked or open. 
+The importance of d-separation lies in the fact that 
+it allows us to determine conditional independence relationships 
+directly from the graphical structure of a DAG, without relying solely on observed data. 
+In other words, by examining the paths in the graph and applying the d-separation rules, 
+we can identify whether two variables should be statistically independent conditional on a set of variables.
+This is fundamental in causal inference because it helps us determine:
+(1) which variables should be adjusted for to control confounding,
+(2) which variables should not be conditioned on because they induce collider bias, and
+(3) whether a causal effect is identifiable from the observed data.
+Under the causal Markov assumption, d-separation implies conditional independence. Therefore, causal diagrams provide a systematic way to infer probabilistic relationships from causal structure.
 \begin{itemize}
     \item \textbf{Rule 1 (Collider blocks a path):}  
     If no variables are conditioned on, a path is blocked when two arrowheads collide at a variable on the path (a collider).  
@@ -48,4 +60,24 @@ A path is blocked if and only if:
     \item it contains a collider that has not been conditioned on and has no conditioned descendants.
 \end{enumerate}
 
-Two variables are said to be \emph{d-separated} if all paths between them are blocked; otherwise, they are \emph{d-connected}.
+\subsection{Matching is not faithful}
+In a matched study, the analysis is restricted to individuals selected into the matched cohort, 
+represented by conditioning on \(S=1\). 
+According to the d-separation rules, conditioning on \(S\) opens the collider path
+\[
+L \to S \leftarrow A,
+\]
+while the direct path
+\[
+L \to A
+\]
+remains open. 
+Therefore, one would generally expect \(L\) and \(A\) to be conditionally associated given \(S\).
+However, matching is specifically designed to balance the distribution of \(L\) across treatment groups, 
+making \(L\) and \(A\) conditionally independent in the matched sample. 
+This apparent contradiction arises because matching induces an association 
+through the collider path \(L \to S \leftarrow A\) that is equal in magnitude 
+but opposite in direction to the association through the path \(L \to A\). 
+As a result, the two associations perfectly cancel each other out.
+Consequently, the observed data distribution becomes unfaithful to the causal DAG, 
+since open paths exist graphically even though no statistical association is observed.
