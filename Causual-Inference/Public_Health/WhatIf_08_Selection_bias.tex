@@ -1,1 +1,130 @@
 \section{Selection bias}
+Selection bias occurs when conditioning on a collider (or its descendant)
+creates a noncausal association between treatment and outcome.
+More generally,
+selection bias can be defined as bias resulting from conditioning
+on a common effect of two variables:
+(1) one variable is either the treatment or associated with the treatment,
+(2) the other variable is either the outcome or associated with the outcome.
+The key reason is that conditioning on the variable \(C\) induces bias when \(C\)
+is a \textbf{collider}, namely a common effect of treatment \(A\) and outcome \(Y\):
+\[
+A \rightarrow C \leftarrow Y.
+\]
+According to the rules of d-separation, conditioning on a collider opens a
+noncausal path between \(A\) and \(Y\), thereby inducing a spurious association.
+If the analysis were not conditioned on \(C\), then the only open path between
+\(A\) and \(Y\) would be the causal path
+\[
+A \rightarrow Y,
+\]
+Therefore, conditioning on a collider produces \textbf{selection bias}.
+In this sense, selection bias can indeed be understood as a form of collider bias.
+
+\subsection{Example: Differential Loss to Follow-Up}
+Consider a longitudinal HIV study evaluating the effect of antiretroviral
+treatment \(A\) on mortality \(Y\).
+Let:
+\begin{itemize}
+    \item \(U\): unmeasured immunosuppression,
+    \item \(L\): symptoms and biomarkers,
+    \item \(C\): censoring or loss to follow-up.
+\end{itemize}
+
+The causal structure is approximately:
+\[
+A \rightarrow C \leftarrow L \leftarrow U \rightarrow Y.
+\]
+Individuals with severe disease (\(U=1\)) are more likely to drop out, and
+treatment may also increase dropout because of side effects.
+When the analysis is restricted to uncensored individuals (\(C=0\)),
+conditioning on the collider \(C\) opens the path
+\[
+A \rightarrow C \leftarrow L \leftarrow U \rightarrow Y.
+\]
+As a result, treatment \(A\) becomes statistically associated with \(U\),
+which in turn affects outcome \(Y\).
+Therefore, an artificial association between treatment and outcome is induced,
+even when the true causal effect is null.
+This is a canonical example of selection bias generated through collider
+conditioning.
+
+\subsection{Examples of Selection Bias}
+Common examples include:
+\begin{itemize}
+    \item Differential loss to follow-up,
+    \item Informative censoring,
+    \item Missing data bias,
+    \item Nonresponse bias,
+    \item Healthy worker bias.
+\end{itemize}
+All of these can be represented using causal diagrams in which conditioning on
+a collider or its descendant induces a noncausal association.
+
+\subsection{If censoring is not asssociated with outcome?}
+In many settings, it is reasonable to assume that censoring \(C\) does not
+directly affect the outcome \(Y\).
+For example, loss to follow-up often has no biological effect on the outcome itself.
+However, even when censoring has no causal effect on \(Y\), censoring remains
+important in causal inference because it can induce selection bias.
+To formalize this idea, consider the counterfactual outcome
+\[
+Y^{a,c=0},
+\]
+This formulation emphasizes that censoring can be viewed as another treatment
+or intervention variable.
+Therefore, the objective is not only to estimate the causal effect of treatment
+\(A\), but rather the effect of a joint intervention on both
+\[
+(A,C).
+\]
+Consequently, eliminating selection bias requires adjustment for confounding
+of the censoring mechanism in addition to confounding of the treatment.
+Selection bias arises because conditioning on censoring status may create
+noncausal associations between treatment and outcome.
+Thus, proper adjustment for the determinants of censoring is essential for
+valid causal inference.
+
+\subsection{Approach for selection bias}
+IP weighting creates a pseudo-population 
+in which censoring has been eliminated 
+while preserving the causal effect of treatment from the original population. 
+In this framework, the counterfactual outcome
+\[
+Y^{a,c=0}
+\]
+represents the outcome that would have been observed 
+if an individual had received treatment \(A=a\) and had not been censored. 
+Conceptually, censoring can therefore be treated as another intervention variable. 
+The goal becomes the estimation of the causal effect of a joint intervention 
+on both treatment and censoring.
+This interpretation is generally reasonable when censoring results 
+from loss to follow-up or nonresponse 
+\uline{because one can imagine an intervention 
+that prevents individuals from dropping out of the study}. 
+However, difficulties arise when censoring corresponds to a competing event. 
+For example, in a study of Alzheimer’s disease, 
+death from other causes prevents the outcome of interest from occurring. 
+Treating death as censoring would imply a hypothetical population 
+in which competing causes of death have been removed. 
+Such an intervention is often not conceptually well defined or realistically feasible, 
+which raises concerns regarding the consistency assumption.
+
+One might argue that \uline{selection bias could be removed 
+through stratification} on covariates \(L\) rather than by IP weighting. 
+In some causal structures, conditioning on \(L\) blocks 
+the backdoor path between censoring and outcome and 
+therefore yields unbiased conditional effect estimates. 
+However, this approach does not always work. 
+In certain structures, \(L\) acts as a collider on a path between treatment and outcome. 
+Conditioning on \(L\) then opens a noncausal path and induces collider bias. 
+As a result, even if the true causal effect is null, 
+the conditional association may differ from the causal effect.
+In contrast, IP weighting avoids this problem 
+because it does not estimate effects conditional on \(L\). 
+Instead, it reweights individuals according to 
+their probability of remaining uncensored and estimates 
+an unconditional causal effect in the reweighted pseudo-population. 
+Therefore, IP weighting can appropriately adjust 
+for selection bias even in situations where standard stratification fails.
+

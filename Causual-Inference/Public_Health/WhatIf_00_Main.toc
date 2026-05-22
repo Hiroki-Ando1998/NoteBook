@@ -24,3 +24,8 @@
 \contentsline {subsection}{\numberline {7.2}Single-world intervention graphs (SWIGs)}{11}{}%
 \contentsline {subsection}{\numberline {7.3}Confounding and observation studies}{12}{}%
 \contentsline {section}{\numberline {8}Selection bias}{13}{}%
+\contentsline {subsection}{\numberline {8.1}Example: Differential Loss to Follow-Up}{13}{}%
+\contentsline {subsection}{\numberline {8.2}Examples of Selection Bias}{13}{}%
+\contentsline {subsection}{\numberline {8.3}If censoring is not asssociated with outcome?}{14}{}%
+\contentsline {subsection}{\numberline {8.4}Approach for selection bias}{14}{}%
+\contentsline {section}{\numberline {9}Measurement bias and non-causual diagram}{15}{}%
