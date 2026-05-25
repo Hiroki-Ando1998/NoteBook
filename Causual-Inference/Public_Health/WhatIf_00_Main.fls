@@ -1,8 +1,8 @@
-PWD c:/NoteBook/NoteBook/Causual-Inference/Public_Health
+PWD c:/GitHub/NoteBook/Causual-Inference/Public_Health
 INPUT c:/texlive/2025/texmf.cnf
 INPUT c:/texlive/2025/texmf-dist/web2c/texmf.cnf
 INPUT c:/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt
-INPUT c:/NoteBook/NoteBook/Causual-Inference/Public_Health/WhatIf_00_Main.tex
+INPUT c:/GitHub/NoteBook/Causual-Inference/Public_Health/WhatIf_00_Main.tex
 OUTPUT WhatIf_00_Main.log
 INPUT c:/texlive/2025/texmf-dist/tex/latex/base/article.cls
 INPUT c:/texlive/2025/texmf-dist/tex/latex/base/article.cls
@@ -123,9 +123,9 @@ INPUT c:/texlive/2025/texmf-dist/tex/latex/amsfonts/umsb.fd
 INPUT c:/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
 INPUT c:/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
 INPUT c:/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm7.tfm
-OUTPUT WhatIf_00_Main.toc
 OUTPUT WhatIf_00_Main.pdf
 INPUT c:/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map
+OUTPUT WhatIf_00_Main.toc
 INPUT ./WhatIf_01_definition_of_causal_effect.tex
 INPUT ./WhatIf_01_definition_of_causal_effect.tex
 INPUT WhatIf_01_definition_of_causal_effect.tex
@@ -157,6 +157,12 @@ INPUT WhatIf_08_Selection_bias.tex
 INPUT ./WhatIf_09_Measurement_Bias.tex
 INPUT ./WhatIf_09_Measurement_Bias.tex
 INPUT WhatIf_09_Measurement_Bias.tex
+INPUT ./WhatIf_10_RandaomVariability.tex
+INPUT ./WhatIf_10_RandaomVariability.tex
+INPUT WhatIf_10_RandaomVariability.tex
+INPUT ./WhatIf_11_Why_Model.tex
+INPUT ./WhatIf_11_Why_Model.tex
+INPUT WhatIf_11_Why_Model.tex
 INPUT WhatIf_00_Main.aux
 INPUT c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 INPUT c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb

@@ -1,0 +1,92 @@
+\section{Random variability}
+
+\subsection{Interpreation of confidence intervals}
+Ordinary 95\% confidence intervals 
+\uline{account only for uncertainty due to random sampling variability} 
+and ignore uncertainty arising from 
+systematic biases such as confounding, 
+selection bias, and 
+measurement error. 
+Because systematic biases do not disappear as sample size increases, 
+confidence intervals can become misleadingly narrow in large studies, 
+creating a false sense of precision and ``overconfidence.'' 
+For this reason, some researchers prefer the term ``compatibility interval,'' 
+emphasizing that the interval merely represents effect sizes 
+that are compatible with the observed data 
+under specific modeling assumptions 
+rather than a range guaranteed to contain the true effect.
+
+\subsection{Myth of super-population}
+Standard confidence intervals are mathematically justified under the assumption 
+that study participants are randomly sampled 
+from a large or effectively infinite population (i.e., super-population), 
+making observations independent and identically distributed. 
+However, this assumption is often unrealistic 
+because real epidemiologic studies rarely involve true random sampling 
+from such populations. 
+In practice, study participants differ in their underlying risks 
+due to genetics, environment, or other individual factors, 
+meaning that the identical-distribution assumption is generally violated.
+
+The reason why the super-population framework persists largely is
+because it simplifies statistical theory and 
+facilitates generalization beyond the observed sample. 
+Researchers are typically interested not only in the individuals enrolled in a study 
+but also in broader target populations. 
+By imagining that study participants were randomly sampled 
+from a hypothetical larger population, 
+standard statistical tools such as binomial models and Wald confidence intervals 
+become mathematically tractable. 
+Nevertheless, this framework should be understood 
+as \uline{a convenient fiction or a ``what-if'' assumption} 
+rather than a literal description of how most studies are conducted.
+
+\subsection{Conditional principal}
+Under the standard interpretation of randomized experiments, 
+treatment assignment guarantees exchangeability 
+between treatment groups in expectation, 
+so the observed associational risk difference is interpreted 
+as an estimate of the causal effect.
+However, the investigators later discover 
+a strong imbalance in cigarette smoking status between the treatment groups. 
+This situation illustrates that 
+randomization does not guarantee exact covariate balance 
+in any particular finite sample. 
+Rather, \uline{it guarantees only that 
+any imbalance arises from random variability rather than systematic manipulation}. 
+The central debate in the passage concerns whether investigators 
+should adjust for the observed imbalance in smoking. 
+
+\begin{enumerate}
+    \item One position argues that 
+adjustment is unnecessary because, 
+across repeated randomized experiments, 
+the unadjusted estimator remains unbiased on average. 
+From this perspective, 
+the observed imbalance in smoking may be 
+offset by imbalances in other unmeasured factors, 
+so conditioning on the observed imbalance may not improve inference.
+   \item The opposing position argues that 
+   inference should condition on the covariate imbalance 
+   actually observed in the study. 
+   This view is motivated by the conditionality principle, 
+   which states that statistical inference should be performed conditional 
+   on ancillary statistics. 
+   In this setting, 
+   the observed association between smoking and treatment assignment functions 
+   as an ancillary statistic 
+   because it affects the precision and bias of estimation 
+   without directly containing information about the causal effect itself.
+\end{enumerate}
+(1) 
+Among all hypothetical repetitions of the experiment, 
+if one restricts attention to those in which smoking and treatment 
+are associated as strongly as in the observed study, 
+then the adjusted estimator is unbiased 
+while the unadjusted estimator becomes biased. 
+Thus, conditional on the observed imbalance, 
+adjustment for smoking is necessary to eliminate confounding. 
+Furthermore, the adjusted estimator is not only conditionally unbiased 
+but also more efficient unconditionally 
+because it corresponds to the maximum likelihood estimator 
+when smoking information is available.

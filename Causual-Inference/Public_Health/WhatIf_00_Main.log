@@ -1,9 +1,9 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.7.3)  22 MAY 2026 16:07
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.7.3)  25 MAY 2026 16:42
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
-**c:/NoteBook/NoteBook/Causual-Inference/Public_Health/WhatIf_00_Main.tex
-(c:/NoteBook/NoteBook/Causual-Inference/Public_Health/WhatIf_00_Main.tex
+**c:/GitHub/NoteBook/Causual-Inference/Public_Health/WhatIf_00_Main.tex
+(c:/GitHub/NoteBook/Causual-Inference/Public_Health/WhatIf_00_Main.tex
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-06-09>
 (c:/texlive/2025/texmf-dist/tex/latex/base/article.cls
@@ -273,61 +273,69 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 LaTeX Font Info:    Trying to load font information for U+msb on input line 2.
  (c:/texlive/2025/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-))
+)
+
+[1
+
+{c:/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}])
 \tf@toc=\write3
 \openout3 = `WhatIf_00_Main.toc'.
 
 
 
-[1
+[2] (./WhatIf_01_definition_of_causal_effect.tex)
 
-{c:/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}] (./WhatIf_01_definition_of_causal_effect.tex)
+[3{c:/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}] (./WhatIf_02_Randomized_Experiment.tex)
 
-[2{c:/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}] (./WhatIf_02_Randomized_Experiment.tex)
+[4] (./WhatIf_03_Observational_Studies.tex
 
-[3] (./WhatIf_03_Observational_Studies.tex
+[5])
 
-[4])
+[6] (./WhatIf_04_Effect_Modification.tex)
 
-[5] (./WhatIf_04_Effect_Modification.tex)
+[7]
 
-[6]
+[8] (./WhatIf_05_Interaction.tex)
 
-[7] (./WhatIf_05_Interaction.tex)
+[9] (./WhatIf_06_Graphical_Representation.tex
 
-[8] (./WhatIf_06_Graphical_Representation.tex
+[10])
 
-[9])
+[11] (./WhatIf_07_Confounding.tex
 
-[10] (./WhatIf_07_Confounding.tex
+[12])
 
-[11])
+[13] (./WhatIf_08_Selection_bias.tex
 
-[12] (./WhatIf_08_Selection_bias.tex
+[14])
 
-[13])
+[15] (./WhatIf_09_Measurement_Bias.tex)
 
-[14] (./WhatIf_09_Measurement_Bias.tex)
+[16] (./WhatIf_10_RandaomVariability.tex)
 
-[15] (./WhatIf_00_Main.aux)
+[17]
+
+[18] (./WhatIf_11_Why_Model.tex)
+
+[19] (./WhatIf_00_Main.aux)
  ***********
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-06-09>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 4852 strings out of 467888
- 76804 string characters out of 5438241
- 575255 words of memory out of 5000000
- 33306 multiletter control sequences out of 15000+600000
+ 4864 strings out of 467888
+ 77174 string characters out of 5438241
+ 576255 words of memory out of 5000000
+ 33312 multiletter control sequences out of 15000+600000
  634650 words of font info for 69 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 73i,6n,77p,365b,141s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 73i,6n,77p,363b,141s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb>
-Output written on WhatIf_00_Main.pdf (15 pages, 153246 bytes).
+Output written on WhatIf_00_Main.pdf (19 pages, 161037 bytes).
 PDF statistics:
- 99 PDF objects out of 1000 (max. 8388607)
- 63 compressed objects within 1 object stream
+ 112 PDF objects out of 1000 (max. 8388607)
+ 72 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
  1 words of extra memory for PDF output out of 10000 (max. 10000000)
 

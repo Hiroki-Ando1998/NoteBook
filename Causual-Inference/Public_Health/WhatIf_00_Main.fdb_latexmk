@@ -1,8 +1,8 @@
 # Fdb version 4
-["pdflatex"] 1779491258.18198 "c:/NoteBook/NoteBook/Causual-Inference/Public_Health/WhatIf_00_Main.tex" "WhatIf_00_Main.pdf" "WhatIf_00_Main" 1779491259.62253 0
-  "WhatIf_00_Main.aux" 1779491259 3787 3563b5691b40acd83f1453248bf86892 "pdflatex"
-  "WhatIf_00_Main.tex" 1779491228 1892 8a0b067fa18d7a341d6c45b44510c3d9 ""
-  "WhatIf_00_Main.toc" 1779491259 2483 6506e1ee06abd83ec77c562d675e8e68 "pdflatex"
+["pdflatex"] 1779752563.08355 "c:/GitHub/NoteBook/Causual-Inference/Public_Health/WhatIf_00_Main.tex" "WhatIf_00_Main.pdf" "WhatIf_00_Main" 1779752564.38183 0
+  "WhatIf_00_Main.aux" 1779752564 4496 6f0c43b91a1b735b4e97ee79464e8923 "pdflatex"
+  "WhatIf_00_Main.tex" 1779752539 2040 2d3c198a75af7b88484d90d59be63bb9 ""
+  "WhatIf_00_Main.toc" 1779752564 2946 2afb1e46929979478e59bd6ed0f806d0 "pdflatex"
   "WhatIf_01_definition_of_causal_effect.tex" 1779091410 1706 0e38581c0cb945fa2fc3a6ce291e3367 ""
   "WhatIf_02_Randomized_Experiment.tex" 1779102906 3113 729b3e567483bce5a65028b855f88fa0 ""
   "WhatIf_03_Observational_Studies.tex" 1779179501 7490 ecc38a3474f67a45fa11081b3b9a951e ""
@@ -11,8 +11,10 @@
   "WhatIf_06_Graphical_Representation.tex" 1779264483 4231 a510ac3d8e405bf78954c6fea53c73c3 ""
   "WhatIf_07_Confounding.tex" 1779335653 4336 e088f942c96672e567cd8e5fd2971254 ""
   "WhatIf_08_Selection_bias.tex" 1779491020 6128 716b7db1be2aae6bf6128c0a0b5efffe ""
-  "WhatIf_09_Measurement_Bias.tex" 1779491255 50 e3262d127f4087b72ade06e2a0711e20 ""
-  "c:/NoteBook/NoteBook/Causual-Inference/Public_Health/WhatIf_00_Main.tex" 1779491228 1892 8a0b067fa18d7a341d6c45b44510c3d9 ""
+  "WhatIf_09_Measurement_Bias.tex" 1779678680 1756 63edf147510473a5e324a21e1ce45692 ""
+  "WhatIf_10_RandaomVariability.tex" 1779752293 4548 2ced59ea260f67d9cbeb8788f8fd255f ""
+  "WhatIf_11_Why_Model.tex" 1779752560 21 e46a8eafabbc1c6d6bf58cad473a56f4 ""
+  "c:/GitHub/NoteBook/Causual-Inference/Public_Health/WhatIf_00_Main.tex" 1779752539 2040 2d3c198a75af7b88484d90d59be63bb9 ""
   "c:/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1751537586 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "c:/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1751544687 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "c:/texlive/2025/texmf-dist/fonts/tfm/jknappen/ec/tcrm1095.tfm" 1751542324 1536 02c06700a42be0f5a28664c7273f82e7 ""
