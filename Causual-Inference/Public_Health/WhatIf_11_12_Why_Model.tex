@@ -1,0 +1,267 @@
+\section{Why models?}
+Saturated models
+
+\section{IP weighting and Marginal models}
+
+\subsection{Standared IP weighting}
+IPW is a method used to construct a pseudo-population in which 
+the treatment assignment is independent of the covariates. 
+The basic IP weight is defined as
+\[
+W_A = \frac{1}{f(A \mid L)},
+\]
+Individuals who receive a treatment that is unlikely 
+given their covariates receive large weights, 
+while individuals whose treatment assignment is highly predictable receive smaller weights. 
+Through this weighting process, the original study population is transformed 
+into a pseudo-population in which treatment assignment no longer depends on the covariates.
+
+Under the standard nonstabilized weights \(1/f(A \mid L)\), 
+the average weight is typically greater than one. 
+For a binary treatment, the expected average weight is approximately 2, 
+which can be interpreted as creating a pseudo-population 
+that is roughly twice the size of the original population. 
+Intuitively, the weighting scheme behaves as if each individual contributes 
+to both the treated and untreated worlds. 
+However, multiplying all weights by a constant does not change 
+the resulting causal effect estimate. For example, the weights
+\[
+\frac{0.5}{f(A \mid L)}
+\]
+produce the same effect estimate as
+\[
+\frac{1}{f(A \mid L)},
+\]
+except that the resulting pseudo-population has the same size 
+as the original population rather than being twice as large.
+
+This observation motivates the use of stabilized weights, which are defined as
+\[
+SW_A = \frac{f(A)}{f(A \mid L)}.
+\]
+Here, the numerator \(f(A)\) represents the marginal probability of treatment in the original population. T
+he key purpose of the numerator is to reduce the variability of the weights. 
+In practice, nonstabilized weights can become extremely large 
+when the conditional treatment probability \(f(A \mid L)\) is close to zero. 
+Large weights increase the variance of the estimator and 
+can lead to unstable inference and wide confidence intervals. 
+By introducing the marginal treatment probability in the numerator, 
+stabilized weights shrink the magnitude of extreme weights and improve statistical efficiency.
+Importantly, stabilized and nonstabilized weights generally produce 
+the same point estimate of the causal effect 
+because they differ mainly by a scaling factor. 
+However, stabilized weights often lead to narrower confidence intervals and more stable estimation, 
+particularly in models that are not saturated. 
+
+Another important property of stabilized weights is that 
+their expected mean is equal to one. 
+This occurs because the stabilized pseudo-population has approximately the same size as 
+the original study population. 
+In empirical analyses, researchers often check 
+whether the estimated stabilized weights have mean close to one. 
+Substantial deviations from one may indicate 
+misspecification of the propensity score model or potential violations of the positivity assumption.
+
+\subsection*(Why the Mean of Stabilized IP Weights Equals One)
+Consider the stabilized inverse probability weight
+\[SW=\frac{f(A)}{f(A \mid L)},\]
+The numerator \(f(A)\) is the marginal distribution of treatment, 
+while the denominator \(f(A \mid L)\) is the conditional distribution of treatment given the covariates.
+
+Starting from the definition of expectation,
+\[E\left[\frac{f(A)}{f(A \mid L)}\right],\]
+we apply the law of iterated expectations:
+\[E\left[\frac{f(A)}{f(A \mid L)}\right]=E_L
+\left[E\left(\frac{f(A)}{f(A \mid L)}\middle| L\right)\right].\]
+
+Now consider the inner conditional expectation. 
+Conditional on \(L\), only the treatment variable \(A\) remains random. Therefore,
+\[E\left(\frac{f(A)}{f(A \mid L)}\middle| L\right)=\sum_a\frac{f(a)}{f(a \mid L)}f(a \mid L).\]
+
+The conditional probabilities \(f(a \mid L)\) cancel:
+\[=\sum_a f(a).\]
+Since \(f(a)\) is a probability distribution over all possible treatment values,
+\[\sum_a f(a)=1.\]
+
+Thus,
+\[E\left(\frac{f(A)}{f(A \mid L)}\middle| L\right)=1.\]
+
+Substituting this result back into the outer expectation gives
+\[E(SW)=E_L[1]=1.\]
+
+Therefore, the stabilized inverse probability weights have mean one:
+\[E\left[\frac{f(A)}{f(A \mid L)}\right]=1.\]
+
+This property explains why stabilized weights preserve the overall size of the pseudo-population, unlike nonstabilized weights such as
+\[\frac{1}{f(A \mid L)},\]
+whose expected value is generally larger than one.
+
+
+\subsection*{IP weighting for continuous treatments}
+For stabilized inverse probability weights,
+\[SW_A = \frac{f(A)}{f(A \mid L)},\]
+the conditional distribution \(f(A \mid L)\) must be estimated. 
+When the treatment \(A\) is dichotomous, 
+\(f(A \mid L)\) is simply a conditional probability, and 
+logistic regression can be used to estimate \(\Pr[A=1 \mid L]\). 
+However, when the treatment is continuous, 
+\(f(A \mid L)\) becomes a probability density function rather than a probability. 
+Estimating a conditional density is substantially more difficult, 
+especially when the covariates \(L\) are high-dimensional or contain continuous variables. 
+As a result, inverse probability weighting for continuous treatments can be unstable and 
+potentially dangerous if the density model is misspecified.
+
+In the example discussed in the text, the conditional density \(f(A \mid L)\) was assumed to follow a normal distribution with mean
+\[
+\mu_L = E[A \mid L]
+\]
+and constant variance \(\sigma^2\). 
+A linear regression model was then used to estimate the conditional mean and the residual variance. 
+The marginal density \(f(A)\) in the numerator was also assumed to follow a normal distribution. 
+However, the resulting effect estimates may be highly sensitive to 
+the modeling assumptions used for estimating the conditional density. 
+Therefore, careful model specification is essential 
+when applying IP weighting to continuous treatments.
+Because of these challenges, 
+the development of more stable and robust methods for estimating inverse probability weights 
+remains an active area of methodological research.
+
+
+\subsection{IPW weighting and weighted least square}
+IPW and conventional regression adjustment represent two different approaches 
+for controlling confounding in causal inference. 
+In standard regression adjustment, 
+confounders are included directly in the outcome model. 
+For example, one may fit a model of the form
+\[E[Y \mid A, L]=\beta_0 + \beta_1 A + \beta_2 L,\]
+In this approach, confounding adjustment is achieved 
+through modeling the relationship between the outcome and the covariates. 
+The parameters are typically estimated using ordinary least squares without weighting. 
+Thus, the regression model itself is responsible for controlling confounding.
+
+In contrast, marginal structural models estimated using 
+inverse probability weighting handle confounding differently. 
+Rather than including the confounders directly in the outcome model, 
+IPW attempts to create a pseudo-population 
+in which treatment assignment is independent of the confounders. 
+This is achieved by assigning each individual a weight 
+based on the inverse probability of receiving the treatment they actually received. 
+The stabilized inverse probability weight is commonly written as
+\[W_i=\frac{f(A_i)}{f(A_i \mid L_i)}.\]
+After weighting, the pseudo-population resembles a randomized experiment 
+in which the treatment is no longer associated with the confounders. 
+As a result, the outcome model can often be specified without including \(L\). 
+For example, one may fit a marginal structural model such as
+\[E[Y \mid A]=\theta_0 + \theta_1 A\]
+using weighted least squares. 
+In this setting, the causal adjustment is performed through the weights 
+rather than through covariate adjustment within the regression model itself.
+
+The weighted least squares estimator minimizes
+\[\sum_i W_i (Y_i - \hat{Y}_i)^2,\]
+where \(W_i\) represents the inverse probability weight for individual \(i\). 
+The weights effectively re-balance the data 
+so that treated and untreated individuals become comparable with respect to the confounders.
+
+Although regression adjustment and IPW are conceptually distinct, they can also be combined. 
+For example, one may include confounders in the outcome model 
+while simultaneously applying inverse probability weights. 
+Such approaches are known as doubly robust methods, 
+augmented inverse probability weighting, or 
+targeted learning methods. 
+These estimators attempt to achieve robustness 
+by relying on both the treatment model and the outcome model.
+
+
+\subsection{Censoring and missing data}
+In causal inference, 
+missing outcome data and loss to follow-up are often treated 
+as forms of censoring that may introduce selection bias. 
+In the smoking cessation example, 
+the analysis was restricted to individuals 
+whose body weight was observed at the end of follow-up. 
+Although 1629 individuals met the eligibility criteria, 
+only 1566 had measured body weight in 1982, 
+while 63 individuals were excluded because their outcomes were missing. 
+Restricting the analysis to individuals with observed outcomes 
+corresponds to conditioning on being uncensored, denoted by \(C=0\), where
+\[
+C =
+\begin{cases}
+1 & \text{if the outcome is unobserved (censored)} \\
+0 & \text{if the outcome is observed (uncensored)}.
+\end{cases}
+\]
+
+This type of complete-case analysis can induce selection bias. 
+The key problem is that censoring is often associated with 
+both treatment assignment and predictors of the outcome. 
+In the example, smoking cessation status was associated with 
+censoring because quitters were more likely to be censored than nonquitters. 
+In addition, baseline body weight, which predicts future weight gain, 
+was also associated with censoring. 
+Consequently, conditioning on \(C=0\) may create a \uline{collider structure} 
+that induces a spurious association between treatment and outcome, 
+even under the null hypothesis of no causal effect.
+
+The causal effect of interest is therefore 
+not simply the contrast between treated and untreated individuals 
+among those observed, 
+but rather the effect that would have been observed if nobody had been censored. 
+Formally, the target quantities become
+\[E[Y^{a=1,c=0}]\quad \text{and} 
+\quadE[Y^{a=0,c=0}],\]
+which represent the expected outcomes under treatment interventions 
+together with an intervention preventing censoring. 
+The causal effect of interest is then
+\[E[Y^{a=1,c=0}] - E[Y^{a=0,c=0}].\]
+
+Inverse probability weighting can be extended to account for both confounding and censoring. 
+In addition to the treatment weight
+\[W_A = \frac{1}{f(A \mid L)},\]
+a censoring weight is introduced:
+\[W_C = \frac{1}{\Pr(C=0 \mid L,A)}\]
+for uncensored individuals, 
+while censored individuals receive weight zero because their outcomes are unavailable. 
+The combined weight becomes
+\[W_{A,C} = W_A \times W_C.\]
+
+The intuition behind the censoring weight is that 
+individuals who remain under observation despite having characteristics 
+associated with a high probability of censoring are 
+given larger weights because they represent similar individuals who were lost to follow-up. 
+Through this weighting process, 
+a pseudo-population is created 
+in which censoring no longer depends on measured covariates or treatment assignment.
+
+Stabilized censoring weights are often preferred 
+because they reduce the variability of the weights and improve statistical efficiency. 
+These weights are defined as
+\[
+SW_C =
+\frac{\Pr(C=0 \mid A)}
+{\Pr(C=0 \mid L,A)}.
+\]
+
+Unlike nonstabilized weights, 
+stabilized weights do not eliminate censoring entirely in the pseudo-population. 
+Instead, they create a pseudo-population 
+in which censoring occurs randomly with respect to the measured covariates. 
+In this setting, selection may still occur, 
+but selection bias is removed because censoring is no longer associated 
+with prognostic factors after weighting.
+
+To estimate the censoring probabilities, a logistic regression model is typically fitted for
+\[\Pr(C=0 \mid L,A).\]
+The resulting estimated censoring weights are multiplied 
+by the treatment weights, and weighted regression is 
+then used to estimate the causal effect. 
+In the smoking cessation example, 
+the combined stabilized weights produced an estimated average weight gain 
+very similar to the estimate obtained without censoring adjustment, 
+suggesting either that censoring bias was small or 
+that the measured covariates were insufficient to fully adjust for it.
+
+
+
+
