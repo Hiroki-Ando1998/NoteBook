@@ -1,0 +1,142 @@
+\section{G-estimation of Structual Nested Models}
+
+Structural Nested Mean Models (SNMMs) are causal inference models 
+designed to \uline{directly model causal effects rather than modeling outcomes themselves}. 
+In standard outcome regression approaches, 
+researchers typically model the conditional expectation of the outcome 
+as a function of treatment and covariates, such as
+\[E[Y|A,L].\]
+For example, one may write a regression model of the form
+\[E[Y|A,L]=\beta_0+\beta_1A+\beta_2L,\]
+which attempts to explain the entire outcome process including 
+baseline outcome levels, covariate effects, and treatment effects simultaneously. 
+SNMMs take a different approach because 
+their objective is not to model the outcome itself but rather the causal effect of treatment.
+
+Instead of modeling the outcome, 
+SNMMs directly model contrasts between potential outcomes. For example, an SNMM may specify
+\[E[Y^a-Y^0|L],\]
+which represents the average causal effect of treatment level \(a\) compared 
+with no treatment within levels of covariates \(L\). A simple model may take the form
+\[E[Y^a-Y^0|L]=\beta_1 a,\]
+which implies that treatment has a constant causal effect across all strata of \(L\). 
+If effect modification is allowed, the model may instead be written as
+\[E[Y^a-Y^0|L]=\beta_1 a+\beta_2 aL,\]
+allowing the causal effect to vary according to covariates.
+
+The term ``nested'' originates from settings with time-varying treatments. 
+Suppose treatment is repeatedly assigned over time. 
+The causal effect of later treatments is then defined conditional on earlier treatment histories, 
+creating a sequence of effects that are nested within previous treatment decisions. 
+In this setting, treatment effects are constructed sequentially rather than simultaneously, 
+which motivates the term Structural Nested Model.
+The word ``structural'' reflects the fact that SNMMs are written 
+in terms of potential outcomes such as \(Y^a\), 
+which describe counterfactual outcomes under hypothetical interventions. 
+Because the models are built directly on these counterfactual quantities, 
+they belong to the class of structural causal models.
+The phrase ``mean model'' refers to the fact that SNMMs model expectations rather than entire probability distributions. The quantity of interest is the average causal effect, represented by expressions such as
+\[E[Y^a-Y^0|L].\]
+
+SNMMs are generally estimated using g-estimation rather than ordinary regression. 
+Since counterfactual outcomes cannot be observed directly, 
+g-estimation exploits restrictions implied 
+by conditional exchangeability and searches for parameter values 
+that eliminate residual associations that should not exist under the correct causal model.
+Compared with parametric g-formula approaches, 
+SNMMs typically require fewer modeling assumptions 
+because they avoid explicitly modeling baseline outcome levels and main effects of covariates. 
+As a consequence, they may be more robust to model misspecification. 
+Conceptually, the difference is that traditional regression attempts to 
+explain the entire outcome process and then extracts causal effects from that model, 
+whereas SNMMs begin by directly modeling the causal effect itself.
+
+\subsection{g-estimation}
+The key idea of g-estimation is to identify the correct causal effect parameter 
+by exploiting conditional exchangeability. 
+Suppose that for a candidate parameter value $\psi^\dagger$, we construct
+\[H(\psi^\dagger)=Y-\psi^\dagger A.\]
+If the candidate value $\psi^\dagger$ is equal to the true causal parameter, 
+then $H(\psi^\dagger)$ corresponds to the true counterfactual outcome under no treatment,
+\[H(\psi^\dagger)=Y^0.\]
+Under conditional exchangeability,
+\[Y^0 \perp A \mid L,\]
+which implies that treatment assignment should no longer depend on 
+the untreated counterfactual outcome after conditioning on covariates $L$. 
+Therefore, if $H(\psi^\dagger)$ is truly equal to $Y^0$, then $H(\psi^\dagger)$ should contain 
+no additional information about treatment assignment beyond what is already contained in $L$.
+This idea motivates fitting the logistic regression model
+\[\operatorname{logit}
+\Pr(A=1 \mid H(\psi^\dagger),L)
+=\alpha_0+\alpha_1H(\psi^\dagger)+\alpha_2L.\]
+If the candidate parameter is correct, 
+then the coefficient associated with $H(\psi^\dagger)$ should be zero,
+\[\alpha_1=0.\]
+The intuition is straightforward. 
+If the untreated counterfactual outcome has been correctly reconstructed, 
+then knowledge of that reconstructed outcome should not improve prediction of treatment assignment. 
+In contrast, if the candidate parameter is incorrect, 
+residual association between treatment and the reconstructed outcome remains.
+For example, suppose that the candidate treatment effect is underestimated. 
+In this situation, treated individuals will still tend to have larger values of $H(\psi^\dagger)$ 
+than untreated individuals because insufficient treatment effect has been removed 
+from the observed outcomes. 
+As a result, logistic regression will detect that larger values of $H(\psi^\dagger)$ are associated 
+with treatment assignment, implying
+\[\alpha_1\neq0.\]
+Therefore, candidate parameter values that produce nonzero values of $\alpha_1$ are 
+inconsistent with the exchangeability assumption and are rejected.
+Because infinitely many candidate values are possible, 
+g-estimation searches over a grid of parameter values. 
+For each candidate value $\psi$, the reconstructed outcome
+\[H(\psi)=Y-\psi A\]
+is created, the logistic regression model is fit, and 
+the estimated coefficient $\hat{\alpha}_1$ is recorded. T
+he estimate of the causal parameter is then chosen 
+as the value of $\psi$ that makes $\hat{\alpha}_1$ as close to zero as possible. 
+Thus, g-estimation identifies the causal effect parameter 
+by finding the amount of treatment effect that, when removed from the observed data, 
+produces reconstructed untreated outcomes 
+that are no longer informative about treatment assignment.
+
+
+\subsection{Confidence interval}
+Confidence intervals in g-estimation are typically constructed by inverting hypothesis tests 
+rather than by using the conventional estimate plus or minus a multiple of the standard error. 
+The procedure begins by selecting a candidate causal parameter value $\psi^\dagger$ and 
+constructing the candidate untreated counterfactual outcome
+\[H(\psi^\dagger)=Y-\psi^\dagger A.\]
+For each candidate value, a logistic regression model is fit,
+\[
+\operatorname{logit}
+\Pr(A=1 \mid H(\psi^\dagger),L)
+=\alpha_0+\alpha_1H(\psi^\dagger)+\alpha_2L,\]
+and the null hypothesis
+\[H_0:\alpha_1=0\]
+is tested. If the candidate parameter corresponds to the true causal effect, 
+then the reconstructed untreated outcome should no longer contain information 
+about treatment assignment after conditioning on covariates, 
+implying that the coefficient $\alpha_1$ should be zero.
+The g-estimate is obtained by identifying the value of $\psi^\dagger$ 
+that produces an estimated coefficient $\hat{\alpha}_1$ closest to zero. 
+To construct a 95\% confidence interval, the same procedure is repeated across many candidate values. 
+The confidence interval is defined as the set of candidate values 
+that are not rejected by the hypothesis test at the 5\% significance level. 
+Formally, the confidence interval is given by
+\[\left\{\psi^\dagger:p(\psi^\dagger)>0.05\right\}.\]
+The lower and upper confidence limits correspond to the smallest and 
+largest candidate values satisfying this condition. 
+Thus, confidence intervals are obtained by identifying all plausible causal parameter values 
+that remain compatible with the assumption that $\alpha_1=0$.
+This procedure relies on the duality between hypothesis testing and confidence intervals: 
+inverting a 5\% hypothesis test yields a 95\% confidence interval. 
+In practice, Wald tests are commonly used, although other valid tests may also be applied.
+When inverse probability weighting is used, 
+robust variance estimators often produce conservative confidence intervals 
+that may be wider than necessary. An alternative approach is bootstrap resampling, 
+which repeatedly performs the entire g-estimation procedure and may produce narrower intervals 
+in large samples.
+Importantly, the validity of g-estimation and its confidence intervals does not require 
+individual-level rank preservation. Even if treatment effects vary across individuals, consistency is maintained 
+provided that the reconstructed outcome $H(\beta_1)$ has the same conditional mean as 
+the true untreated counterfactual outcome $Y^0$ given covariates $L$.

@@ -1,0 +1,117 @@
+\section{Outcome regression}
+These methods are not
+designed to handle the complexities associated with causal inference with time-varying treatmen.
+
+One of the most important misunderstandings in applied statistics arises from 
+failing to distinguish prediction from causal inference. 
+When the objective is purely outcome prediction, 
+investigators often seek to include variables that improve predictive performance. 
+Consequently, many traditional variable selection procedures, 
+including forward selection, backward elimination, and stepwise selection, 
+as well as more recent machine learning methods, 
+have been developed primarily to maximize predictive accuracy. 
+These methods can be extremely useful when prediction is the primary objective, 
+especially in high-dimensional settings.
+
+However, approaches designed for prediction do not necessarily perform well 
+when the objective is causal inference. 
+Historically, statistical training has not always clearly separated predictive modeling 
+from causal modeling, leading researchers to frequently apply predictive variable selection procedures within causal analyses. 
+As a consequence, investigators may include variables such as collider in propensity score models or 
+structural models simply because those variables improve prediction, 
+even when they are unnecessary or potentially harmful for causal estimation.
+The goals of causal inference fundamentally differ from those of prediction 
+because causal analyses aim to estimate treatment effects rather than simply forecast outcomes. 
+Therefore, variable selection procedures optimized for predictive accuracy may introduce 
+unnecessary covariates that increase model complexity without improving causal identification. 
+In some situations, this mismatch can worsen performance by increasing estimator variance, 
+reducing stability, or even introducing additional bias. 
+For this reason, variable selection strategies developed for prediction should not automatically 
+be transferred to causal inference settings without carefully considering their consequences 
+for causal estimation.
+
+\section{Instrumental variable selection}
+IV estimation differs from all previously discussed methods in at least three aspects.
+\begin{enumerate}
+    \item IV estimation replaces the assumption of conditional exchangeabil- ity by other assumptions
+    \item Relatively minor violations of the four conditions for IV estimation may result in large biases
+    \item The ideal setting for the applicability of standard IV estimation is more restrictive than that for  other  methods
+\end{enumerate}
+
+
+
+\[\frac{E[Y \mid Z=1]-E[Y \mid Z=0]}{E[A \mid Z=1]-E[A \mid Z=0]}\]
+
+\subsection{Well-known candidates of IV}
+Candidate instrumental variables in observational studies have been proposed in many different contexts, 
+and it is not possible to review all potential candidates comprehensively. 
+However, several broad categories of candidate instruments are commonly encountered in practice, 
+including genetic factors, physician or provider preferences, and measures of access to treatment.
+
+One important category is \textbf{genetic instruments}. 
+In this setting, the proposed instrument \(Z\) is a genetic variant 
+that is associated with treatment \(A\) but is assumed to affect the outcome \(Y\) 
+only through its effect on treatment. 
+The central idea is that genetic variation is determined at conception and 
+therefore may be less susceptible to many forms of confounding that affect observational studies. 
+For example, when studying the causal effect of alcohol consumption on coronary heart disease, 
+researchers may use genetic polymorphisms associated with alcohol metabolism as candidate instruments. 
+A well-known example is the ALDH2 polymorphism in Asian populations. 
+The use of genetic variants as instruments is part of a broader framework commonly 
+referred to as Mendelian randomization.
+
+Another commonly proposed class of instruments involves \textbf{physician or provider preferences}. 
+Here, the proposed instrument \(Z\) represents the tendency of physicians or healthcare 
+providers to prefer one treatment over another. 
+The intuition is that physician preference influences 
+which treatment a patient receives while not directly affecting 
+the patient's outcome except through treatment choice. 
+For example, when estimating the effect of prescribing COX-2 selective 
+versus non-selective nonsteroidal anti-inflammatory drugs on gastrointestinal bleeding risk, 
+physician prescribing preference for one drug class may serve as a candidate instrument. 
+Because true physician preference is typically unobserved, 
+investigators often rely on measurable proxies. 
+One frequently used surrogate measure is the physician's immediately preceding prescription decision, 
+assuming that recent prescribing behavior reflects underlying treatment preferences.
+
+A third category of candidate instruments is based on access to \textbf{treatment}. 
+In this framework, the proposed instrument \(Z\) influences 
+the probability of receiving treatment while not directly affecting the outcome itself. 
+Measures of physical access are frequently used for this purpose. 
+For example, travel time or geographic distance to healthcare facilities has often been proposed 
+as an instrument for treatments delivered at those facilities. 
+Temporal access has also been considered. 
+Calendar time may function as an instrument when treatment availability changes across periods, 
+thereby creating variation in treatment exposure unrelated to individual characteristics. 
+Similarly, treatment price has frequently been proposed as an access-based instrument 
+because cost may influence treatment uptake without necessarily affecting outcomes directly.
+
+\subsection{homogenesity}
+The most general homogeneity condition underlying instrumental variable estimation can be expressed 
+through the relationship between treatment effect heterogeneity and instrument strength heterogeneity. 
+Define
+\[e(U)=E[Y^{a=1}-Y^{a=0}\mid U]\]
+as the treatment effect within levels of the unmeasured factors \(U\), and define
+\[t(U)=E[A\mid Z=1,U]-E[A\mid Z=0,U]\]
+as the strength of the association 
+between the instrument \(Z\) and treatment \(A\) within levels of \(U\). 
+The general homogeneity condition can then be written as
+\[\operatorname{Cov}(e(U),t(U))=0.\]
+This condition implies that heterogeneity in treatment effects is unrelated to heterogeneity 
+in how strongly individuals respond to the instrument. 
+Intuitively, individuals who experience larger treatment effects should not systematically 
+be more responsive, or less responsive, to the instrument itself.
+If individuals with larger treatment effects are not disproportionately influenced by the instrument, 
+then instrumental variable estimation remains interpretable 
+because the weighting induced by the instrument does not distort the target causal effect. 
+However, problems arise when individuals who experience particularly large treatment effects are 
+also those whose treatment decisions are strongly influenced by the instrument. 
+In that case, the instrumental variable estimator becomes disproportionately weighted toward 
+these individuals and no longer represents the average causal effect in the target population.
+From this perspective, homogeneity assumptions can be understood as assumptions 
+about weighting rather than assumptions about identical treatment effects. 
+Instrumental variable methods naturally estimate weighted averages of treatment effects, and 
+homogeneity assumptions ensure that 
+these weights do not systematically distort the causal quantity of interest.
+
+Therefore, without some form of homogeneity assumption, the standard instrumental variable estimator generally does not identify the average treatment effect. Instead, it identifies a treatment effect that is weighted toward individuals whose treatment behavior is more strongly influenced by the instrument. This explains why the standard instrumental variable assumptions alone are insufficient for identifying the average causal effect.

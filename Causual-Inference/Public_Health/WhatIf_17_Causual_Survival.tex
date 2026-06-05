@@ -1,0 +1,266 @@
+\section{Causual Survival analysis}
+
+\subsection{Staggered study entry and administrative censoring}
+When individuals enter a study at different calendar times, 
+administrative censoring times become individual-specific 
+even when the administrative end of follow-up is common to all participants. 
+Consider a study with a common end date of December 31, 2025. 
+Suppose participant A enters the study in 2020, 
+participant B enters in 2022, and 
+participant C enters in 2024. 
+Because follow-up terminates at the same calendar date for all individuals, 
+participant A can potentially be followed for five years, 
+participant B for three years, and 
+participant C for only one year. 
+Consequently, administrative censoring times differ across individuals, 
+with maximum follow-up times of 60, 36, and 12 months, respectively.
+To account for this setting, it is useful to introduce a time-varying censoring indicator, 
+denoted by $C_k$, which indicates whether an individual has been administratively censored by time $k$. 
+Specifically, $C_k=0$ indicates that an individual remains under observation at time $k$, 
+whereas $C_k=1$ indicates that censoring has occurred. 
+For example, if an individual's censoring history is represented as $(0,0,0,0,1,1)$ across months 0 
+through 5, then administrative censoring occurred at the end of month 4.
+The quantity of interest is the survival probability 
+that would have been observed had no individual been censored 
+before the maximum administrative censoring time. Formally, the target estimand is
+\[Pr(D_k=0 \mid A=a,\]
+which represents the probability of remaining alive through time $k$ among individuals receiving treatment level $a$. 
+However, what is directly observed in the data is not this quantity, 
+but rather the subset of individuals who are simultaneously alive and uncensored. 
+These quantities are not equivalent.
+
+The inadequacy of naive estimation can be illustrated using a simple example with $k_{end}=2$. 
+Suppose that nobody is censored before time 1, such that
+\[
+Pr(C_1=0)=1,
+\]
+and suppose that 90\% survive through time 1:
+\[
+Pr(D_1=0)=0.9.
+\]
+Assume that by time 2, half of the survivors are administratively censored:
+\[
+Pr(C_2=0)=0.5,
+\]
+and that among those remaining under observation, 90\% survive through time 2:
+\[
+Pr(D_2=0)=0.9.
+\]
+The observed proportion of individuals who are both alive and uncensored at time 2 is therefore
+\[
+1\times0.9\times0.5\times0.9=0.405.
+\]
+However, this quantity does not represent the survival probability that would have been observed in the absence of censoring. 
+If nobody had been censored, survival would instead be
+\[
+1\times0.9\times1\times0.9=0.81.
+\]
+Thus, simply calculating the proportion of uncensored survivors 
+substantially underestimates the true survival probability.
+To correctly estimate survival, conditional survival probabilities 
+must instead be sequentially multiplied across time:
+\[
+Pr(D_k=0\mid A=a)
+=
+\prod_{m=1}^{k}
+Pr(D_m=0\mid D_{m-1}=0,C_m=0,A=a).
+\]
+This expression calculates survival probabilities among individuals 
+who remain alive and uncensored at each time point and then 
+accumulates these conditional probabilities across follow-up. 
+Conceptually, this approach closely resembles the logic underlying the Kaplan--Meier estimator. 
+For example, if survival probabilities at two successive intervals are both 0.9, 
+then overall survival is obtained as
+\[
+0.9\times0.9=0.81.
+\]
+In practice, estimation often proceeds by modeling the discrete-time hazard:
+\[
+Pr(D_{k+1}=1
+\mid
+D_k=0,
+C_{k+1}=0,
+A=a),
+\]
+which represents the probability of dying during interval $k$ to $k+1$ among individuals 
+who remain alive and uncensored at the beginning of the interval. 
+Logistic regression models are frequently used to estimate these hazards.
+A critical assumption underlying this approach is that administrative censoring behaves as if randomly assigned. 
+If study entry time were effectively random, 
+administrative censoring would be independent of death time. 
+However, this assumption may not hold in practice because study entry date is often associated 
+with calendar time, and calendar time itself may influence outcome risk. 
+For example, individuals entering during the early pandemic period may experience 
+different risks than individuals entering during later periods such as the Omicron era. 
+In such situations, calendar time acts as a baseline confounder and 
+adjustment for baseline calendar time becomes necessary.
+Overall, the key insight is that staggered study entry induces individual-specific administrative censoring times. 
+As a consequence, naive calculations based solely on the proportion of uncensored survivors 
+estimate a joint quantity involving both survival and censoring rather than survival itself. 
+Therefore, valid estimation requires hazard-based approaches that appropriately account for censoring, 
+motivating methods such as inverse probability of censoring weighting and other g-methods.
+
+\subsection{IP weighting}
+The first step of inverse probability weighting is to 
+construct a treatment model to estimate the probability of treatment conditional on baseline covariates. 
+Specifically, a logistic regression model is fitted to estimate
+\[
+Pr(A=1 \mid L),
+\]
+which represents the probability that 
+an individual receives treatment given their observed covariates. 
+For example, an 80-year-old heavy smoker may have a high probability of smoking cessation, 
+such as \(Pr(A=1|L)=0.8\), 
+whereas a younger individual may have a substantially lower probability, such as \(Pr(A=1|L)=0.1\).
+Using these estimated probabilities, stabilized inverse probability weights are calculated. 
+For treated individuals, the stabilized weight is defined as
+\[
+SW_A=
+\frac{Pr(A=1)}
+{Pr(A=1|L)},
+\]
+whereas for untreated individuals the stabilized weight is
+\[
+SW_A=
+\frac{Pr(A=0)}
+{Pr(A=0|L)}.
+\]
+The intuition behind weighting is to give greater influence to individuals 
+whose observed treatment assignment was relatively unlikely given their covariates. 
+For example, consider an older individual who did not quit smoking 
+despite having a low probability of remaining untreated, 
+such as \(Pr(A=0|L)=0.1\). 
+Such an individual receives a weight of \(1/0.1=10\), 
+meaning that this relatively uncommon observation contributes approximately 
+as much information as ten similar individuals.
+Applying these weights creates a pseudo-population 
+in which treatment assignment becomes independent of measured baseline covariates. 
+Prior to weighting, variables such as age may strongly influence treatment assignment, 
+thereby inducing confounding. 
+After weighting, the distribution of baseline covariates becomes balanced across treatment groups, 
+producing a pseudo-population that resembles a randomized experiment and 
+reducing confounding by measured variables.
+The second step consists of fitting a weighted hazards model using person-time data. 
+A weighted logistic regression model is fitted to estimate the discrete-time hazards:
+\[
+\text{logit}
+\left(
+Pr(D_{k+1}^{a}=0
+\mid
+D_k^{a}=0)
+\right).
+\]
+A common specification is
+\[
+\text{logit}
+\left(
+Pr(D_{k+1}^{a}=0
+\mid
+D_k^{a}=0)
+\right)
+=
+\beta_{0,k}
++
+\beta_1 a
++
+\beta_2 ak
++
+\beta_3 ak^2.
+\]
+In this model, \(\beta_1\) represents the treatment effect, 
+whereas \(\beta_2\) and \(\beta_3\) allow the treatment effect to vary over time, 
+including nonlinear temporal changes. 
+Consequently, this weighted hazards model estimates treatment-specific hazard trajectories 
+that would have been observed 
+under hypothetical interventions assigning all individuals to treatment or no treatment.
+Finally, the estimated hazards are converted into survival probabilities 
+by multiplying conditional survival probabilities over time:
+\[
+Pr(D_k^{a}=0)
+=
+\prod_{m=1}^{k}
+Pr(D_m^{a}=0
+\mid
+D_{m-1}^{a}=0).
+\]
+Thus, hazard estimates are first converted into conditional survival probabilities and 
+then sequentially multiplied across follow-up to obtain causal survival curves 
+under each treatment strategy.
+
+
+
+\subsection{Structural nested models for survival outcomes}
+Unlike inverse probability weighting and the parametric g-formula, 
+structural nested models are not designed to estimate survival curves or hazards directly. 
+Instead, structural nested models focus on modeling causal contrasts themselves 
+rather than the components that define those contrasts. 
+Consequently, while methods based on hazards can estimate counterfactual survival probabilities 
+under different treatment strategies, 
+structural nested models generally cannot be used to directly estimate hazards or survival curves.
+
+To address survival outcomes within the structural nested modeling framework, 
+one may instead model survival times directly 
+using \uline{structural nested accelerated failure time (AFT) models}. 
+Let \(T_i^a\) denote the counterfactual survival time for individual \(i\) under treatment level \(a\). 
+Treatment effects can then be characterized through ratios of counterfactual survival times. 
+For example, if the ratio \(T_i^{a=1}/T_i^{a=0}\) exceeds one, 
+treatment increases survival time; if the ratio is less than one, 
+treatment decreases survival time.
+
+A simple structural nested AFT model assumes that treatment multiplicatively shifts survival time according to
+\[
+\frac{T_i^a}{T_i^{a=0}}
+=
+\exp(-\psi a),
+\]
+which can be rewritten as
+\[
+T_i^{a=0}
+=
+T_i^a
+\exp(\psi a).
+\]
+Under this parameterization, negative values of \(\psi\) imply beneficial treatment effects because they correspond to increased survival time, whereas positive values indicate harmful effects. The negative sign is introduced to preserve the conventional interpretation that positive parameters correspond to harm and negative parameters correspond to benefit.
+
+This formulation relies on strong assumptions. First, it is deterministic because counterfactual survival times are assumed to be uniquely determined by observed survival time, treatment, and covariates. Second, it is rank-preserving because individuals maintain their ordering of survival times across treatment conditions. In other words, if one individual would die earlier than another under no treatment, the same ordering must hold under treatment. Although rank preservation is often unrealistic, it is frequently used pedagogically because the resulting g-estimation procedure is easier to understand and extends naturally to more general settings.
+
+If administrative censoring were absent, estimation would proceed using standard g-estimation. Candidate values of the causal parameter \(\psi\) would be proposed, and for each candidate value one would construct transformed survival times:
+
+\[
+H_i(\psi^\dagger)
+=
+T_i
+\exp(\psi^\dagger A_i).
+\]
+
+The correct value of \(\psi\) is the value that removes the association 
+between the transformed survival times and treatment assignment after conditioning on confounders. 
+Conceptually, g-estimation repeatedly proposes candidate treatment effects, 
+removes these effects from observed survival times, and 
+searches for the parameter value that makes treatment independent of the transformed outcomes.
+Administrative censoring substantially complicates this procedure 
+because true survival times are unobserved for censored individuals. 
+Restricting analysis only to individuals with observed failure times introduces selection bias 
+because treatment may influence whether survival times are observable 
+before the administrative end of follow-up.
+This bias can be illustrated using a study with administrative follow-up ending at 60 months. 
+Suppose there are three prognostic groups with untreated survival times of 36, 72, and 108 months. 
+If treatment shortens survival times, 
+intermediate-risk individuals may become observable under treatment but remain censored under no treatment. 
+Consequently, restricting analysis to observed failures creates systematic differences 
+between treatment groups and destroys exchangeability.
+To avoid this problem, analyses using structural nested AFT models introduce artificial censoring. 
+Rather than including all uncensored individuals, 
+analysis is restricted to individuals whose survival times would have been observable 
+regardless of treatment assignment. 
+This approach preserves comparability between treatment groups and 
+avoids selection bias induced by administrative censoring.
+Ultimately, structural nested AFT models estimate causal effects 
+through ratios of survival times rather than through hazards or survival curves. 
+In practice, estimated parameters are often interpreted through quantities such as
+\[
+\exp(-\hat{\psi}),
+\]
+which represents the ratio of survival times under treatment compared with no treatment. 
+Thus, structural nested survival analysis replaces hazard-based causal estimation 
+with direct modeling of treatment effects on survival time itself.

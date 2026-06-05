@@ -1,1 +1,70 @@
 \section{Standardization and the Parameteric G-formula}
+
+Inverse probability weighting and standardization are two major approaches for estimating causal effects under confounding.
+When both estimators are computed nonparametrically without modeling assumptions,
+the IP-weighted estimator and the standardized estimator are mathematically equivalent.
+In this ideal setting, both approaches recover the same causal estimand.
+
+However, in practical applications, statistical models are usually required.
+Inverse probability weighting relies on a model for the treatment assignment mechanism,
+whereas standardization relies on a model for the outcome process.
+Once models are introduced, the equivalence between the two approaches generally no longer holds.
+In particular, misspecification of the treatment model and misspecification of the outcome model
+will not necessarily induce bias of the same magnitude or direction.
+As a result, the two estimators may produce substantially different causal effect estimates.
+
+Because both approaches depend on distinct modeling assumptions,
+modern causal inference often recommends the use of doubly robust estimators.
+These methods combine a treatment model and an outcome model within a single estimation framework.
+A major advantage of doubly robust methods is that the estimator remains consistent
+if either the treatment model or the outcome model is correctly specified,
+even if the other model is misspecified.
+Consequently, doubly robust approaches can provide improved robustness against model misspecification
+and are therefore preferable whenever feasible.
+
+\subsection{Standardization as a Weighted Average of Conditional Means}
+The standardized mean can be interpreted as a weighted average of the conditional means
+\[
+E[Y \mid A=a, C=0, L=l].
+\]
+When all variables in $L$ are discrete, each conditional mean receives a weight equal to the proportion of individuals with covariate values $L=l$, namely
+\[
+\Pr(L=l).
+\]
+In principle, these proportions could be estimated nonparametrically from the observed data by dividing the number of individuals in the stratum defined by $L=l$ by the total number of individuals in the population.
+This is straightforward when the number of confounders is small and each confounder has only a few levels.
+However, the procedure becomes increasingly cumbersome in high-dimensional settings involving many confounders or confounders with multiple categories.
+
+Fortunately, direct estimation of $\Pr(L=l)$ is not necessary.
+Instead, we only need to estimate
+\[
+E[Y \mid A=a, C=0, L=l]
+\]
+for the covariate value of each individual in the study population.
+Suppose there are $n$ individuals indexed by $i=1,\dots,n$, each with covariate vector $L_i$.
+The standardized mean can then be estimated as
+\[
+\frac{1}{n}\sum_{i=1}^{n}
+\widehat{E}[Y \mid A=a, C=0, L_i].
+\]
+This estimator is equivalent to the weighted mean
+\[
+\sum_l E[Y \mid A=a, C=0, L=l]\Pr(L=l),
+\]
+because the latter expression can also be written using the law of total expectation as
+\[
+E\left[
+E[Y \mid A=a, C=0, L]
+\right].
+\]
+Thus, standardization can be understood as averaging the conditional expected outcomes across the empirical distribution of the covariates in the study population.
+
+
+\subsection{the validity of our estimates}
+The validity of our estimates for the target population requires many conditions.
+\begin{enumerate}
+ \item the identifiability conditions of exchangeability, positivity, and con-
+sistency (Chapter 3) need to hold for the observational study to resemble the target trial.
+ \item all variables used in the analysis need to be correctly measured
+ \item all models used in the analysis need to be correctly specified
+\end{enumerate}

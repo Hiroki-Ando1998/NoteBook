@@ -62,7 +62,7 @@ whether the estimated stabilized weights have mean close to one.
 Substantial deviations from one may indicate 
 misspecification of the propensity score model or potential violations of the positivity assumption.
 
-\subsection*(Why the Mean of Stabilized IP Weights Equals One)
+\subsection*{Why the Mean of Stabilized IP Weights Equals One}
 Consider the stabilized inverse probability weight
 \[SW=\frac{f(A)}{f(A \mid L)},\]
 The numerator \(f(A)\) is the marginal distribution of treatment, 
@@ -96,7 +96,6 @@ This property explains why stabilized weights preserve the overall size of the p
 \[\frac{1}{f(A \mid L)},\]
 whose expected value is generally larger than one.
 
-
 \subsection*{IP weighting for continuous treatments}
 For stabilized inverse probability weights,
 \[SW_A = \frac{f(A)}{f(A \mid L)},\]
@@ -125,6 +124,7 @@ when applying IP weighting to continuous treatments.
 Because of these challenges, 
 the development of more stable and robust methods for estimating inverse probability weights 
 remains an active area of methodological research.
+
 
 
 \subsection{IPW weighting and weighted least square}
@@ -172,7 +172,6 @@ targeted learning methods.
 These estimators attempt to achieve robustness 
 by relying on both the treatment model and the outcome model.
 
-
 \subsection{Censoring and missing data}
 In causal inference, 
 missing outcome data and loss to follow-up are often treated 
@@ -209,8 +208,9 @@ not simply the contrast between treated and untreated individuals
 among those observed, 
 but rather the effect that would have been observed if nobody had been censored. 
 Formally, the target quantities become
-\[E[Y^{a=1,c=0}]\quad \text{and} 
-\quadE[Y^{a=0,c=0}],\]
+\[
+E[Y^{a=1,c=0}] \quad \text{and} \quad E[Y^{a=0,c=0}]
+\]
 which represent the expected outcomes under treatment interventions 
 together with an intervention preventing censoring. 
 The causal effect of interest is then
@@ -261,7 +261,3 @@ the combined stabilized weights produced an estimated average weight gain
 very similar to the estimate obtained without censoring adjustment, 
 suggesting either that censoring bias was small or 
 that the measured covariates were insufficient to fully adjust for it.
-
-
-
-
