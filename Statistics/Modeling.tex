@@ -1,0 +1,71 @@
+\documentclass[uplatex]{jsarticle}
+
+% --- パッケージ ---
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage[haranoaji]{pxchfon}
+
+\usepackage{titlesec}
+\usepackage[margin=20mm]{geometry}
+\usepackage{indentfirst}
+
+%-------------
+\linespread{1.0}
+\begin{document}
+\setlength{\parindent}{3em}
+
+
+
+% --- 見出しデザイン統一 ---
+\titleformat{\section}
+{\Large\bfseries}
+{\thesection}{1em}{}
+
+\titleformat{\subsection}
+{\large\bfseries}
+{\thesubsection}{1em}{}
+
+% --- 余白調整 ---
+\titlespacing*{\section}
+{0pt}{20pt}{10pt}
+
+\titlespacing*{\subsection}
+{0pt}{14pt}{6pt}
+
+\begin{document}
+
+% ==================================================
+% タイトル
+% ==================================================
+\begin{center}
+    {\Huge\bfseries 因果推論ノート}
+\end{center}
+
+\begin{flushright}
+    {\LARGE\bfseries 安藤 宏紀}
+\end{flushright}
+
+% ==================================================
+% 教科書名
+% ==================================================
+\section*{参考テキスト}
+\begin{itemize}
+    \item 疫学・臨床研究のための因果推論
+\end{itemize}
+
+
+
+\newpage
+\tableofcontents
+% ==================================================
+% Import
+% ==================================================
+\newpage
+\input{Model_selection.tex}
+\newpage
+
+
+% ==================================================
+% ==================================================
+\end{document}
