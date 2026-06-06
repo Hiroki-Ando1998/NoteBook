@@ -39,8 +39,8 @@ This observation motivates the use of stabilized weights, which are defined as
 \[
 SW_A = \frac{f(A)}{f(A \mid L)}.
 \]
-Here, the numerator \(f(A)\) represents the marginal probability of treatment in the original population. T
-he key purpose of the numerator is to reduce the variability of the weights. 
+Here, the numerator \(f(A)\) represents the marginal probability of treatment in the original population. 
+The key purpose of the numerator is to reduce the variability of the weights. 
 In practice, nonstabilized weights can become extremely large 
 when the conditional treatment probability \(f(A \mid L)\) is close to zero. 
 Large weights increase the variance of the estimator and 
@@ -64,12 +64,12 @@ misspecification of the propensity score model or potential violations of the po
 
 \subsection*{Why the Mean of Stabilized IP Weights Equals One}
 Consider the stabilized inverse probability weight
-\[SW=\frac{f(A)}{f(A \mid L)},\]
+\[SW=\frac{f(A)}{f(A \mid L)}\]
 The numerator \(f(A)\) is the marginal distribution of treatment, 
-while the denominator \(f(A \mid L)\) is the conditional distribution of treatment given the covariates.
-
+while the denominator \(f(A \mid L)\) is 
+the conditional distribution of treatment given the covariates.
 Starting from the definition of expectation,
-\[E\left[\frac{f(A)}{f(A \mid L)}\right],\]
+\[E\left[\frac{f(A)}{f(A \mid L)}\right]\]
 we apply the law of iterated expectations:
 \[E\left[\frac{f(A)}{f(A \mid L)}\right]=E_L
 \left[E\left(\frac{f(A)}{f(A \mid L)}\middle| L\right)\right].\]

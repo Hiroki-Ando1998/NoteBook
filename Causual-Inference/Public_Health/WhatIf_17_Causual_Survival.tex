@@ -23,7 +23,7 @@ through 5, then administrative censoring occurred at the end of month 4.
 The quantity of interest is the survival probability 
 that would have been observed had no individual been censored 
 before the maximum administrative censoring time. Formally, the target estimand is
-\[Pr(D_k=0 \mid A=a,\]
+\[Pr(D_k=0 \mid A=a)\]
 which represents the probability of remaining alive through time $k$ among individuals receiving treatment level $a$. 
 However, what is directly observed in the data is not this quantity, 
 but rather the subset of individuals who are simultaneously alive and uncensored. 
@@ -32,19 +32,19 @@ These quantities are not equivalent.
 The inadequacy of naive estimation can be illustrated using a simple example with $k_{end}=2$. 
 Suppose that nobody is censored before time 1, such that
 \[
-Pr(C_1=0)=1,
+Pr(C_1=0)=1
 \]
 and suppose that 90\% survive through time 1:
 \[
-Pr(D_1=0)=0.9.
+Pr(D_1=0)=0.9
 \]
 Assume that by time 2, half of the survivors are administratively censored:
 \[
-Pr(C_2=0)=0.5,
+Pr(C_2=0)=0.5
 \]
 and that among those remaining under observation, 90\% survive through time 2:
 \[
-Pr(D_2=0)=0.9.
+Pr(D_2=0)=0.9
 \]
 The observed proportion of individuals who are both alive and uncensored at time 2 is therefore
 \[
