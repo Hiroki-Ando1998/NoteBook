@@ -1,0 +1,184 @@
+\section{Variable selection and high-dimensional data}
+Because the variable selection criteria for causal inference are not the same as for prediction, 
+widespread procedures for variable selection in predictive analyses 
+may not be directly transferable to causal analyses.
+If the goal of the data analysis is purely predictive, 
+no adjustment for confounding is necessary.
+More generally, if we want to develop a predictive model
+for weight gain, we will want to include covariates 
+(like smoking cessation, baseline weight, and annual income) that 
+predict weight gain.
+
+\subsection{Bias amplification}
+Bias amplification refers to the counterintuitive phenomenon 
+in which adjusting for an instrumental variable may increase, rather than decrease, bias caused by unmeasured confounding. 
+Consider a setting in which treatment \(A\) affects outcome \(Y\), 
+but their relationship is confounded by an unmeasured variable \(U\). 
+Suppose there also exists a variable \(Z\) that affects treatment assignment 
+but has no direct effect on the outcome and is not associated with the unmeasured confounder. 
+In this setting, \(Z\) functions as an instrumental variable.
+
+Because the confounder \(U\) is unobserved, confounding cannot be removed directly.
+One might therefore be tempted to adjust for the observed variable \(Z\). 
+However, conditioning on \(Z\) does not block the confounding pathway 
+because \(Z\) does not lie on the backdoor path connecting treatment and outcome through \(U\). 
+Consequently, adjustment for \(Z\) does not eliminate confounding.
+
+To understand why bias amplification may occur, 
+consider that variation in treatment assignment typically arises from multiple sources. 
+Treatment variation may be partly explained by 
+the instrument \(Z\) and partly explained by the unmeasured confounder \(U\). 
+Without adjustment, treatment variation therefore contains 
+both instrument-induced variation and confounded variation. 
+Because the total variation in treatment is relatively large, 
+the confounding component may be diluted.
+When conditioning on \(Z\), the component of treatment variation explained by the instrument is removed. 
+As a result, the remaining variation in treatment assignment increasingly reflects variation 
+induced by the unmeasured confounder. 
+Consequently, although confounding itself has not changed, 
+the proportion of treatment variation attributable to confounding becomes larger. 
+The association between treatment and outcome may therefore move farther away from the true causal effect.
+This phenomenon can be illustrated with a simple example. 
+Suppose treatment assignment is generated according to
+\[
+A = Z + U,
+\]
+where the instrument contributes substantially more variation than the confounder. 
+If the variance of \(Z\) is 9 and the variance of \(U\) is 1, 
+then total treatment variation equals 10. 
+Before adjustment, confounding contributes only a relatively small proportion of treatment variation. 
+After conditioning on \(Z\), however, 
+instrument-induced variation is removed and treatment variation becomes 
+dominated by variation arising from \(U\). 
+As a consequence, the relative impact of confounding increases substantially.
+
+Importantly, bias amplification is not guaranteed in every setting. 
+In nonlinear models, survival analyses, or settings with effect modification, 
+adjustment for an instrumental variable may sometimes reduce bias instead. 
+However, it is generally impossible to determine in advance 
+whether adjustment for an instrumental variable will increase or decrease bias.
+For this reason, variables that function primarily as instruments should generally not be included 
+automatically as adjustment variables. 
+Instrumental variables may be valuable for instrumental variable estimation methods, 
+which deliberately exploit instrument-induced variation, 
+but they can be problematic when used directly as adjustment covariates 
+in standard regression or g-method analyses.
+
+\subsection{Machine learning and high-dimensional data}
+The motivation for using richly parameterized models in causal inference is 
+to reduce model misspecification 
+when estimating nuisance functions such as propensity scores and outcome regressions. 
+Rather than assuming simple linear relationships between covariates and outcomes, 
+researchers may construct high-dimensional feature spaces 
+consisting of nonlinear transformations, spline functions, interactions, and cross-products of covariates. 
+Formally, generalized linear models may be specified using linear predictors of the form
+\[
+\theta^T s(X),
+\]
+where \(s(X)\) represents a potentially 
+high-dimensional transformation of the original covariate vector \(X\).
+For example, propensity score and outcome models may be estimated using logistic regression:
+\[\hat{\pi}(X)=\text{expit}\left(\hat{\theta}_{\pi}^{T}s(X)\right),\]
+and
+\[\hat{b}(X)=\text{expit}\left(\hat{\theta}_{b}^{T}s(X)\right).\]
+Although these highly flexible models may reduce misspecification bias, 
+they introduce new challenges. 
+As model complexity increases, 
+finite-sample estimation errors also increase 
+because many parameters must be estimated simultaneously. 
+In high-dimensional settings, 
+the number of transformed variables may even exceed the sample size, 
+resulting in unstable estimates, convergence failures, or severe overfitting. 
+Furthermore, many measured covariates may not be true confounders, 
+meaning that including all available variables may 
+unnecessarily increase model complexity.
+\textbf{Several approaches can address these challenges}. 
+Regularization methods such as lasso and ridge regression penalize 
+model complexity and reduce overfitting by shrinking coefficient estimates. 
+Variable selection procedures can reduce dimensionality 
+by identifying informative predictors. 
+More generally, predictive machine learning methods such as 
+random forests, tree-based algorithms, and deep neural networks 
+provide flexible alternatives capable of 
+learning highly nonlinear relationships and 
+complex interactions among covariates.
+In large datasets with many covariates, 
+machine learning algorithms often outperform 
+traditional parametric models in predictive accuracy, 
+particularly when combined with procedures such as cross-validation 
+for hyperparameter selection and model tuning. 
+However, predictive accuracy alone is insufficient for valid causal inference. 
+Accurate prediction does not guarantee valid confounding adjustment or 
+reliable statistical inference.
+Consequently, \uline{machine learning methods cannot simply replace} 
+traditional causal estimation procedures. 
+When machine learning algorithms are used to estimate nuisance functions in causal inference, 
+additional procedures such as 
+doubly robust estimation, sample splitting, and cross-fitting are required. 
+These modifications help prevent overfitting from 
+contaminating causal effect estimation and 
+are essential for constructing valid confidence intervals and 
+reliable statistical inference in high-dimensional settings.
+
+\subsection{Double robust estimation and machine learning}
+Valid Wald confidence intervals for causal parameters require 
+that the bias of an estimator be substantially smaller than its standard error. 
+Since the standard error of many estimators decreases at rate \(1/\sqrt{n}\), 
+the bias must converge to zero faster than this rate 
+in order for confidence intervals to achieve their intended coverage. 
+In addition, valid Wald inference generally requires asymptotic normality of the estimator.
+\uline{Doubly robust estimators are advantageous in high-dimensional settings} 
+because their bias depends on the product of estimation errors 
+from two nuisance functions: 
+the propensity score model and the outcome regression model. 
+Specifically, the bias depends on terms involving
+\[\left(\frac{1}{\hat{\pi}(X)}-\frac{1}{\pi(X)}\right)\]
+and
+\[\hat{b}(X)-b(X).\]
+Because the bias is proportional to the product of these errors 
+rather than either error individually, 
+doubly robust estimators exhibit a second-order bias property. 
+Consequently, if both nuisance estimators converge sufficiently quickly, 
+the overall bias may become substantially smaller than \(1/\sqrt{n}\), 
+even when flexible machine learning methods are used.
+In contrast, singly robust estimators such as 
+inverse probability weighted estimators or plug-in g-formula estimators 
+depend directly on the estimation error of a single nuisance function. 
+In high-dimensional settings, these errors often converge too slowly, 
+making it difficult to obtain valid confidence intervals 
+using standard asymptotic approximations.
+However, \uline{combining machine learning with doubly robust estimation alone} 
+is insufficient. 
+When nuisance functions are estimated and evaluated using the same data, 
+correlations arise between nuisance estimates and 
+the causal estimator itself. 
+These correlations may distort the bias, variance, and 
+asymptotic distribution of the estimator in unpredictable ways.
+Sample splitting addresses this problem 
+by dividing the data into separate training and estimation samples. 
+Machine learning algorithms are first applied to the training sample 
+to estimate nuisance functions 
+such as the propensity score and outcome regression. 
+These estimates are then used to 
+construct the doubly robust estimator in a separate estimation sample. 
+Because nuisance estimation and causal effect estimation 
+occur in different subsamples, 
+the resulting estimator has improved theoretical properties, 
+including asymptotic normality under relatively weak conditions.
+A limitation of sample splitting is reduced statistical efficiency 
+because only part of the data contributes directly to effect estimation. 
+\uline{Cross-fitting} recovers this lost efficiency 
+by repeating the estimation procedure with reversed training and 
+estimation samples. 
+The causal estimates from multiple splits are then 
+averaged to produce a final estimator 
+that uses the entire dataset 
+while preserving the desirable independence properties introduced by sample splitting.
+Finally, uncertainty estimation is typically performed 
+using bootstrap procedures 
+because analytic variance formulas for cross-fitted estimators can 
+be difficult to derive. 
+Through the combination of doubly robust estimation, 
+machine learning, sample splitting, and cross-fitting, 
+modern causal inference methods achieve flexible confounding adjustment 
+while maintaining valid statistical inference and confidence interval coverage.

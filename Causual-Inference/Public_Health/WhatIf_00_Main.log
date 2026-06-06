@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.7.3)  4 JUN 2026 20:39
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.7.3)  5 JUN 2026 17:13
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -349,25 +349,36 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 
 [34])
 
-[35] (./WhatIf_00_Main.aux)
+[35] (./WhatIf_18_Variable_selection.tex
+Overfull \hbox (0.26328pt too wide) in paragraph at lines 2--11
+[]\OT1/cmr/m/n/10.95 Because the vari-able se-lec-tion cri-te-ria for causal in-fer-ence are not the same as for pre-dic-tion, widespread
+ []
+
+
+
+[36])
+
+[37]
+
+[38] (./WhatIf_00_Main.aux)
  ***********
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-06-09>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 4890 strings out of 467888
- 78256 string characters out of 5438241
- 576255 words of memory out of 5000000
- 33326 multiletter control sequences out of 15000+600000
+ 4896 strings out of 467888
+ 78471 string characters out of 5438241
+ 578255 words of memory out of 5000000
+ 33329 multiletter control sequences out of 15000+600000
  634650 words of font info for 69 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  73i,9n,77p,786b,181s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb>
-Output written on WhatIf_00_Main.pdf (35 pages, 226129 bytes).
+Output written on WhatIf_00_Main.pdf (38 pages, 237983 bytes).
 PDF statistics:
- 168 PDF objects out of 1000 (max. 8388607)
- 109 compressed objects within 2 object streams
+ 180 PDF objects out of 1000 (max. 8388607)
+ 118 compressed objects within 2 object streams
  0 named destinations out of 1000 (max. 500000)
  1 words of extra memory for PDF output out of 10000 (max. 10000000)
 

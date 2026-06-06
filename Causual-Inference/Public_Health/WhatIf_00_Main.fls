@@ -175,6 +175,9 @@ INPUT WhatIf_15_16_Outcom_Regression_and_Score.tex
 INPUT ./WhatIf_17_Causual_Survival.tex
 INPUT ./WhatIf_17_Causual_Survival.tex
 INPUT WhatIf_17_Causual_Survival.tex
+INPUT ./WhatIf_18_Variable_selection.tex
+INPUT ./WhatIf_18_Variable_selection.tex
+INPUT WhatIf_18_Variable_selection.tex
 INPUT WhatIf_00_Main.aux
 INPUT c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 INPUT c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb
