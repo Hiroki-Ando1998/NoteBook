@@ -60,3 +60,6 @@
 \contentsline {section}{\numberline {19}Time-varying treatments}{39}{}%
 \contentsline {section}{\numberline {20}Treatment-Confounder feedback}{39}{}%
 \contentsline {section}{\numberline {21}G-methods for time-varying treatments}{39}{}%
+\contentsline {subsection}{\numberline {21.1}Confounders in time-varying treatments}{39}{}%
+\contentsline {subsection}{\numberline {21.2}The g-formula}{40}{}%
+\contentsline {subsection}{\numberline {21.3}IP weighting}{41}{}%

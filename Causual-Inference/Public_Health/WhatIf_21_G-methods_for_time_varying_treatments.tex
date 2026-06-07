@@ -1,1 +1,123 @@
 \section{G-methods for time-varying treatments}
+
+\subsection{Confounders in time-varying treatments}
+The fundamental difference of the g-formula in settings with time-varying confounding is 
+that the distribution of confounders must explicitly account for treatment history. 
+In single time-point standardization or simpler versions of the g-formula, 
+the confounder distribution can often be written simply as
+\[f(l)\]
+or conditionally as
+\[f(l \mid a)\]
+However, in longitudinal settings, 
+confounders themselves may be affected by previous treatments, 
+making it insufficient to consider only the distribution of confounders alone.
+For example, consider a longitudinal setting with treatment at time 0, denoted by $A_0$, 
+a confounder measured at time 1, denoted by $L_1$, treatment at time 1, denoted by $A_1$, 
+and a final outcome $Y$. 
+If treatment at the previous time point influences future confounders, 
+then the following causal relationship exists:
+\[L_1 \leftarrow A_0\]
+Consequently, the confounder distribution can no longer be expressed simply as
+\[f(L_1)\]
+but instead must condition on previous treatment and confounder history:
+\[f(L_1 \mid A_0,L_0)\]
+At later time points, the same logic extends further. 
+For example, the distribution of confounders at time 2 becomes
+\[f(L_2 \mid A_1,A_0,L_1,L_0).\]
+More generally, the confounder distribution at time $k$ is written as
+\[f(l_k \mid \bar a_{k-1},\bar l_{k-1})\]
+where $\bar a_{k-1}$ and $\bar l_{k-1}$ represent treatment and confounder histories up to time $k-1$.
+The key feature is that past treatment generates future confounders. 
+If previous treatment history is ignored and the confounder distribution is modeled only as
+\[f(l_k \mid \bar l_{k-1})\]
+then confounders that were altered by treatment cannot be properly reproduced. 
+Therefore, the g-formula uses
+\[f(l_k \mid \bar a_{k-1},\bar l_{k-1})\]
+to capture the feedback process in which treatment influences future confounders, 
+which subsequently influence future treatment decisions.
+
+
+\subsection{The g-formula}
+The generalized g-formula extends standardization to longitudinal settings 
+with multiple time points, time-varying treatments, and time-varying confounders. 
+In this framework, the counterfactual mean outcome under a treatment strategy is obtained 
+by averaging the conditional outcome expectation 
+across all possible histories of time-varying confounders, 
+weighted by the probability of observing each confounder history. 
+Under the assumption of sequential exchangeability, 
+the g-formula identifies the counterfactual mean outcome that would have been observed 
+if all individuals had followed a specified treatment strategy.
+the counterfactual mean outcome under a treatment strategy $\bar{a}$ is given by
+\[
+E[Y^{\bar a}]=\sum_{\bar l}
+E[Y \mid \bar A=\bar a,\bar L=\bar l]
+\prod_{k=0}^{K}
+f(l_k \mid \bar a_{k-1},\bar l_{k-1}),
+\]
+where $\bar L$ and $\bar A$ denote the histories of confounders and treatments, respectively, and the summation is taken over all possible confounder histories. The expression combines the expected outcome conditional on treatment and confounder histories with the probability of observing each confounder trajectory. Under sequential exchangeability,
+\[
+Y^{\bar a}
+\perp
+A_k
+\mid
+\bar L_k,\bar A_{k-1},
+\]
+the g-formula identifies the counterfactual mean outcome that would have been observed 
+if all individuals had followed treatment strategy $\bar a$.
+
+In practice, direct computation of the g-formula is often infeasible 
+because observational studies frequently involve high-dimensional confounders and 
+repeated measurements over time. 
+Therefore, the components of the g-formula must typically be estimated using statistical models. 
+Conditional outcome expectations are commonly estimated using regression models, 
+whereas the distributions of time-varying confounders are estimated 
+using appropriate probabilistic models. 
+These estimated quantities are subsequently substituted into the g-formula, 
+resulting in what is known as the plug-in g-formula. 
+When parametric models are used for these estimations, 
+this approach is referred to as the parametric g-formula.
+For example, conditional outcome expectations may be estimated as
+\[
+\widehat{
+E[Y \mid \bar A=\bar a,\bar L=\bar l]
+},
+\]
+while the distributions of time-varying confounders may be estimated as
+\[\hat f(l_k \mid \bar a_{k-1},\bar l_{k-1})\]
+These estimated quantities are subsequently substituted into the g-formula, 
+producing the plug-in g-formula estimator. 
+When parametric regression models are used for these estimations, 
+the resulting approach is referred to as the parametric g-formula.
+
+
+Conceptually, the parametric g-formula can be viewed as a simulation-based procedure 
+in which a hypothetical population is repeatedly generated 
+under specified intervention scenarios. 
+By simulating the evolution of confounders and outcomes over time 
+under alternative treatment strategies, 
+the method allows estimation of counterfactual outcomes in complex longitudinal settings. 
+Although deterministic treatment strategies are often emphasized for simplicity, 
+the framework can also accommodate stochastic interventions 
+in which treatment assignment follows predefined probabilities rather than fixed rules.
+For example, treatment assignment at each time point may follow a probability distribution such as
+\[P(A_k=1)=0.3\]
+rather than a deterministic rule, 
+allowing estimation of counterfactual outcomes under probabilistic intervention strategies.
+
+
+\subsection{IP weighting}
+The general form of the nonstabilized inverse probability weights is given by
+\[W^{\bar A}=\prod_{k=0}^{K}\frac{1}
+{f(A_k \mid \bar A_{k-1}, \bar L_k)}
+\]
+The general form of the stabilized inverse probability weights is
+\[SW^{\bar A}=\prod_{k=0}^{K}
+\frac{
+f(A_k \mid \bar A_{k-1})}{f(A_k \mid \bar A_{k-1}, \bar L_k)}\]
+When the identifiability conditions hold, 
+these inverse probability weights create a pseudo-population 
+in which the mean of the counterfactual outcome $Y^{\bar a}$ is identical to that 
+in the actual population.
+
+
+
