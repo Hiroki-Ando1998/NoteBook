@@ -1,0 +1,25 @@
+\section{Time-varying treatments}
+
+d-separation to confirme whether the backdoor criterion is satisfied. 
+We can also use the do-calculus to determine 
+whether the causal effect of interest can be identified from the observed data.
+
+sequence exchangeability
+
+\section{Treatment-Confounder feedback}
+In settings with treatment-confounder feedback, 
+where a time-varying confounder $L_1$ both affects future treatment $A_1$ and 
+is itself affected by prior treatment $A_0$, 
+stratification on $L_1$ removes confounding for $A_1$ 
+but introduces selection bias when estimating the effect of $A_0$.
+
+In the presence of treatment-confounder feedback, regression modeling 
+cannot possibly remove the bias of conventional stratification-based methods 
+because regression is a conventional stratification-based method.
+
+\textbf{A new-user design} restricts the analysis to individuals 
+who have not previously received treatment, 
+so that treatment groups have comparable treatment histories at baseline. 
+By excluding prevalent users and focusing on treatment initiation, 
+this design reduces bias arising from prior treatment history 
+acting as a confounder for subsequent treatment effects.

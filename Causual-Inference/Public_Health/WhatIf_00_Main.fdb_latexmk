@@ -1,8 +1,8 @@
 # Fdb version 4
-["pdflatex"] 1780782037.13746 "c:/GitHub/NoteBook/Causual-Inference/Public_Health/WhatIf_00_Main.tex" "WhatIf_00_Main.pdf" "WhatIf_00_Main" 1780782039.87867 0
-  "WhatIf_00_Main.aux" 1780782039 7355 f81b6270f617262cf9c3bf8ef8d529ba "pdflatex"
-  "WhatIf_00_Main.tex" 1780782032 2450 637c684138c4b9e5e037122d98ff6cb0 ""
-  "WhatIf_00_Main.toc" 1780782039 4862 23575b5f3f0ab23657c09bc0f19a048a "pdflatex"
+["pdflatex"] 1780800259.3169 "c:/GitHub/NoteBook/Causual-Inference/Public_Health/WhatIf_00_Main.tex" "WhatIf_00_Main.pdf" "WhatIf_00_Main" 1780800260.97707 0
+  "WhatIf_00_Main.aux" 1780800260 7601 8d0a12c7c445ce5b4dbdb6323466766a "pdflatex"
+  "WhatIf_00_Main.tex" 1780800256 2514 730284aa595a3cbb504397bd7e57cad9 ""
+  "WhatIf_00_Main.toc" 1780800260 5026 369e07e95d755b2ba0ebf024fcd17abd "pdflatex"
   "WhatIf_01_definition_of_causal_effect.tex" 1779091410 1706 0e38581c0cb945fa2fc3a6ce291e3367 ""
   "WhatIf_02_Randomized_Experiment.tex" 1779102906 3113 729b3e567483bce5a65028b855f88fa0 ""
   "WhatIf_03_Observational_Studies.tex" 1779179501 7490 ecc38a3474f67a45fa11081b3b9a951e ""
@@ -19,8 +19,9 @@
   "WhatIf_15_16_Outcom_Regression_and_Score.tex" 1780113386 8210 a4d89156f05ee59b6db56558ca60e509 ""
   "WhatIf_17_Causual_Survival.tex" 1780780614 13116 55255d64954c151bb934bf975bbb2c9a ""
   "WhatIf_18_Variable_selection.tex" 1780705018 10721 0de11c9d99caf1e758e3938f0a81bacf ""
-  "WhatIf_19_TimeVarying_Treatment.tex" 1780782032 33 44a0904699d2146c19eaa76b2145f83a ""
-  "c:/GitHub/NoteBook/Causual-Inference/Public_Health/WhatIf_00_Main.tex" 1780782032 2450 637c684138c4b9e5e037122d98ff6cb0 ""
+  "WhatIf_19_20_TimeVarying_Treatment.tex" 1780800182 1209 c204ec5273c8565bf7fdbebff43ac35e ""
+  "WhatIf_21_G-methods_for_time_varying_treatments.tex" 1780800256 47 a376917edc38767b3bf0c9e00c3aeba4 ""
+  "c:/GitHub/NoteBook/Causual-Inference/Public_Health/WhatIf_00_Main.tex" 1780800256 2514 730284aa595a3cbb504397bd7e57cad9 ""
   "c:/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1751537586 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "c:/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1751544687 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "c:/texlive/2025/texmf-dist/fonts/tfm/jknappen/ec/tcrm1095.tfm" 1751542324 1536 02c06700a42be0f5a28664c7273f82e7 ""

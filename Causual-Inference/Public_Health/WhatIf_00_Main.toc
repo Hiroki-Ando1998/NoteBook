@@ -58,3 +58,5 @@
 \contentsline {subsection}{\numberline {18.2}Machine learning and high-dimensional data}{36}{}%
 \contentsline {subsection}{\numberline {18.3}Double robust estimation and machine learning}{37}{}%
 \contentsline {section}{\numberline {19}Time-varying treatments}{39}{}%
+\contentsline {section}{\numberline {20}Treatment-Confounder feedback}{39}{}%
+\contentsline {section}{\numberline {21}G-methods for time-varying treatments}{39}{}%
