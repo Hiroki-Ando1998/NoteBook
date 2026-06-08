@@ -120,4 +120,275 @@ in which the mean of the counterfactual outcome $Y^{\bar a}$ is identical to tha
 in the actual population.
 
 
+\subsection{Double robust g-estimation}
+\subsubsection*{Step 1: Fit Treatment Models}
+The first step is to estimate treatment probabilities at each time point.
+For each time point \(k\), define:
+\[\pi_k(\bar L_k)=P\left(A_k=1\mid\bar A_{k-1}=1_{k-1},\bar L_k\right)\]
+where
+\[\bar L_k=(L_0,L_1,\dots,L_k)\]
+and
+\[\bar A_{k-1}=(A_0,A_1,\dots,A_{k-1})\]
+A logistic model may be used:
+\[\pi_k(\bar L_k;\alpha)=\mathrm{expit}
+\left(\alpha_{0,k}+\alpha_1L_k\right)\]
+Estimated probabilities are:
+\[\hat{\pi}_k=\pi_k(\bar L_k;\hat{\alpha})\]
+The cumulative weight at time \(m\) is:
+\[\hat W_m=\prod_{k=0}^{m}\frac{1}{\hat{\pi}_k}\]
+
+\subsubsection*{Note: inverse weiighting}
+The cumulative inverse probability weight at time \(m\) is defined as:
+\[\hat W_m=\prod_{k=0}^{m}\frac{1}{\hat{\pi}_k}\]
+where
+\[\hat{\pi}_k=P\left(A_k=1\mid\bar A_{k-1}=1_{k-1},\bar L_k\right)\]
+Expanding the expression:
+At time \(0\):
+\[\hat W_0=\frac{1}{P(A_0=1\mid L_0)}\]
+At time \(1\): 
+\[ \hat W_1 = \frac{ 1 }{ P(A_0=1\mid L_0) } \times \frac{ 1 }{ P \left( A_1=1 \mid A_0=1, \bar L_1 \right) } \]
+Combining terms:
+\[\hat W_1=\frac{1}{P\left(A_0=1,A_1=1\mid\bar L_1\right)}\]
+Similarly, at a general time point \(m\):
+\[\hat W_m=\frac{1}{P\left(
+A_0=1,A_1=1,\dots,A_m=1\mid\bar L_m\right)}\]
+Therefore, the weight can be interpreted as 
+the inverse probability of remaining continuously treated through time \(m\).
+That is,
+\[\hat W_m=\frac{1}{P\left(\bar A_m=1_m\mid
+\bar L_m\right)}\]
+
+
+\subsection*{Step 2: Sequential Regression}
+This step is the core of the estimator.
+Unlike ordinary outcome regression, 
+the procedure performs regression recursively in a backward direction.
+\subsubsection*{Outcome Model at the Final Time Point \(K\)}
+Begin at the final time point \(K\).
+The dependent variable is:
+\[Y\]
+Fit an outcome model:
+\[b_K(\bar L_K;\beta_K)\]
+For a binary outcome, one possible specification is:
+\[P(Y=1)=\mathrm{expit}\left(\gamma_K X_K+\varsigma_K \hat W_K\right)\]
+where:
+\(X_K\) is a function of covariates and
+\(\hat W_K\) is the cumulative inverse probability weight
+Importantly, \uline{the inverse probability weight is included 
+as an additional covariate in the outcome regression}.
+Thus, the procedure embeds inverse probability weighting directly into the regression model.
+This augmentation is the key mechanism that produces double robustness.
+After fitting the model, compute predicted values:
+\[\hat B_K=b_K(\bar L_K;\hat\beta_K)\]
+
+\subsubsection*{Regression at Time \(K-1\)}
+Next, move one step backward.
+Now the dependent variable is no longer the observed outcome.
+Instead, use:
+\[\hat B_K\]
+as the new outcome.
+Fit the model:
+\[b_{K-1}(\bar L_{K-1};\beta_{K-1})\]
+Include:
+\[\hat W_{K-1}\]
+as an additional covariate.
+Compute predictions:
+\[
+\hat B_{K-1}
+=
+b_{K-1}
+(
+\bar L_{K-1};
+\hat\beta_{K-1}
+)
+\]
+
+\subsubsection*{Continue Recursively}
+Repeat the same procedure recursively:
+\[K-2\]
+\[\downarrow\]
+\[K-3\]
+\[\downarrow\]
+\[\cdots\]
+\[\downarrow\]
+\[0\]
+At each step:
+\begin{itemize}
+\item Use the predicted quantity from the next time point as the dependent variable
+\item Include the cumulative weight corresponding to the current time point
+\item Fit the regression model
+\item Generate predicted values
+\end{itemize}
+
+Eventually, obtain:
+\[\hat B_0\]
+This quantity represents a prediction of the outcome under the always-treated strategy 
+using only baseline information.
+That is,$\hat B_0$
+may be interpreted as:
+the predicted outcome if an individual had remained continuously treated, conditional only on baseline covariates
+
+\subsection*{Step 3: Average Predictions}
+
+Finally, estimate the counterfactual mean under the always-treated strategy by averaging:
+
+\[\widehat{E[Y^{\bar a=1}]}=
+\frac{1}{n}\sum_{i=1}^{n}\hat B_{0,i}\]
+This quantity is the estimated counterfactual mean:$E[Y^{\bar a=1}]$
+and completes the estimation procedure.
+
+
+\subsection*{G-estimation: Structural Nested Mean Model}
+G-estimation is a method that works by removing treatment effects 
+from the observed outcome to reconstruct pseudo outcomes corresponding 
+to a world without treatment, and then searching for parameter values 
+that make those pseudo outcomes independent of treatment assignment.
+Consider two treatment times:$A_0,\;A_1$ and outcome: $Y$
+Time-1 treatment effect:
+\[E\Big(Y^{a_0,a_1}-Y^{a_0,0}
+\mid
+L_1^{a_0}=l_1,A_0=a_0\Big)\]
+can be modeled as:
+\[=a_1
+(\beta_{11}+\beta_{12}l_1+\beta_{13}a_0+\beta_{14}a_0l_1)\]
+
+Time-0 treatment effect:
+\[E\Big(Y^{a_0,0}-Y^{0,0}\Big)=\beta_0 a_0\]
+
+\subsubsection*{Define the Blip Function}
+Blip funcstions is defined as
+the causal effect of adding one final treatment at time k 
+while setting all subsequent treatments to zero.
+This is mathematically defined:
+\[E\Big(
+Y^{a_{k-1},a_k,0}-Y^{a_{k-1},0}
+\Big)
+=a_k\gamma_k(a_{k-1},l_k,\beta)\]
+
+\subsubsection*{Remove Treatment Effects}
+Define candidate parameters: $\psi^\dagger$
+Construct:
+\[
+H_1(\psi^\dagger)=Y-
+(
+\psi_{11}^\dagger A_1
++
+\psi_{12}^\dagger A_1L_1
++
+\psi_{13}^\dagger A_1A_0
++
+\psi_{14}^\dagger A_1A_0L_1
+)
+\]
+
+Then:
+\[
+H_0(\psi^\dagger)
+=
+H_1(\psi^\dagger)
+-
+\psi_0^\dagger A_0
+\]
+
+\subsubsection*{G-estimation}
+Fit:
+\[
+\mathrm{logit}
+\Big(
+P(
+A_k=1
+\mid
+H_k(\psi^\dagger),
+L_k,
+A_{k-1}
+)
+\Big)
+\]
+
+For example:
+\[=\alpha_0
++\alpha_1H_k(\psi^\dagger)
++\alpha_2W_k
+\]
+
+Choose:$\hat\psi$
+such that:$\hat\alpha_1 \approx 0$
+
+\subsubsection*{Correct Parameters Imply Independence}
+If: $\psi^\dagger=\psi$ then:
+\[A_k\perp
+H_k(\psi)
+\mid
+L_k,A_{k-1}\]
+
+\subsubsection*{G-estimation}
+Fit:
+\[
+\mathrm{logit}
+\Big(
+P(
+A_k=1
+\mid
+H_k(\psi^\dagger),
+L_k,
+A_{k-1}
+)
+\Big)
+\]
+
+For example:
+
+\[
+=
+\alpha_0
++
+\alpha_1H_k(\psi^\dagger)
++
+\alpha_2W_k
+\]
+
+Choose:
+\[
+\hat\psi
+\]
+such that:
+\[
+\hat\alpha_1 \approx 0
+\]
+
+\subsection{Cencoring data}
+If an individual is censored at time \(m\), that is,
+$C_m = 1$
+then treatments, confounders, and outcomes measured after time \(m\) are unobserved.
+Therefore, the analysis must necessarily be restricted to uncensored person-times, i.e., those satisfying:
+$C_m = 0$
+For example, the g-formula for the counterfactual mean outcome
+\[
+E
+\left[
+Y^{\bar a}
+\right]
+=
+\sum_{\bar l}
+E
+\left[
+Y
+\mid
+\bar C=\bar 0,
+\bar A=\bar a,
+\bar L=\bar l
+\right]
+\prod_{k=0}^{K}
+f
+\left(
+l_k
+\mid
+c_k=0,
+\bar a_{k-1},
+\bar l_{k-1}
+\right)
+\]
+Thus, estimation is performed only among individuals 
+who remain uncensored throughout follow-up.
+
 
