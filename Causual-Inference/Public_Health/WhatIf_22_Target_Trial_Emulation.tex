@@ -1,1 +1,59 @@
 \section{Target Trial Emulation}
+The intention-to-treat (ITT) effect and the per-protocol effect represent 
+two distinct causal questions in randomized studies, 
+particularly when treatment non-adherence exists.
+The intention-to-treat effect quantifies the causal effect of treatment assignment 
+rather than the effect of treatment actually received. 
+Let $Z$ denote randomized treatment assignment and $Y$ denote the outcome. 
+The ITT effect compares the counterfactual outcomes 
+under different assignment strategies:
+\[E[Y^{z=1}] - E[Y^{z=0}]\]
+or equivalently using a risk ratio,
+\[\frac{Pr(Y^{z=1}=1)}{Pr(Y^{z=0}=1)}\]
+Because treatment assignment is randomized, exchangeability generally holds:
+\[Y^z \perp Z\]
+allowing the ITT effect to be estimated directly 
+from the observed association between assignment and outcome:
+\[E[Y|Z=1]-E[Y|Z=0]\]
+Importantly, 
+\uline{the ITT effect measures the effect of assigning individuals to treatment} 
+rather than the biological or behavioral effect of treatment itself. 
+Consequently, the magnitude of the ITT effect depends 
+not only on the efficacy of treatment but also on adherence and other mechanisms 
+through which treatment assignment may influence outcomes.
+
+In contrast, \uline{the per-protocol effect aims to estimate the causal effect 
+that would have been observed 
+if all individuals had fully adhered to their assigned treatment strategy}. 
+Let $A$ denote treatment actually received. 
+The per-protocol effect compares the counterfactual outcomes 
+under different treatment interventions:
+\[E[Y^{a=1}] - E[Y^{a=0}]\]
+or
+\[\frac{Pr(Y^{a=1}=1)}{Pr(Y^{a=0}=1)}\]
+The per-protocol effect therefore addresses 
+a fundamentally different question: what would happen 
+if everyone actually received the intervention according to protocol?
+Unlike randomized assignment, treatment received is often influenced by participant behavior, preferences, clinical decisions, or other factors. 
+Consequently, exchangeability for treatment received generally does not hold:
+\[Y^a \not\perp A\]
+For example, individuals at high risk may preferentially seek treatment 
+even when assigned to the control arm, 
+generating confounding between treatment received and outcome. 
+Therefore, naive comparisons such as
+\[E[Y|A=1]-E[Y|A=0]\]
+typically do not identify the per-protocol effect.
+Conceptually, the distinction between the two estimands is straightforward. 
+The ITT effect estimates the causal effect of assigning treatment, 
+whereas the per-protocol effect estimates the causal effect of receiving treatment 
+under full adherence. 
+In practice, ITT analyses preserve the benefits of randomization and are 
+therefore relatively straightforward to estimate, 
+whereas estimation of per-protocol effects typically requires 
+additional causal inference methods 
+such as inverse probability weighting, g-methods, or structural models 
+to address confounding introduced by non-adherence.
+
+In summary, exclusive reliance on intention-to-treat effect estimates is 
+hard to justify for randomized trials with substantial non-adherence and 
+for those evaluating harms rather than benefits.

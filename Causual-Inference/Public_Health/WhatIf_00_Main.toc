@@ -66,3 +66,4 @@
 \contentsline {subsection}{\numberline {21.4}Double robust g-estimation}{41}{}%
 \contentsline {subsection}{\numberline {21.5}Cencoring data}{45}{}%
 \contentsline {section}{\numberline {22}Target Trial Emulation}{45}{}%
+\contentsline {section}{\numberline {23}Causal Mediation}{46}{}%

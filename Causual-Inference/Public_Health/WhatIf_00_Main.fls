@@ -187,6 +187,9 @@ INPUT WhatIf_21_G-methods_for_time_varying_treatments.tex
 INPUT ./WhatIf_22_Target_Trial_Emulation.tex
 INPUT ./WhatIf_22_Target_Trial_Emulation.tex
 INPUT WhatIf_22_Target_Trial_Emulation.tex
+INPUT ./WhatIf_23_Causual_Mediation.tex
+INPUT ./WhatIf_23_Causual_Mediation.tex
+INPUT WhatIf_23_Causual_Mediation.tex
 INPUT WhatIf_00_Main.aux
 INPUT c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 INPUT c:/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb
