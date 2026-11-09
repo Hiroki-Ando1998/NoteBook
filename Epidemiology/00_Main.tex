@@ -1,4 +1,4 @@
-documentclass[12pt]{article}
+\documentclass[12pt]{article}
 
 % --- Package loading and page layout settings ---
 \usepackage{amsmath, amssymb}
@@ -57,25 +57,15 @@ date=year %Pick up "year" for Nature format
 \begin{center}
 {\LARGE
 \textbf{
-Supporting Materials \\[1.0em]
-Accounting for inter-individual shedding load variability  \\ [0.1em]
-in wastewater-based epidemic inference \\ [0.1em]
-using particle filtering
+疫学ノート
 }}
 \end{center}
 
 \vspace{0.5cm}
 
-\begin{center}
-{\large Hiroki Ando$^{1}$, Masaaki Kitajima$^{2}$, Kelly A. Reynolds$^{1, *}$}
-\end{center}
-
-\vspace{0.5cm}
-
-\noindent
-$^{1}$ Mel and Enid Zuckerman College of Public Health, University of Arizona, Tucson, Arizona 85724, United States\\[0.5em]
-$^{2}$ School of Engineering, The University of Tokyo, Tokyo 113-0032, Japan\\[0.5em]
-*Corresponding author. reynolds@arizona.edu; Tel: +1-520-626-8230
+\begin{flushright}
+{\large 2027年 安藤 宏紀}
+\end{flushright}
 
 
 % ================================= Table of Contents
@@ -96,26 +86,8 @@ $^{2}$ School of Engineering, The University of Tokyo, Tokyo 113-0032, Japan\\[0
 
 
 \newpage
-\section{Estimation of shedding load variability}
-% --- 図番号を S1, S2... 形式にする設定 ---
-\setcounter{figure}{0} % 次の図を "2" にしたい場合は 1 を指定（自動で+1されてS2になります）。もし2にセットしたい場合は \setcounter{figure}{1} とします。
-\renewcommand{\thefigure}{S\arabic{figure}}
-\input{SR_01.tex}
-\newpage
-\section{Model validation}
-\input{01_Modeling.tex}
-\newpage
-\input{02_Simulated_Data.tex}
-\input{03_Model_without_variability.tex}
-\clearpage
-% --- 図番号を S1, S2... 形式にする設定 ---
-\setcounter{figure}{2} % 次の図を "2" にしたい場合は 1 を指定（自動で+1されてS2になります）。もし2にセットしたい場合は \setcounter{figure}{1} とします。
-\renewcommand{\thefigure}{S\arabic{figure}} 
-\input{SR_02.tex}
-% ================================================================================
-\newpage
-\section{Real-world application of the state-space model}
-\input{04_Real-World_Data.tex}
+\begin{center}{\LARGE\textbf{第1部 疫学の基礎}}\end{center}
+\input{01_1_Overview.tex}
 
 
 % ---------------------------------------
