@@ -1,0 +1,131 @@
+documentclass[12pt]{article}
+
+% --- Package loading and page layout settings ---
+\usepackage{amsmath, amssymb}
+\usepackage[dvipdfmx]{graphicx} % dvipdfmx を保持
+\usepackage{lipsum}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{indentfirst}
+\usepackage[labelfont=bf]{caption}
+
+% --- フォント設定（dvipdfmx と互換性の高い Times パッケージ） ---
+\usepackage{mathptmx} % 本文・数式を Times New Roman 風に
+\usepackage{helvet}   % サンセリフ体
+
+% --- 見出しデザイン ---
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\Large\bfseries\sffamily}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries\sffamily}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\sffamily}{\thesubsubsection}{1em}{}
+
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage[dvipdfmx, hidelinks]{hyperref}
+\usepackage{pxjahyper}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}
+% ----------------------------------------------------Reference
+\usepackage[backend=biber, 
+style=nature, 
+natbib = true, 
+date=year %Pick up "year" for Nature format
+]{biblatex}
+\let\citep\autocite % natbibの \citep を強制的に右上上付き（\autocite）として機能させる設定
+
+\DeclareSourcemap{
+  \maps[datatype=bibtex]{
+    \map{
+      \step[fieldset=language, null] % 1. "en." の原因である language フィールドを完全に抹消
+      \step[fieldset=issue, null] % 2 issue フィールドを完全に抹消
+    }
+  }
+} 
+
+\addbibresource{20260522_ReferenceList.bib} %Reference list (BibLaTex file)
+% -------------------------------------------------Reference
+
+
+\linespread{1.3} %行間
+% ----------------------------------------------------------------------------Begin Document
+\begin{document}
+\setlength{\parindent}{3em}
+
+% ---------- 1ページ目のヘッダー（手動配置）-----------------------------------
+{\setlength{\parindent}{0pt}
+
+\begin{center}
+{\LARGE
+\textbf{
+Supporting Materials \\[1.0em]
+Accounting for inter-individual shedding load variability  \\ [0.1em]
+in wastewater-based epidemic inference \\ [0.1em]
+using particle filtering
+}}
+\end{center}
+
+\vspace{0.5cm}
+
+\begin{center}
+{\large Hiroki Ando$^{1}$, Masaaki Kitajima$^{2}$, Kelly A. Reynolds$^{1, *}$}
+\end{center}
+
+\vspace{0.5cm}
+
+\noindent
+$^{1}$ Mel and Enid Zuckerman College of Public Health, University of Arizona, Tucson, Arizona 85724, United States\\[0.5em]
+$^{2}$ School of Engineering, The University of Tokyo, Tokyo 113-0032, Japan\\[0.5em]
+*Corresponding author. reynolds@arizona.edu; Tel: +1-520-626-8230
+
+
+% ================================= Table of Contents
+\vspace{0.5cm}
+\tableofcontents
+
+\vspace{0.1cm}
+
+\noindent
+}
+\thispagestyle{empty} %remove page number
+
+
+% ===============================================================================================Main
+\newpage
+% ここからページ番号を開始
+\setcounter{page}{1}
+
+
+\newpage
+\section{Estimation of shedding load variability}
+% --- 図番号を S1, S2... 形式にする設定 ---
+\setcounter{figure}{0} % 次の図を "2" にしたい場合は 1 を指定（自動で+1されてS2になります）。もし2にセットしたい場合は \setcounter{figure}{1} とします。
+\renewcommand{\thefigure}{S\arabic{figure}}
+\input{SR_01.tex}
+\newpage
+\section{Model validation}
+\input{01_Modeling.tex}
+\newpage
+\input{02_Simulated_Data.tex}
+\input{03_Model_without_variability.tex}
+\clearpage
+% --- 図番号を S1, S2... 形式にする設定 ---
+\setcounter{figure}{2} % 次の図を "2" にしたい場合は 1 を指定（自動で+1されてS2になります）。もし2にセットしたい場合は \setcounter{figure}{1} とします。
+\renewcommand{\thefigure}{S\arabic{figure}} 
+\input{SR_02.tex}
+% ================================================================================
+\newpage
+\section{Real-world application of the state-space model}
+\input{04_Real-World_Data.tex}
+
+
+% ---------------------------------------
+
+
+\newpage
+
+% ==================================================
+\newpage
+\printbibliography
+
+
+\end{document}
