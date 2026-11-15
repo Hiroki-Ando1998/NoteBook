@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  11 NOV 2026 19:35
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  14 NOV 2026 13:57
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -754,6 +754,28 @@ LaTeX Font Info:    Font shape `JY2/mc/bx/n' in size <12> not available
 (Font)              Font shape `JY2/gt/m/n' tried instead on input line 1.
 LaTeX Font Info:    Font shape `JY2/gt/m/n' will be
 (Font)              scaled to size 11.54663pt on input line 1.
+LaTeX Font Info:    Trying to load font information for OT1+ztmcm on input line 2.
+ (c:/texlive/2025/texmf-dist/tex/latex/psnfss/ot1ztmcm.fd
+File: ot1ztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OT1/ztmcm.
+)
+LaTeX Font Info:    Trying to load font information for OML+ztmcm on input line 2.
+ (c:/texlive/2025/texmf-dist/tex/latex/psnfss/omlztmcm.fd
+File: omlztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OML/ztmcm.
+)
+LaTeX Font Info:    Trying to load font information for OMS+ztmcm on input line 2.
+ (c:/texlive/2025/texmf-dist/tex/latex/psnfss/omsztmcm.fd
+File: omsztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OMS/ztmcm.
+)
+LaTeX Font Info:    Trying to load font information for OMX+ztmcm on input line 2.
+ (c:/texlive/2025/texmf-dist/tex/latex/psnfss/omxztmcm.fd
+File: omxztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OMX/ztmcm.
+)
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <12> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 2.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 2.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 2.
 
 
 [1
@@ -764,7 +786,23 @@ LaTeX Font Info:    Font shape `JY2/gt/m/n' will be
 
 
 
-[2] (./01_1_Overview.tex) (./01_2_Causual_Inference.tex) (./01_3_InferenceModel.tex) (./01_4_Indicators.tex) (./01_5_Indicators.tex) (./01_6_Design.tex)
+[2] (./01_1_Overview.tex
+LaTeX Font Info:    Font shape `JT2/mc/b/n' in size <14.4> not available
+(Font)              Font shape `JT2/mc/bx/n' tried instead on input line 1.
+LaTeX Font Info:    Font shape `JT2/mc/bx/n' in size <14.4> not available
+(Font)              Font shape `JT2/gt/m/n' tried instead on input line 1.
+LaTeX Font Info:    Font shape `JT2/gt/m/n' will be
+(Font)              scaled to size 13.85594pt on input line 1.
+LaTeX Font Info:    Font shape `JY2/mc/b/n' in size <14.4> not available
+(Font)              Font shape `JY2/mc/bx/n' tried instead on input line 1.
+LaTeX Font Info:    Font shape `JY2/mc/bx/n' in size <14.4> not available
+(Font)              Font shape `JY2/gt/m/n' tried instead on input line 1.
+LaTeX Font Info:    Font shape `JY2/gt/m/n' will be
+(Font)              scaled to size 13.85594pt on input line 1.
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 6.
+ (c:/texlive/2025/texmf-dist/tex/latex/psnfss/ts1ptm.fd
+File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
+)) (./01_2_Causual_Inference.tex) (./01_3_InferenceModel.tex) (./01_4_Indicators.tex) (./01_5_Indicators.tex) (./01_6_Design.tex)
 
 [1] (./02_1_cohort.tex) (./02_2_case_control.tex) (./02_3_surveillance.tex) (./02_4_FiledMethod.tex) (./02_5_SecondData.tex) (./02_6_Confounding.tex) (./02_7_MeasurementError.tex) (./02_8_SelectionBias.tex) (./02_9_Precision.tex)
 
@@ -781,18 +819,18 @@ LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-06-09>
  ***********
 Package rerunfilecheck Info: File `00_Main.out' has not changed.
-(rerunfilecheck)             Checksum: A54E637616995C01C55773537DDACB01;4065.
+(rerunfilecheck)             Checksum: BBE9A7B0CB16CC9F938522649A4C18C1;4155.
 Package logreq Info: Writing requests to '00_Main.run.xml'.
 \openout1 = `00_Main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 19962 strings out of 468532
- 350412 string characters out of 5452771
- 1270115 words of memory out of 5000000
- 48227 multiletter control sequences out of 15000+600000
- 689771 words of font info for 80 fonts, out of 8000000 for 9000
+ 20071 strings out of 468532
+ 352304 string characters out of 5452771
+ 1271215 words of memory out of 5000000
+ 48313 multiletter control sequences out of 15000+600000
+ 700262 words of font info for 108 fonts, out of 8000000 for 9000
  929 hyphenation exceptions out of 8191
  75i,5n,79p,724b,801s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 00_Main.dvi (5 pages, 14600 bytes).
+Output written on 00_Main.dvi (5 pages, 16564 bytes).
