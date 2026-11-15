@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  14 NOV 2026 13:57
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  15 NOV 2026 08:19
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -802,13 +802,15 @@ LaTeX Font Info:    Font shape `JY2/gt/m/n' will be
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 6.
  (c:/texlive/2025/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
-)) (./01_2_Causual_Inference.tex) (./01_3_InferenceModel.tex) (./01_4_Indicators.tex) (./01_5_Indicators.tex) (./01_6_Design.tex)
+)) (./01_2_Causual_Inference.tex) (./01_3_InferenceModel.tex) (./01_4_Indicators.tex) (./01_5_Indicators.tex
 
-[1] (./02_1_cohort.tex) (./02_2_case_control.tex) (./02_3_surveillance.tex) (./02_4_FiledMethod.tex) (./02_5_SecondData.tex) (./02_6_Confounding.tex) (./02_7_MeasurementError.tex) (./02_8_SelectionBias.tex) (./02_9_Precision.tex)
+[1]) (./01_6_Design.tex)
 
-[2] (./03_01_Basics.tex) (./03_02_CategoricalData.tex) (./03_03_Stratification.tex) (./03_04_MultiLevelCategorical.tex) (./03_05_RegressionModel.tex) (./03_06_RegressionFit.tex) (./03_07_SurvivalAnalysis.tex) (./03_08_CrossSectionalCluster.tex) (./03_09_TimeVaryingExposure.tex) (./03_10_Interaction.tex) (./03_11_Mediation.tex) (./03_12_InstrumentalVariable.tex) (./03_14_BiasAnalysis.tex) (./03_15_EcologicalStudy.tex) (./03_16_AgentBasedModel.tex)
+[2] (./02_1_cohort.tex) (./02_2_case_control.tex) (./02_3_surveillance.tex) (./02_4_FiledMethod.tex) (./02_5_SecondData.tex) (./02_6_Confounding.tex) (./02_7_MeasurementError.tex) (./02_8_SelectionBias.tex) (./02_9_Precision.tex)
 
-[3]
+[3] (./03_01_Basics.tex) (./03_02_CategoricalData.tex) (./03_03_Stratification.tex) (./03_04_MultiLevelCategorical.tex) (./03_05_RegressionModel.tex) (./03_06_RegressionFit.tex) (./03_07_SurvivalAnalysis.tex) (./03_08_CrossSectionalCluster.tex) (./03_09_TimeVaryingExposure.tex) (./03_10_Interaction.tex) (./03_11_Mediation.tex) (./03_12_InstrumentalVariable.tex) (./03_14_BiasAnalysis.tex) (./03_15_EcologicalStudy.tex) (./03_16_AgentBasedModel.tex)
+
+[4]
 
 LaTeX Warning: Empty bibliography on input line 161.
 
@@ -818,19 +820,26 @@ pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-06-09>
  ***********
-Package rerunfilecheck Info: File `00_Main.out' has not changed.
-(rerunfilecheck)             Checksum: BBE9A7B0CB16CC9F938522649A4C18C1;4155.
+
+
+Package rerunfilecheck Warning: File `00_Main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `00_Main.out':
+(rerunfilecheck)             Before: BBE9A7B0CB16CC9F938522649A4C18C1;4155
+(rerunfilecheck)             After:  8C7B200136B5830CA2892B292231EE8E;4422.
 Package logreq Info: Writing requests to '00_Main.run.xml'.
 \openout1 = `00_Main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 20071 strings out of 468532
- 352304 string characters out of 5452771
+ 20073 strings out of 468532
+ 352366 string characters out of 5452771
  1271215 words of memory out of 5000000
- 48313 multiletter control sequences out of 15000+600000
+ 48315 multiletter control sequences out of 15000+600000
  700262 words of font info for 108 fonts, out of 8000000 for 9000
  929 hyphenation exceptions out of 8191
  75i,5n,79p,724b,801s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 00_Main.dvi (5 pages, 16564 bytes).
+Output written on 00_Main.dvi (6 pages, 19980 bytes).
