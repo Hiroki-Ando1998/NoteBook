@@ -10,33 +10,6 @@
 
     "latex-workshop.latex.tools": [
         {
-            "name": "latexmk",
-            "command": "latexmk",
-            "args": [
-                "-pdf",
-                "-interaction=nonstopmode",
-                "-synctex=1",
-                "%DOC%"
-            ]
-        }
-    ],
-
-    "latex-workshop.latex.recipes": [
-        {
-            "name": "latexmk",
-            "tools": [
-                "latexmk"
-            ]
-        }
-    ]
-}
-
-#----------------------------------------------------------------------------------------Standard 2
-{
-    "editor.fontSize": 16,
-
-    "latex-workshop.latex.tools": [
-        {
             "name": "uplatex",
             "command": "uplatex",
             "args": [
@@ -64,9 +37,6 @@
         }
     ]
 }
-
-
-
 
 
 %---------------------------------------------------------------------------------------------- BioLaTeX
