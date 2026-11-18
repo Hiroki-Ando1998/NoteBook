@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  18 NOV 2026 07:32
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  18 NOV 2026 07:58
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -844,11 +844,13 @@ LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
 
 [5]) (./01_6_Design.tex)
 
-[6] (./02_1_cohort.tex) (./02_2_case_control.tex) (./02_3_surveillance.tex) (./02_4_FiledMethod.tex) (./02_5_SecondData.tex) (./02_6_Confounding.tex) (./02_7_MeasurementError.tex) (./02_8_SelectionBias.tex) (./02_9_Precision.tex)
+[6]
 
-[7] (./03_01_Basics.tex) (./03_02_CategoricalData.tex) (./03_03_Stratification.tex) (./03_04_MultiLevelCategorical.tex) (./03_05_RegressionModel.tex) (./03_06_RegressionFit.tex) (./03_07_SurvivalAnalysis.tex) (./03_08_CrossSectionalCluster.tex) (./03_09_TimeVaryingExposure.tex) (./03_10_Interaction.tex) (./03_11_Mediation.tex) (./03_12_InstrumentalVariable.tex) (./03_14_BiasAnalysis.tex) (./03_15_EcologicalStudy.tex) (./03_16_AgentBasedModel.tex)
+[7] (./02_1_cohort.tex) (./02_2_case_control.tex) (./02_3_surveillance.tex) (./02_4_FiledMethod.tex) (./02_5_SecondData.tex) (./02_6_Confounding.tex) (./02_7_MeasurementError.tex) (./02_8_SelectionBias.tex) (./02_9_Precision.tex)
 
-[8] (./00_Main.aux)
+[8] (./03_01_Basics.tex) (./03_02_CategoricalData.tex) (./03_03_Stratification.tex) (./03_04_MultiLevelCategorical.tex) (./03_05_RegressionModel.tex) (./03_06_RegressionFit.tex) (./03_07_SurvivalAnalysis.tex) (./03_08_CrossSectionalCluster.tex) (./03_09_TimeVaryingExposure.tex) (./03_10_Interaction.tex) (./03_11_Mediation.tex) (./03_12_InstrumentalVariable.tex) (./03_14_BiasAnalysis.tex) (./03_15_EcologicalStudy.tex) (./03_16_AgentBasedModel.tex)
+
+[9] (./00_Main.aux)
  ***********
 pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2025-06-01> patch level 1
@@ -866,4 +868,4 @@ Here is how much of TeX's memory you used:
  934 hyphenation exceptions out of 8191
  84i,7n,93p,457b,631s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 00_Main.dvi (10 pages, 71320 bytes).
+Output written on 00_Main.dvi (11 pages, 73688 bytes).
