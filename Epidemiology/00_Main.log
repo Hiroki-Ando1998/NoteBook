@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  17 NOV 2026 10:47
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  17 NOV 2026 18:28
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -818,30 +818,50 @@ LaTeX Font Info:    Font shape `JY2/gt/m/n' will be
 
 [1]) (./01_3_InferenceModel.tex
 
-[2]) (./01_4_Indicators.tex) (./01_5_Indicators.tex)
+[2]) (./01_4_Indicators.tex
 
-[3] (./01_6_Design.tex)
+[3]
+LaTeX Font Info:    Font shape `JT2/gt/b/n' in size <10> not available
+(Font)              Font shape `JT2/gt/bx/n' tried instead on input line 45.
+LaTeX Font Info:    Font shape `JT2/gt/bx/n' in size <10> not available
+(Font)              Font shape `JT2/gt/m/n' tried instead on input line 45.
+LaTeX Font Info:    Font shape `JT2/gt/m/n' will be
+(Font)              scaled to size 9.24683pt on input line 45.
+LaTeX Font Info:    Font shape `JY2/gt/b/n' in size <10> not available
+(Font)              Font shape `JY2/gt/bx/n' tried instead on input line 45.
+LaTeX Font Info:    Font shape `JY2/gt/bx/n' in size <10> not available
+(Font)              Font shape `JY2/gt/m/n' tried instead on input line 45.
+LaTeX Font Info:    Font shape `JY2/gt/m/n' will be
+(Font)              scaled to size 9.24683pt on input line 45.
 
-[4] (./02_1_cohort.tex) (./02_2_case_control.tex) (./02_3_surveillance.tex) (./02_4_FiledMethod.tex) (./02_5_SecondData.tex) (./02_6_Confounding.tex) (./02_7_MeasurementError.tex) (./02_8_SelectionBias.tex) (./02_9_Precision.tex)
 
-[5] (./03_01_Basics.tex) (./03_02_CategoricalData.tex) (./03_03_Stratification.tex) (./03_04_MultiLevelCategorical.tex) (./03_05_RegressionModel.tex) (./03_06_RegressionFit.tex) (./03_07_SurvivalAnalysis.tex) (./03_08_CrossSectionalCluster.tex) (./03_09_TimeVaryingExposure.tex) (./03_10_Interaction.tex) (./03_11_Mediation.tex) (./03_12_InstrumentalVariable.tex) (./03_14_BiasAnalysis.tex) (./03_15_EcologicalStudy.tex) (./03_16_AgentBasedModel.tex)
+[4]
+LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
+(Font)              scaled to size 6.84264pt on input line 73.
+LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
+(Font)              scaled to size 5.5481pt on input line 73.
+) (./01_5_Indicators.tex) (./01_6_Design.tex)
 
-[6] (./00_Main.aux)
+[5] (./02_1_cohort.tex) (./02_2_case_control.tex) (./02_3_surveillance.tex) (./02_4_FiledMethod.tex) (./02_5_SecondData.tex) (./02_6_Confounding.tex) (./02_7_MeasurementError.tex) (./02_8_SelectionBias.tex) (./02_9_Precision.tex)
+
+[6] (./03_01_Basics.tex) (./03_02_CategoricalData.tex) (./03_03_Stratification.tex) (./03_04_MultiLevelCategorical.tex) (./03_05_RegressionModel.tex) (./03_06_RegressionFit.tex) (./03_07_SurvivalAnalysis.tex) (./03_08_CrossSectionalCluster.tex) (./03_09_TimeVaryingExposure.tex) (./03_10_Interaction.tex) (./03_11_Mediation.tex) (./03_12_InstrumentalVariable.tex) (./03_14_BiasAnalysis.tex) (./03_15_EcologicalStudy.tex) (./03_16_AgentBasedModel.tex)
+
+[7] (./00_Main.aux)
  ***********
 pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-06-09>
  ***********
 Package rerunfilecheck Info: File `00_Main.out' has not changed.
-(rerunfilecheck)             Checksum: 5C99BC46BFA690BEB4D2F2D78220D405;5054.
+(rerunfilecheck)             Checksum: 11D1024F0513200E461394847366A636;5446.
  ) 
 Here is how much of TeX's memory you used:
- 24407 strings out of 468532
- 451053 string characters out of 5452771
- 924244 words of memory out of 5000000
- 52478 multiletter control sequences out of 15000+600000
- 702192 words of font info for 118 fonts, out of 8000000 for 9000
+ 24420 strings out of 468532
+ 451282 string characters out of 5452771
+ 923667 words of memory out of 5000000
+ 52491 multiletter control sequences out of 15000+600000
+ 703960 words of font info for 123 fonts, out of 8000000 for 9000
  934 hyphenation exceptions out of 8191
  84i,7n,93p,457b,631s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 00_Main.dvi (8 pages, 47012 bytes).
+Output written on 00_Main.dvi (9 pages, 61288 bytes).
