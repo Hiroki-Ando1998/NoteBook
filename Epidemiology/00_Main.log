@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  18 NOV 2026 07:58
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  19 NOV 2026 10:36
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -842,30 +842,32 @@ LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
 (Font)              scaled to size 5.5481pt on input line 73.
 ) (./01_5_Indicators.tex
 
-[5]) (./01_6_Design.tex)
+[5]) (./01_6_Design.tex
 
-[6]
+[6])
 
-[7] (./02_1_cohort.tex) (./02_2_case_control.tex) (./02_3_surveillance.tex) (./02_4_FiledMethod.tex) (./02_5_SecondData.tex) (./02_6_Confounding.tex) (./02_7_MeasurementError.tex) (./02_8_SelectionBias.tex) (./02_9_Precision.tex)
+[7]
 
-[8] (./03_01_Basics.tex) (./03_02_CategoricalData.tex) (./03_03_Stratification.tex) (./03_04_MultiLevelCategorical.tex) (./03_05_RegressionModel.tex) (./03_06_RegressionFit.tex) (./03_07_SurvivalAnalysis.tex) (./03_08_CrossSectionalCluster.tex) (./03_09_TimeVaryingExposure.tex) (./03_10_Interaction.tex) (./03_11_Mediation.tex) (./03_12_InstrumentalVariable.tex) (./03_14_BiasAnalysis.tex) (./03_15_EcologicalStudy.tex) (./03_16_AgentBasedModel.tex)
+[8] (./02_1_cohort.tex) (./02_2_case_control.tex) (./02_3_surveillance.tex) (./02_4_FiledMethod.tex) (./02_5_SecondData.tex) (./02_6_Confounding.tex) (./02_7_MeasurementError.tex) (./02_8_SelectionBias.tex) (./02_9_Precision.tex)
 
-[9] (./00_Main.aux)
+[9] (./03_01_Basics.tex) (./03_02_CategoricalData.tex) (./03_03_Stratification.tex) (./03_04_MultiLevelCategorical.tex) (./03_05_RegressionModel.tex) (./03_06_RegressionFit.tex) (./03_07_SurvivalAnalysis.tex) (./03_08_CrossSectionalCluster.tex) (./03_09_TimeVaryingExposure.tex) (./03_10_Interaction.tex) (./03_11_Mediation.tex) (./03_12_InstrumentalVariable.tex) (./03_14_BiasAnalysis.tex) (./03_15_EcologicalStudy.tex) (./03_16_AgentBasedModel.tex)
+
+[10] (./00_Main.aux)
  ***********
 pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-06-09>
  ***********
 Package rerunfilecheck Info: File `00_Main.out' has not changed.
-(rerunfilecheck)             Checksum: 3D3FFB924001AF01E58DCEF9E2A4C041;5693.
+(rerunfilecheck)             Checksum: 2FFB7AD6F5CFFA7383A000285859404C;5969.
  ) 
 Here is how much of TeX's memory you used:
  24421 strings out of 468532
  451292 string characters out of 5452771
- 924924 words of memory out of 5000000
+ 925215 words of memory out of 5000000
  52492 multiletter control sequences out of 15000+600000
  703960 words of font info for 123 fonts, out of 8000000 for 9000
  934 hyphenation exceptions out of 8191
  84i,7n,93p,457b,631s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 00_Main.dvi (11 pages, 73688 bytes).
+Output written on 00_Main.dvi (12 pages, 85880 bytes).
