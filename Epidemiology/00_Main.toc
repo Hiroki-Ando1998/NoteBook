@@ -22,27 +22,30 @@
 \contentsline {subsection}{\numberline {6.2}非実験的研究}{7}{subsection.6.2}%
 \contentsline {subsection}{\numberline {6.3}正確さを改善する研究デザイン}{7}{subsection.6.3}%
 \contentsline {section}{\numberline {7}コホート研究}{9}{section.7}%
+\contentsline {subsection}{\numberline {7.1}慢性的な曝露}{9}{subsection.7.1}%
 \contentsline {section}{\numberline {8}症例対照研究}{9}{section.8}%
-\contentsline {section}{\numberline {9}公衆衛生におけるサーベイランス}{9}{section.9}%
-\contentsline {subsection}{\numberline {9.1}はじめに}{9}{subsection.9.1}%
-\contentsline {section}{\numberline {10}フィールドメソッド}{9}{section.10}%
-\contentsline {section}{\numberline {11}二次データを用いた研究}{9}{section.11}%
-\contentsline {section}{\numberline {12}交絡と交絡因子}{9}{section.12}%
-\contentsline {section}{\numberline {13}測定と測定誤差}{9}{section.13}%
-\contentsline {section}{\numberline {14}選択バイアスと一般化}{9}{section.14}%
-\contentsline {section}{\numberline {15}精度と研究サイズ}{9}{section.15}%
-\contentsline {section}{\numberline {16}疫学データ分析の基礎}{10}{section.16}%
-\contentsline {section}{\numberline {17}カテゴリーデータに対する統計入門}{10}{section.17}%
-\contentsline {section}{\numberline {18}層別化と標準化}{10}{section.18}%
-\contentsline {section}{\numberline {19}複数の水準をもつ曝露tとアウトカムに対するカテゴリカルデータ解析}{10}{section.19}%
-\contentsline {section}{\numberline {20}回帰分析: モデル設定}{10}{section.20}%
-\contentsline {section}{\numberline {21}回帰分析: モデルの当てはめと評価}{10}{section.21}%
-\contentsline {section}{\numberline {22}生存時間解析}{10}{section.22}%
-\contentsline {section}{\numberline {23}横断データとクラスター相関データの解析}{10}{section.23}%
-\contentsline {section}{\numberline {24}時間によって変化する曝露の因果推論}{10}{section.24}%
-\contentsline {section}{\numberline {25}交互作用の分析}{10}{section.25}%
-\contentsline {section}{\numberline {26}媒介分析}{10}{section.26}%
-\contentsline {section}{\numberline {27}操作変数と擬似実験によるアプローチ}{10}{section.27}%
-\contentsline {section}{\numberline {28}バイアス分析}{10}{section.28}%
-\contentsline {section}{\numberline {29}生態学的研究とその解析}{10}{section.29}%
-\contentsline {section}{\numberline {30}エージェントベースモデル}{10}{section.30}%
+\contentsline {subsection}{\numberline {8.1}原集団の定義}{9}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}症例対照研究をデザインする際の原則}{10}{subsection.8.2}%
+\contentsline {section}{\numberline {9}公衆衛生におけるサーベイランス}{10}{section.9}%
+\contentsline {subsection}{\numberline {9.1}はじめに}{10}{subsection.9.1}%
+\contentsline {section}{\numberline {10}フィールドメソッド}{11}{section.10}%
+\contentsline {section}{\numberline {11}二次データを用いた研究}{11}{section.11}%
+\contentsline {section}{\numberline {12}交絡と交絡因子}{11}{section.12}%
+\contentsline {section}{\numberline {13}測定と測定誤差}{11}{section.13}%
+\contentsline {section}{\numberline {14}選択バイアスと一般化}{11}{section.14}%
+\contentsline {section}{\numberline {15}精度と研究サイズ}{11}{section.15}%
+\contentsline {section}{\numberline {16}疫学データ分析の基礎}{12}{section.16}%
+\contentsline {section}{\numberline {17}カテゴリーデータに対する統計入門}{12}{section.17}%
+\contentsline {section}{\numberline {18}層別化と標準化}{12}{section.18}%
+\contentsline {section}{\numberline {19}複数の水準をもつ曝露tとアウトカムに対するカテゴリカルデータ解析}{12}{section.19}%
+\contentsline {section}{\numberline {20}回帰分析: モデル設定}{12}{section.20}%
+\contentsline {section}{\numberline {21}回帰分析: モデルの当てはめと評価}{12}{section.21}%
+\contentsline {section}{\numberline {22}生存時間解析}{12}{section.22}%
+\contentsline {section}{\numberline {23}横断データとクラスター相関データの解析}{12}{section.23}%
+\contentsline {section}{\numberline {24}時間によって変化する曝露の因果推論}{12}{section.24}%
+\contentsline {section}{\numberline {25}交互作用の分析}{12}{section.25}%
+\contentsline {section}{\numberline {26}媒介分析}{12}{section.26}%
+\contentsline {section}{\numberline {27}操作変数と擬似実験によるアプローチ}{12}{section.27}%
+\contentsline {section}{\numberline {28}バイアス分析}{12}{section.28}%
+\contentsline {section}{\numberline {29}生態学的研究とその解析}{12}{section.29}%
+\contentsline {section}{\numberline {30}エージェントベースモデル}{12}{section.30}%
