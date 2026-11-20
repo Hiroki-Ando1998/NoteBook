@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  20 NOV 2026 09:49
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  20 NOV 2026 11:23
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -852,9 +852,9 @@ LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
 
 [9]) (./02_3_surveillance.tex
 
-[10]) (./02_4_FiledMethod.tex) (./02_5_SecondData.tex) (./02_6_Confounding.tex) (./02_7_MeasurementError.tex) (./02_8_SelectionBias.tex) (./02_9_Precision.tex)
+[10]) (./02_4_FiledMethod.tex) (./02_5_SecondData.tex) (./02_6_Confounding.tex
 
-[11]
+[11]) (./02_7_MeasurementError.tex) (./02_8_SelectionBias.tex) (./02_9_Precision.tex)
 
 [12] (./03_01_Basics.tex) (./03_02_CategoricalData.tex) (./03_03_Stratification.tex) (./03_04_MultiLevelCategorical.tex) (./03_05_RegressionModel.tex) (./03_06_RegressionFit.tex) (./03_07_SurvivalAnalysis.tex) (./03_08_CrossSectionalCluster.tex) (./03_09_TimeVaryingExposure.tex) (./03_10_Interaction.tex) (./03_11_Mediation.tex) (./03_12_InstrumentalVariable.tex) (./03_14_BiasAnalysis.tex) (./03_15_EcologicalStudy.tex) (./03_16_AgentBasedModel.tex)
 
@@ -865,15 +865,15 @@ LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-06-09>
  ***********
 Package rerunfilecheck Info: File `00_Main.out' has not changed.
-(rerunfilecheck)             Checksum: ADA771845C26A87C4AB1AEC8B1928692;6375.
+(rerunfilecheck)             Checksum: 51B8662C40A1014CAFC932BDD7119250;6727.
  ) 
 Here is how much of TeX's memory you used:
- 24423 strings out of 468532
- 451314 string characters out of 5452771
- 926648 words of memory out of 5000000
- 52494 multiletter control sequences out of 15000+600000
+ 24424 strings out of 468532
+ 451326 string characters out of 5452771
+ 927015 words of memory out of 5000000
+ 52495 multiletter control sequences out of 15000+600000
  703960 words of font info for 123 fonts, out of 8000000 for 9000
  934 hyphenation exceptions out of 8191
  84i,7n,93p,529b,631s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 00_Main.dvi (15 pages, 109348 bytes).
+Output written on 00_Main.dvi (15 pages, 117372 bytes).

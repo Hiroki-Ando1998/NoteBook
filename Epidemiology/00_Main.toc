@@ -31,6 +31,8 @@
 \contentsline {section}{\numberline {10}フィールドメソッド}{11}{section.10}%
 \contentsline {section}{\numberline {11}二次データを用いた研究}{11}{section.11}%
 \contentsline {section}{\numberline {12}交絡と交絡因子}{12}{section.12}%
+\contentsline {subsection}{\numberline {12.1}共変量の統計的選択}{12}{subsection.12.1}%
+\contentsline {subsection}{\numberline {12.2}未測定交絡を考えるシンプルなバイアス分析}{12}{subsection.12.2}%
 \contentsline {section}{\numberline {13}測定と測定誤差}{12}{section.13}%
 \contentsline {section}{\numberline {14}選択バイアスと一般化}{12}{section.14}%
 \contentsline {section}{\numberline {15}精度と研究サイズ}{12}{section.15}%
