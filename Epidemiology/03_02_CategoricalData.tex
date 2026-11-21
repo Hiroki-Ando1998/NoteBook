@@ -1,0 +1,133 @@
+
+本章では、\textbf{\uline{2つの集団}}の疾患の割合、オッズ、率を比較することに目を向ける。
+そんために、層別化されえいないデータに注目し、
+人-カウントデータや人-時間データといったカテゴリーデータ分析の基本的な統計学的手法を考える。
+一般的には層別化や回帰分析によって曝露や関心のある対象疾患以外の変数を考慮する必要があるが、
+多くの理由から粗データを使った方法を検討することは役にたつ。
+1つ目は、大規模な無作為割り付けされた実験では、この統計学的手法が適用できること。
+2つ目は、このような状況以外でも粗データの解析により推定や推論の大事な点を理解するための
+重要な基礎となり、より複雑な手法がなぜ必要なのかの洞察を与える。
+
+\subsection{二項分布を用いた発生割合の推定}
+一定期間内に集団内の対象者がアウトカムを発症する割合を
+\textbf{発生割合}と呼ぶ。
+観察期間が全員で一定であり、途中脱落がないような状況で得られた
+\textbf{\uline{人-カウントコホートデータ}}から、
+各群の発症者数は二項分布によってモデル化できる。
+曝露群（$i = 1$）および非曝露群（$i = 0$）において、
+観察対象者数を $n_i$、期間内の発症者数を $X_i$、
+真の累積発生率（発症確率）を $p_i \in (0, 1)$ とすると、
+発症者数 $X_i$ は互いに独立に以下の二項分布に従う。
+\begin{align}
+  X_i \mid p_i &\sim \mathrm{Binomial}(n_i, p_i) \quad (i \in \{0, 1\}) \\
+  P(X_i = x_i \mid p_i) &= \binom{n_i}{x_i} p_i^{x_i} (1 - p_i)^{n_i - x_i}
+\end{align}
+
+二項分布の共役事前分布であるベータ分布を用いると、
+各群の累積発生率 $p_i$ の事後分布を解析的に導出できる。
+ベイズの定理により、
+データ $X_i = x_i$ を観測した後の事後分布は再びベータ分布となり、
+パラメータは次のように更新される．
+\begin{align}
+  \pi(p_i \mid x_i) &\propto P(X_i = x_i \mid p_i)\,\pi(p_i) \nonumber \\
+  &\propto p_i^{x_i}(1 - p_i)^{n_i - x_i} \cdot p_i^{\alpha_i - 1}(1 - p_i)^{\beta_i - 1} \nonumber \\
+  &= p_i^{(\alpha_i + x_i) - 1}(1 - p_i)^{(\beta_i + n_i - x_i) - 1}
+\end{align}
+すなわち，各群の事後分布は次式で与えられる．
+\begin{equation}
+  p_i \mid x_i \sim \mathrm{Beta}(\alpha_i + x_i,\; \beta_i + n_i - x_i) \quad (i \in \{0, 1\})
+\end{equation}
+%-----------------
+\noindent$p_1$ と $p_0$ が事後的に独立であるため、
+それぞれの事後分布からモンテカルロ標本 $p_1^{(s)}, p_0^{(s)}$（$s = 1, \dots, S$）を独立に生成し，各標本に対して効果指標を変換・計算することで，$RD, RR, OR$ の事後分布を直接得ることができる．
+\begin{align}
+  RD^{(s)} &= p_1^{(s)} - p_0^{(s)} \\
+  RR^{(s)} &= \frac{p_1^{(s)}}{p_0^{(s)}} \\
+  OR^{(s)} &= \frac{p_1^{(s)} / (1 - p_1^{(s)})}{p_0^{(s)} / (1 - p_0^{(s)})}
+\end{align}
+得られた事後標本 $\{RD^{(s)}\}_{s=1}^S$, $\{RR^{(s)}\}_{s=1}^S$, $\{OR^{(s)}\}_{s=1}^S$ の $2.5\%$ 分位点および $97.5\%$ 分位点（あるいは最高事後密度区間；HPD区間）をとることで，正規近似やデルタ法を介さずに $95\%$ 信用区間を算出できる．
+
+
+\subsection{ポアソン分布を用いた発生率（人-時レート）の推定}
+
+対象者ごとに観察期間が異なる場合や、
+追跡途中の脱落・打ち切りが生じる状況では、分母に「人数」ではなく\textbf{人-時(person-time)}を用いる。
+単位人-時あたりのイベント発生頻度を発生率と呼び、
+このようなデータを\textbf{\uline{人-時間コホートデータ}}から
+各群の発生イベント数はポアソン分布によってモデル化できる。
+%-------------
+曝露群（$i = 1$）および非曝露群（$i = 0$）において，総観察人-時を $T_i > 0$，観察された発生イベント数を $X_i$，真の単位人-時あたり発生率を $\lambda_i > 0$ とする．観察期間中に対象集団内で発生率 $\lambda_i$ が一定であると仮定すると，発生イベント数 $X_i$ は互いに独立に以下のポアソン分布に従う．
+\begin{align}
+  X_i \mid \lambda_i &\sim \mathrm{Poisson}(\lambda_i T_i) \quad (i \in \{0, 1\}) \\
+  P(X_i = x_i \mid \lambda_i) &= \frac{(\lambda_i T_i)^{x_i} e^{-\lambda_i T_i}}{x_i!}
+\end{align}
+観測データ $x_i$ と総人-時 $T_i$ に基づく最尤推定量（標本発生率）は $\hat{\lambda}_i = x_i / T_i$ で与えられる。
+
+ポアソン分布の共役事前分布であるガンマ分布を用いることで、
+各群の発生率 $\lambda_i$ の事後分布を解析的に導出できる。
+各群の事前分布を形状パラメータ$\alpha_i > 0$ および率パラメータ$\beta_i > 0$ を用いて設定する。
+ベイズの定理により，データ $(X_i = x_i, T_i)$ を観測した後の事後分布は再びガンマ分布となり、
+パラメータは次のように更新される。
+\begin{align}
+  \pi(\lambda_i \mid x_i, T_i) &\propto P(X_i = x_i \mid \lambda_i)\,\pi(\lambda_i) \nonumber \\
+  &\propto \lambda_i^{x_i} e^{-\lambda_i T_i} \cdot \lambda_i^{\alpha_i - 1} e^{-\beta_i \lambda_i} \nonumber \\
+  &= \lambda_i^{(\alpha_i + x_i) - 1} e^{-(\beta_i + T_i)\lambda_i}
+\end{align}
+すなわち、各群の事後分布は次式で与えられる。
+\begin{equation}
+  \lambda_i \mid x_i, T_i \sim \mathrm{Gamma}(\alpha_i + x_i,\; \beta_i + T_i) \quad (i \in \{0, 1\})
+\end{equation}
+この事後分布の事後平均と事後分散はそれぞれ次式で表される。
+\begin{equation}
+  \mathbb{E}[\lambda_i \mid x_i, T_i] = \frac{\alpha_i + x_i}{\beta_i + T_i}, \qquad \mathrm{Var}(\lambda_i \mid x_i, T_i) = \frac{\alpha_i + x_i}{(\beta_i + T_i)^2}
+\end{equation}
+
+$\lambda_1$ と $\lambda_0$ は事後的に独立であるため、それぞれのガンマ事後分布からモンテカルロ標本 $\lambda_1^{(s)}, \lambda_0^{(s)}$（$s = 1, \dots, S$）を独立に生成し、
+各標本に対して効果指標を計算することでリスク差およびリスク比の事後分布を直接得ることができる。
+得られた事後標本 $\{IRD^{(s)}\}_{s=1}^S$, $\{IRR^{(s)}\}_{s=1}^S$ の $2.5\%$ 分位点および $97.5\%$を
+とることで，正規近似や対数変換・デルタ法を介さずに $95\%$ 信用区間を算出できる。
+また，発生率比 $IRR$ については，独立なガンマ分布の比の性質から解析的に F 分布へ帰着させることも可能である。
+
+
+\subsection{症例対照研究におけるオッズ比の推定}
+症例対照研究では、
+すでにアウトカムを発症した症例群と未発症の対照群を研究者が設定したサンプルサイズで抽出し、
+過去の曝露の有無（$X \in \{0, 1\}$）を後ろ向きに調査する。
+症例群・対照群の抽出割合は研究デザインによって決定されるため、
+データから母集団における真の発症確率 $P(Y = 1 \mid X = x)$ やリスク比・リスク差
+を直接推定することはできない．
+しかし、ベイズの定理により、曝露条件付きの\textbf{発症オッズ比（disease odds ratio）}と、
+アウトカム条件付きの\textbf{曝露オッズ比（exposure odds ratio）}は数学的に一致する。
+\begin{align}
+  OR &= \frac{P(Y = 1 \mid X = 1) / P(Y = 0 \mid X = 1)}{P(Y = 1 \mid X = 0) / P(Y = 0 \mid X = 0)} \nonumber \\
+     &= \frac{\dfrac{P(X = 1 \mid Y = 1) P(Y = 1)}{P(X = 1)} \Big/ \dfrac{P(X = 1 \mid Y = 0) P(Y = 0)}{P(X = 1)}}{\dfrac{P(X = 0 \mid Y = 1) P(Y = 1)}{P(X = 0)} \Big/ \dfrac{P(X = 0 \mid Y = 0) P(Y = 0)}{P(X = 0)}} \nonumber \\
+     &= \frac{P(X = 1 \mid Y = 1) / P(X = 0 \mid Y = 1)}{P(X = 1 \mid Y = 0) / P(X = 0 \mid Y = 0)}
+\end{align}
+このように症例・対照の周辺確率（抽出比）が約分されて消去されるため，症例対照研究においてもオッズ比は偏りなく推定可能である．また，対象疾患がまれである場合（rare disease assumption）や，リスクセットサンプリング（密度サンプリング）を採用している場合には，得られたオッズ比 $OR$ はそれぞれリスク比 $RR$ や発生率比 $IRR$ の近似として解釈できる．
+
+症例群（$Y = 1$）の標本数を $m_1$、対照群（$Y = 0$）の標本数を $m_0$ とし、
+各群における曝露ありの人数を $Z_1, Z_0$、
+真の曝露確率を $\theta_1 = P(X = 1 \mid Y = 1)$，$\theta_0 = P(X = 1 \mid Y = 0)$ とする。
+このとき、$Z_1, Z_0$ は互いに独立に以下の二項分布に従う。
+\begin{align}
+  Z_1 \mid \theta_1 &\sim \mathrm{Binomial}(m_1, \theta_1) \\
+  Z_0 \mid \theta_0 &\sim \mathrm{Binomial}(m_0, \theta_0)
+\end{align}
+%---------------
+ベイズ推定では、各群の曝露確率に対して独立にベータ共役事前分布を設定する。
+\begin{equation}
+  \theta_1 \sim \mathrm{Beta}(\alpha_1, \beta_1), \qquad \theta_0 \sim \mathrm{Beta}(\alpha_0, \beta_0)
+\end{equation}
+データ $(z_1, z_0)$ を観測した後の事後分布は次のように更新される。
+\begin{align}
+  \theta_1 \mid z_1 &\sim \mathrm{Beta}(\alpha_1 + z_1,\; \beta_1 + m_1 - z_1) \\
+  \theta_0 \mid z_0 &\sim \mathrm{Beta}(\alpha_0 + z_0,\; \beta_0 + m_0 - z_0)
+\end{align}
+それぞれの事後分布から独立にモンテカルロ標本 $\theta_1^{(s)}, \theta_0^{(s)}$（$s = 1, \dots, S$）を生成し、各標本に対してオッズ比を計算する。
+\begin{equation}
+  OR^{(s)} = \frac{\theta_1^{(s)} / (1 - \theta_1^{(s)})}{\theta_0^{(s)} / (1 - \theta_0^{(s)})}
+\end{equation}
+得られた事後標本 $\{OR^{(s)}\}_{s=1}^S$ の $2.5\%$ 分位点および $97.5\%$ 分位点をとることで、
+対数変換や漸近正規近似を用いずにオッズ比の $95\%$ 信用区間を直接算出できる。
+交絡因子の調整やマッチングを伴う場合には、
+ロジスティック回帰または条件付きロジスティック回帰へと拡張してオッズ比の事後分布や信頼区間を推定する。
