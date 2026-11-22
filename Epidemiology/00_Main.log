@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  21 NOV 2026 14:58
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  21 NOV 2026 18:33
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -862,26 +862,28 @@ LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
 
 [14]
 
-[15]) (./03_03_Stratification.tex) (./03_04_MultiLevelCategorical.tex) (./03_05_RegressionModel.tex) (./03_06_RegressionFit.tex) (./03_07_SurvivalAnalysis.tex) (./03_08_CrossSectionalCluster.tex) (./03_09_TimeVaryingExposure.tex) (./03_10_Interaction.tex) (./03_11_Mediation.tex) (./03_12_InstrumentalVariable.tex) (./03_14_BiasAnalysis.tex) (./03_15_EcologicalStudy.tex) (./03_16_AgentBasedModel.tex)
+[15]) (./03_03_Stratification.tex
 
-[16]
+[16]) (./03_04_MultiLevelCategorical.tex) (./03_05_RegressionModel.tex) (./03_06_RegressionFit.tex) (./03_07_SurvivalAnalysis.tex) (./03_08_CrossSectionalCluster.tex) (./03_09_TimeVaryingExposure.tex) (./03_10_Interaction.tex) (./03_11_Mediation.tex) (./03_12_InstrumentalVariable.tex) (./03_14_BiasAnalysis.tex) (./03_15_EcologicalStudy.tex) (./03_16_AgentBasedModel.tex)
 
-[17] (./00_Main.aux)
+[17]
+
+[18] (./00_Main.aux)
  ***********
 pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-06-09>
  ***********
 Package rerunfilecheck Info: File `00_Main.out' has not changed.
-(rerunfilecheck)             Checksum: 2736DA1F9F751EAAB5B0176867887A79;7492.
+(rerunfilecheck)             Checksum: 80B5AABF128B330AE5E17D4E0CD099F8;7654.
  ) 
 Here is how much of TeX's memory you used:
- 24430 strings out of 468532
- 451464 string characters out of 5452771
- 928810 words of memory out of 5000000
- 52501 multiletter control sequences out of 15000+600000
+ 24431 strings out of 468532
+ 451476 string characters out of 5452771
+ 928981 words of memory out of 5000000
+ 52502 multiletter control sequences out of 15000+600000
  703960 words of font info for 123 fonts, out of 8000000 for 9000
  934 hyphenation exceptions out of 8191
  84i,13n,93p,565b,631s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 00_Main.dvi (19 pages, 149608 bytes).
+Output written on 00_Main.dvi (20 pages, 158864 bytes).
