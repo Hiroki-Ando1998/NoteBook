@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  22 NOV 2026 09:58
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  22 NOV 2026 11:29
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -773,7 +773,9 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <6> not available
 
 
 
-[2] (./01_1_Overview.tex
+[2]
+
+[3] (./01_1_Overview.tex
 LaTeX Font Info:    Font shape `JT2/mc/b/n' in size <12> not available
 (Font)              Font shape `JT2/mc/bx/n' tried instead on input line 1.
 LaTeX Font Info:    Font shape `JT2/mc/bx/n' in size <12> not available
@@ -868,24 +870,28 @@ LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
 
 [17]) (./03_04_MultiLevelCategorical.tex
 
-[18]) (./03_05_RegressionModel.tex) (./03_06_RegressionFit.tex) (./03_07_SurvivalAnalysis.tex) (./03_08_CrossSectionalCluster.tex) (./03_09_TimeVaryingExposure.tex) (./03_10_Interaction.tex) (./03_11_Mediation.tex) (./03_12_InstrumentalVariable.tex) (./03_14_BiasAnalysis.tex) (./03_15_EcologicalStudy.tex) (./03_16_AgentBasedModel.tex)
+[18]) (./03_05_RegressionModel.tex
 
-[19] (./00_Main.aux)
+[19])
+
+[20] (./03_06_RegressionFit.tex) (./03_07_SurvivalAnalysis.tex) (./03_08_CrossSectionalCluster.tex) (./03_09_TimeVaryingExposure.tex) (./03_10_Interaction.tex) (./03_11_Mediation.tex) (./03_12_InstrumentalVariable.tex) (./03_14_BiasAnalysis.tex) (./03_15_EcologicalStudy.tex) (./03_16_AgentBasedModel.tex)
+
+[21] (./00_Main.aux)
  ***********
 pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-06-09>
  ***********
 Package rerunfilecheck Info: File `00_Main.out' has not changed.
-(rerunfilecheck)             Checksum: EBE2194E102F35214BBC8FA6D2734C95;7810.
+(rerunfilecheck)             Checksum: 7D9CFD26AC058C53599BBB48338C3FBB;8058.
  ) 
 Here is how much of TeX's memory you used:
- 24431 strings out of 468532
- 451476 string characters out of 5452771
- 930143 words of memory out of 5000000
- 52502 multiletter control sequences out of 15000+600000
+ 24434 strings out of 468532
+ 451542 string characters out of 5452771
+ 930406 words of memory out of 5000000
+ 52505 multiletter control sequences out of 15000+600000
  703960 words of font info for 123 fonts, out of 8000000 for 9000
  934 hyphenation exceptions out of 8191
  84i,13n,93p,565b,631s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 00_Main.dvi (21 pages, 169284 bytes).
+Output written on 00_Main.dvi (24 pages, 186620 bytes).

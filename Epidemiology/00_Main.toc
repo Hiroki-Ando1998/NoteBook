@@ -47,13 +47,16 @@
 \contentsline {subsection}{\numberline {18.2}Mantel--Haenszel 検定}{18}{subsection.18.2}%
 \contentsline {section}{\numberline {19}複数の水準をもつ曝露tとアウトカムに対するカテゴリカルデータ解析}{18}{section.19}%
 \contentsline {section}{\numberline {20}回帰分析: モデル設定}{19}{section.20}%
-\contentsline {section}{\numberline {21}回帰分析: モデルの当てはめと評価}{19}{section.21}%
-\contentsline {section}{\numberline {22}生存時間解析}{19}{section.22}%
-\contentsline {section}{\numberline {23}横断データとクラスター相関データの解析}{19}{section.23}%
-\contentsline {section}{\numberline {24}時間によって変化する曝露の因果推論}{19}{section.24}%
-\contentsline {section}{\numberline {25}交互作用の分析}{19}{section.25}%
-\contentsline {section}{\numberline {26}媒介分析}{19}{section.26}%
-\contentsline {section}{\numberline {27}操作変数と擬似実験によるアプローチ}{19}{section.27}%
-\contentsline {section}{\numberline {28}バイアス分析}{19}{section.28}%
-\contentsline {section}{\numberline {29}生態学的研究とその解析}{19}{section.29}%
-\contentsline {section}{\numberline {30}エージェントベースモデル}{19}{section.30}%
+\contentsline {subsection}{\numberline {20.1}スケーリング}{19}{subsection.20.1}%
+\contentsline {subsection}{\numberline {20.2}スプライン回帰モデル}{19}{subsection.20.2}%
+\contentsline {subsubsection}{\numberline {20.2.1}回帰モデルへの組み込み方（ロジスティック回帰などの例）}{20}{subsubsection.20.2.1}%
+\contentsline {section}{\numberline {21}回帰分析: モデルの当てはめと評価}{21}{section.21}%
+\contentsline {section}{\numberline {22}生存時間解析}{21}{section.22}%
+\contentsline {section}{\numberline {23}横断データとクラスター相関データの解析}{21}{section.23}%
+\contentsline {section}{\numberline {24}時間によって変化する曝露の因果推論}{21}{section.24}%
+\contentsline {section}{\numberline {25}交互作用の分析}{21}{section.25}%
+\contentsline {section}{\numberline {26}媒介分析}{21}{section.26}%
+\contentsline {section}{\numberline {27}操作変数と擬似実験によるアプローチ}{21}{section.27}%
+\contentsline {section}{\numberline {28}バイアス分析}{21}{section.28}%
+\contentsline {section}{\numberline {29}生態学的研究とその解析}{21}{section.29}%
+\contentsline {section}{\numberline {30}エージェントベースモデル}{21}{section.30}%
