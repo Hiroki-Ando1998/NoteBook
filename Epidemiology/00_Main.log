@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  22 NOV 2026 14:30
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  23 NOV 2026 16:10
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -792,13 +792,13 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <6> not available
 
 [1
 
-])
+]
+
+[2])
 \tf@toc=\write5
 \openout5 = `00_Main.toc'.
 
 
-
-[2]
 
 [3] (./01_1_Overview.tex
 LaTeX Font Info:    Font shape `JT2/mc/b/n' in size <12> not available
@@ -899,24 +899,37 @@ LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
 
 [19])
 
-[20] (./03_06_RegressionFit.tex) (./03_07_SurvivalAnalysis.tex) (./03_08_CrossSectionalCluster.tex) (./03_09_TimeVaryingExposure.tex) (./03_10_Interaction.tex) (./03_11_Mediation.tex) (./03_12_InstrumentalVariable.tex) (./03_14_BiasAnalysis.tex) (./03_15_EcologicalStudy.tex) (./03_16_AgentBasedModel.tex)
+[20] (./03_06_RegressionFit.tex) (./03_07_SurvivalAnalysis.tex
 
-[21] (./00_Main.aux)
+[21]
+
+[22]
+
+[23]) (./03_08_CrossSectionalCluster.tex) (./03_09_TimeVaryingExposure.tex) (./03_10_Interaction.tex) (./03_11_Mediation.tex) (./03_12_InstrumentalVariable.tex) (./03_14_BiasAnalysis.tex) (./03_15_EcologicalStudy.tex) (./03_16_AgentBasedModel.tex)
+
+[24] (./00_Main.aux)
  ***********
 pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-06-09>
  ***********
-Package rerunfilecheck Info: File `00_Main.out' has not changed.
-(rerunfilecheck)             Checksum: 27CA1FD3F7E9D527BD156F02C55D8B6E;8053.
+
+
+Package rerunfilecheck Warning: File `00_Main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `00_Main.out':
+(rerunfilecheck)             Before: 35F29571C68BAA636A3EBFF6312E72B0;8437
+(rerunfilecheck)             After:  C0939E6E1C1CE2DE10A90B008DED524F;8552.
  ) 
 Here is how much of TeX's memory you used:
- 24697 strings out of 468532
- 455727 string characters out of 5452771
- 935496 words of memory out of 5000000
- 52756 multiletter control sequences out of 15000+600000
+ 24698 strings out of 468532
+ 455739 string characters out of 5452771
+ 936895 words of memory out of 5000000
+ 52757 multiletter control sequences out of 15000+600000
  704273 words of font info for 124 fonts, out of 8000000 for 9000
  934 hyphenation exceptions out of 8191
- 84i,13n,87p,565b,631s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,13n,87p,595b,631s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 00_Main.dvi (24 pages, 189228 bytes).
+Output written on 00_Main.dvi (27 pages, 212132 bytes).

@@ -1,0 +1,147 @@
+多くの疫学研究は、特定の疾患や症状の診断、治療の有無、症状の改善や治癒・死亡などといった
+健康に関するイベントの発生を扱う。
+そのようなイベントの発生とそれが発生するまでの時間は密接に結びついている。
+また、あるイベントが発生するかどうか以外に、その発生時間は重要な特性である。
+理想的な研究デザインは、
+(1) 起点から研究参加者を追跡できること
+(2) 十分な期間にわたって正確な追跡が保証できる、ことである。
+しかし一般にこれらの条件は満たされず、右側打ち切りが発生する。
+事務的な打ち切りや死亡などによる競合リスクによる打ち切りが発生し、
+これらは解析する上で別々の仮定を必要としている。
+競合リスクの場合を除けは、
+生存時間データでは正確なイベント発生時点がわからなくても、打ち切られた時点よりも後のどこかの
+時点でイベントが発生することがわかっているため、
+観測データはイベント発生時点に関する部分的または不完全な情報をもつ、と考える方が適切である。
+
+\subsection{パラメトリックな生存時間解析}
+生存時間の解析では、打ち切りの独立性が仮定される。
+これは、解析に含めた共変量で条件つけたときに、
+打ち切りの時点が関心のあるイベントが発生した時点と独立である、という仮定である。
+
+
+イベント発生までの時間を表す非負の連続確率変数を $T$（$T \ge 0$）とする。
+生存関数 $S(t)$ は、時点 $t$ を超えてイベントが発生せずに生存している確率（時点 $t$ よりも後にイベントが発生する確率）として定義される。
+\begin{equation}
+S(t) = P(T > t) = 1 - F(t) = \int_{t}^{\infty} f(u) \, du
+\end{equation}
+生存関数 $S(t)$ は以下の性質を満たす。
+\begin{itemize}
+    \item $S(0) = 1$（開始時点ではすべての対象が生存している）
+    \item $\lim_{t \to \infty} S(t) = 0$（十分時間が経過すればすべての対象にイベントが発生する）
+    \item $S(t)$ は $t$ に関して単調非増加関数である（$t_1 < t_2 \implies S(t_1) \ge S(t_2)$）
+\end{itemize}
+また、確率密度関数 $f(t)$ とは次の関係にある。
+\begin{equation}
+f(t) = -\frac{d}{dt} S(t)
+\end{equation}
+
+ハザード関数 $h(t)$（または $\lambda(t)$）は、時点 $t$ までイベントが発生せずに生存していたという条件のもとで、その直後の微小時間 $[t, t + \Delta t)$ にイベントが発生する瞬間的な発生率（ハザード率）を表す。
+\begin{equation}
+h(t) = \lim_{\Delta t \to 0} \frac{P(t \le T < t + \Delta t \mid T \ge t)}{\Delta t}
+\end{equation}
+条件付き確率の定義 $P(A \mid B) = \frac{P(A \cap B)}{P(B)}$ を用いると、上式は次のように変形できる。
+\begin{align}
+h(t) &= \lim_{\Delta t \to 0} \frac{P(t \le T < t + \Delta t)}{\Delta t \cdot P(T \ge t)} \nonumber \\
+     &= \frac{1}{S(t)} \lim_{\Delta t \to 0} \frac{P(t \le T < t + \Delta t)}{\Delta t} \nonumber \\
+     &= \frac{f(t)}{S(t)}
+\end{align}
+ここで注意すべき点は、$h(t)$ は確率そのものではなく「単位時間あたりの発生率（速度）」であるため、$h(t) \ge 0$ を満たせば $1$ を超える値もとるという点である。
+
+ハザード関数 $h(t)$ を時点 $0$ から $t$ まで積分したものを累積ハザード関数 $H(t)$と呼ぶ。
+\begin{equation}
+H(t) = \int_{0}^{t} h(u) \, du
+\end{equation}
+累積ハザード関数は、時点 $t$ までに蓄積されたリスクの総量を表す指標である。
+
+\subsubsection{各関数の相互関係}
+生存関数 $S(t)$、確率密度関数 $f(t)$、ハザード関数 $h(t)$、累積ハザード関数 $H(t)$ の
+4つは互いに一意に変換可能である。ハザード関数は生存関数の対数微分として表される。
+\begin{equation}
+h(t) = \frac{f(t)}{S(t)} = \frac{-S'(t)}{S(t)} = -\frac{d}{dt} \log S(t)
+\end{equation}
+この両辺を $0$ から $t$ まで積分し、初期条件 $S(0) = 1$を用いると、累積ハザード関数と生存関数の関係が導かれる。
+\begin{equation}
+H(t) = \int_{0}^{t} h(u) \, du = -\Big[ \log S(u) \Big]_{0}^{t} = -\log S(t)
+\end{equation}
+したがって、生存関数 $S(t)$ は累積ハザード関数 $H(t)$ を用いて次のように表現できる。
+\begin{equation}
+S(t) = \exp\big(-H(t)\big) = \exp\left( -\int_{0}^{t} h(u) \, du \right)
+\end{equation}
+さらに、確率密度関数 $f(t)$ もハザード関数のみを用いて記述できる。
+\begin{equation}
+f(t) = h(t) S(t) = h(t) \exp\left( -\int_{0}^{t} h(u) \, du \right)
+\end{equation}
+ハザード関数 $h(t)$ の形状を特定することができれば、生存関数 $S(t)$ や確率密度関数 $f(t)$ も自動的に決定される。
+
+\subsubsection{$f$ と $S$ を用いた尤度関数の表現}
+イベント指標 $\delta_i \in \{0, 1\}$ を用いると、個体 $i$ の尤度寄与は1つの式にまとめられる。
+\begin{equation}
+L_i = \bigl\{f(y_i)\bigr\}^{\delta_i} \bigl\{S(y_i)\bigr\}^{1 - \delta_i}
+\end{equation}
+独立な $n$ 個体全体の尤度関数 $L(\theta)$ および対数尤度関数 $\ell(\theta)$ は次のようになる（ただし、打ち切り時刻 $C_i$ の分布は推定パラメータ $\theta$ を含まないものとする）。
+\begin{align}
+L(\theta) &= \prod_{i=1}^{n} \bigl\{f(y_i; \theta)\bigr\}^{\delta_i} \bigl\{S(y_i; \theta)\bigr\}^{1 - \delta_i}
+\end{align}
+%------------
+上記の式はハザード関数 $h$ と累積ハザード関数 $H$ による書き換えることができる
+\begin{equation}
+L_i = \bigl\{h(y_i) S(y_i)\bigr\}^{\delta_i} \bigl\{S(y_i)\bigr\}^{1 - \delta_i} = \bigl\{h(y_i)\bigr\}^{\delta_i} S(y_i)
+\end{equation}
+
+
+\subsection{ノンパラメトリックなリスクの推定と比較}
+イベントが発生した相異なる時刻を小さい順に $t_1 < t_2 < \dots < t_k$ とする。
+各時刻 $t_j$ において次のように記号を定義:。
+$n_j$：時刻 $t_j$ の直前（$t_j^-$）までイベント未発生かつ打ち切りにもなっていない対象者の数（リスク集合のサイズ）
+$d_j$：時刻 $t_j$ にイベントが発生した人数。
+このとき、時刻 $t_j$ でのイベント発生率の推定値は $\frac{d_j}{n_j}$、その瞬間にイベントを起こさず生き残る条件付き確率の推定値は $1 - \frac{d_j}{n_j}$ となる。これらを時刻 $t$ 以下について掛け合わせたものが \textbf{Kaplan-Meier推定量} である。
+\begin{equation}
+\hat{S}(t) = \prod_{j : t_j \le t} \left(1 - \frac{d_j}{n_j}\right)
+\end{equation}
+（ただし $t < t_1$ のときは $\hat{S}(t) = 1$ とする。）
+Kaplan-Meier推定量は、「その時点まで観察が続いていたリスク集合」
+の中で起きた条件付き割合を掛け合わせることで、
+打ち切りの影響を考慮しながら $S(t)$ の階段関数を構成している。
+
+Kaplan-Meier推定量 $\hat{S}(t)$ は、打ち切りデータを含む生存時間データから生存関数 $S(t) = P(T > t)$ の推移をノンパラメトリックに推定したものなので、そこから主に次の4つのことがわかる。
+\begin{enumerate}
+    \item \textbf{ある時点 $t$ を超えてイベントが起きない確率の目安}: たとえば追跡開始から1年・3年・5年といった節目で、「その時点までイベントが発生せずに残っている割合」を打ち切りを考慮したうえで読み取れます。例：$\hat{S}(12\text{ヶ月}) = 0.78$ であれば、「12ヶ月時点までイベント未発生である確率はおよそ78\%と推定される」と解釈できる。
+    \item \textbf{生存時間の中央値などの要約指標}: 推定された階段関数 $\hat{S}(t)$ を使うと、平均値よりも打ち切りや歪みの影響を受けにくい代表値を求められる。生存時間中央値（Median survival time）
+    $\hat{S}(t) \le 0.5$ となる最小の時点（または曲線が $0.5$ を横切る目安の時期）が推定できる。
+    \item \textbf{時間経過に伴うイベントの起き方}: リスクが時間とともにどう推移しているかの直感的な手がかりが得られる。
+    \item \textbf{群間の視覚的な比較}: 後続モデルの検討材料治療群と対照群、性別や年齢層などグループごとにKaplan-Meier曲線を描き並べると、群間の違いを視覚的に把握できる。
+    2本の曲線が離れているか、途中で交差しているか（交差している場合、比例ハザード性の仮定が成り立たない可能性がある）を確認できる。
+    群間差の検定（\textbf{\uline{ログランク検定}}など）や、Cox比例ハザードモデル・パラメトリックモデルへ進む前の探索的確認として非常に役立つ。
+    ただし、共変量を調整した効果はKaplan-Meier推定量だけからは直接出せない。
+\end{enumerate}
+
+\subsubsection{頻度論: 分散と信頼区間（Greenwoodの公式）}
+デルタ法の基本は、ある推定量 $\hat{\theta}$ の分散がわかっているとき、滑らかな関数 $g(\hat{\theta})$ の分散を1次のテイラー展開で近似することである。
+\begin{equation}
+\operatorname{Var}\{g(\hat{\theta})\} \approx \bigl\{g'(\theta)\bigr\}^2 \operatorname{Var}(\hat{\theta})
+\end{equation}
+Kaplan-Meier推定量 $\hat{S}(t)$ の分散を導出する際には、主に次の2段階でデルタ法が用いられる。
+\begin{enumerate}
+    \item \textbf{対数変換 $\log \hat{p}_j$ への適用}
+    
+    各イベント時刻 $t_j$ での「イベントを起こさず生き残る割合」を $\hat{p}_j = 1 - \frac{d_j}{n_j}$ とおく。
+    リスク集合 $n_j$ を所与としたとき、イベント数 $d_j$ を二項分布的なばらつき（分散 $\approx n_j q_j (1 - q_j)$、
+    ただし $q_j = 1 - p_j$）として近似すると、$\hat{p}_j$ の分散はおよそ $\frac{q_j p_j}{n_j}$ となる。
+    %-----------------
+    これに $g(p) = \log p$（微分は $g'(p) = \frac{1}{p}$）を当てはめると、次式が得られる。
+    \begin{equation}
+    \operatorname{Var}(\log \hat{p}_j) \approx \left(\frac{1}{p_j}\right)^2 \frac{q_j p_j}{n_j} = \frac{q_j}{n_j p_j} \approx \frac{d_j}{n_j(n_j - d_j)}
+    \end{equation}
+    対数をとることで積が和になるため、各時点の寄与を足し合わせることで $\widehat{\operatorname{Var}}\{\log \hat{S}(t)\}$ が求められる。
+
+    \item \textbf{指数変換 $\exp\bigl(\log \hat{S}(t)\bigr)$ への適用}
+    
+    対数スケールで得た分散を元の $\hat{S}(t)$ のスケールに戻すため、$h(u) = e^u$（微分は $h'(u) = e^u$）にデルタ法を適用する。
+    \begin{equation}
+    \widehat{\operatorname{Var}}\{\hat{S}(t)\} \approx \Bigl(\exp\bigl\{\log \hat{S}(t)\bigr\}\Bigr)^2 \widehat{\operatorname{Var}}\{\log \hat{S}(t)\} = \bigl\{\hat{S}(t)\bigr\}^2 \sum_{j : t_j \le t} \frac{d_j}{n_j(n_j - d_j)}
+    \end{equation}
+\end{enumerate}
+
+\subsection{Cox回帰モデル}
+
+
