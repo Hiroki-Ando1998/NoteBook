@@ -58,11 +58,14 @@
 \contentsline {subsection}{\numberline {22.2}ノンパラメトリックなリスクの推定と比較}{23}{subsection.22.2}%
 \contentsline {subsubsection}{\numberline {22.2.1}頻度論: 分散と信頼区間（Greenwoodの公式）}{23}{subsubsection.22.2.1}%
 \contentsline {subsection}{\numberline {22.3}Cox回帰モデル}{24}{subsection.22.3}%
-\contentsline {section}{\numberline {23}横断データとクラスター相関データの解析}{24}{section.23}%
-\contentsline {section}{\numberline {24}時間によって変化する曝露の因果推論}{24}{section.24}%
-\contentsline {section}{\numberline {25}交互作用の分析}{24}{section.25}%
-\contentsline {section}{\numberline {26}媒介分析}{24}{section.26}%
-\contentsline {section}{\numberline {27}操作変数と擬似実験によるアプローチ}{24}{section.27}%
-\contentsline {section}{\numberline {28}バイアス分析}{24}{section.28}%
-\contentsline {section}{\numberline {29}生態学的研究とその解析}{24}{section.29}%
-\contentsline {section}{\numberline {30}エージェントベースモデル}{24}{section.30}%
+\contentsline {subsubsection}{\numberline {22.3.1}部分尤度（Partial Likelihood）による推定}{24}{subsubsection.22.3.1}%
+\contentsline {subsection}{\numberline {22.4}加法ハザードモデル（Additive Hazards Model）}{25}{subsection.22.4}%
+\contentsline {subsection}{\numberline {22.5}加速モデル}{26}{subsection.22.5}%
+\contentsline {section}{\numberline {23}横断データとクラスター相関データの解析}{27}{section.23}%
+\contentsline {section}{\numberline {24}時間によって変化する曝露の因果推論}{27}{section.24}%
+\contentsline {section}{\numberline {25}交互作用の分析}{27}{section.25}%
+\contentsline {section}{\numberline {26}媒介分析}{27}{section.26}%
+\contentsline {section}{\numberline {27}操作変数と擬似実験によるアプローチ}{27}{section.27}%
+\contentsline {section}{\numberline {28}バイアス分析}{27}{section.28}%
+\contentsline {section}{\numberline {29}生態学的研究とその解析}{27}{section.29}%
+\contentsline {section}{\numberline {30}エージェントベースモデル}{27}{section.30}%
