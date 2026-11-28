@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  26 NOV 2026 15:25
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  28 NOV 2026 14:33
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -915,9 +915,11 @@ LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
 
 [27]) (./03_09_TimeVaryingExposure.tex) (./03_10_Interaction.tex
 
-[28]) (./03_11_Mediation.tex) (./03_12_InstrumentalVariable.tex) (./03_14_BiasAnalysis.tex) (./03_15_EcologicalStudy.tex) (./03_16_AgentBasedModel.tex)
+[28]) (./03_11_Mediation.tex) (./03_12_InstrumentalVariable.tex) (./03_14_BiasAnalysis.tex
 
-[29] (./00_Main.aux)
+[29]) (./03_15_EcologicalStudy.tex) (./03_16_AgentBasedModel.tex)
+
+[30] (./00_Main.aux)
  ***********
 pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2025-06-01> patch level 1
@@ -935,4 +937,4 @@ Here is how much of TeX's memory you used:
  934 hyphenation exceptions out of 8191
  84i,13n,87p,595b,631s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 00_Main.dvi (32 pages, 260216 bytes).
+Output written on 00_Main.dvi (33 pages, 268164 bytes).
