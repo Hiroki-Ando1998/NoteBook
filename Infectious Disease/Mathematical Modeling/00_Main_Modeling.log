@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  7 DEC 2026 18:26
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  7 DEC 2026 21:05
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -783,11 +783,18 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 43.
 
 
-[1])
+[1]
 
 [2]
 
-[3] (./00_Main_Modeling.aux)
+[3]
+Overfull \hbox (40.24991pt too wide) in paragraph at lines 193--194
+[]\OT1/ptm/m/n/10.95 Finally, sub-sti-tut-ing the piece-wise so-lu-tion [] into the non-lo-cal re-newal bound-ary con-di-tion $\OML/ztmcm/m/it/10.95 B\OT1/ztmcm/m/n/10.95 (\OML/ztmcm/m/it/10.95 t\OT1/ztmcm/m/n/10.95 ) = [][] \OML/ztmcm/m/it/10.95 ^^L\OT1/ztmcm/m/n/10.95 (\OML/ztmcm/m/it/10.95 a\OT1/ztmcm/m/n/10.95 ) \OML/ztmcm/m/it/10.95 n\OT1/ztmcm/m/n/10.95 (\OML/ztmcm/m/it/10.95 t; a\OT1/ztmcm/m/n/10.95 ) \OML/ztmcm/m/it/10.95 da$
+ []
+
+)
+
+[4] (./00_Main_Modeling.aux)
  ***********
 pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2025-06-01> patch level 1
@@ -797,12 +804,12 @@ Package rerunfilecheck Info: File `00_Main_Modeling.out' has not changed.
 (rerunfilecheck)             Checksum: E7359CC0CF8F8CB6584C1F95185CC8CB;479.
  ) 
 Here is how much of TeX's memory you used:
- 25319 strings out of 468532
- 483637 string characters out of 5452771
- 955408 words of memory out of 5000000
- 53480 multiletter control sequences out of 15000+600000
+ 25327 strings out of 468532
+ 483792 string characters out of 5452771
+ 955552 words of memory out of 5000000
+ 53488 multiletter control sequences out of 15000+600000
  702902 words of font info for 116 fonts, out of 8000000 for 9000
  929 hyphenation exceptions out of 8191
  99i,11n,105p,489b,589s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 00_Main_Modeling.dvi (4 pages, 16500 bytes).
+Output written on 00_Main_Modeling.dvi (5 pages, 26736 bytes).

@@ -106,3 +106,102 @@ Consider the general time-nonautonomous system in which both the mortality rate 
 
 \noindent Where Second equation (Boundary condition) represents a nonlocal renewal boundary condition specifying the inflow of newborns at age $a = 0$ and 
 third equation (Initial condition) represents the prescribed initial age density distribution across all ages at time $t = 0$.
+
+
+\subsubsection*{3. Solution via the Method of Characteristics}
+
+To obtain an explicit representation of the population age density $n(t, a)$ and 
+reduce the partial differential equation (PDE) system to a single renewal integral equation, 
+we apply the \textbf{method of characteristics}. 
+For analytical clarity, we consider the time-autonomous Lotka--McKendrick system:
+
+\begin{equation}
+\begin{cases}
+    \dfrac{\partial n(t, a)}{\partial t} + \dfrac{\partial n(t, a)}{\partial a} = -\mu(a)\,n(t, a), & t > 0,\; a > 0, \\[12pt]
+    n(t, 0) = B(t) = \displaystyle\int_{0}^{\infty} \beta(a)\,n(t, a)\,da, & t > 0, \\[12pt]
+    n(0, a) = n_0(a), & a \ge 0.
+\end{cases}
+\label{eq:autonomous_lm}
+\end{equation}
+
+
+\subsubsection*{3.1. Parametrization Along Characteristic Curves}
+
+In the $(t, a)$-plane, the characteristic curves of the transport operator $\frac{\partial}{\partial t} + \frac{\partial}{\partial a}$ satisfy the ordinary differential equations (ODEs)
+\begin{equation*}
+    \frac{dt}{ds} = 1, \qquad \frac{da}{ds} = 1,
+\end{equation*}
+which implies that $a - t = c$ (constant) along any characteristic line. Biologically, each characteristic curve traces a specific cohort of individuals aging at unit rate ($da/dt = 1$).
+
+Fix an arbitrary point $(t, a)$ in the first quadrant ($t > 0, a > 0$), and define the function $w(s)$ along the characteristic passing through $(t, a)$ by
+\begin{equation*}
+    w(s) = n(t + s, a + s),
+\end{equation*}
+where $s$ denotes the shift along the characteristic line. Differentiating $w(s)$ with respect to $s$ using the chain rule and substituting the governing PDE from \eqref{eq:autonomous_lm} yields a linear first-order ODE:
+\begin{equation}
+    \frac{dw(s)}{ds} = \frac{\partial n}{\partial t}(t+s, a+s) + \frac{\partial n}{\partial a}(t+s, a+s) = -\mu(a + s)\,w(s).
+    \label{eq:char_ode}
+\end{equation}
+
+Because the characteristic line $a - t = c$ either intersects the $t$-axis ($a = 0$, corresponding to individuals born after $t = 0$) or the $a$-axis ($t = 0$, corresponding to individuals already present in the initial population), we partition the domain into two cases: $t > a$ and $t \le a$.
+
+\subsubsection*{Case 1: Cohorts Born After Initial Time ($t > a$)}
+
+When $t > a$, tracing the characteristic backward in time reaches the boundary $a = 0$ at time $t - a > 0$ (corresponding to $s = -a$). Integrating the ODE \eqref{eq:char_ode} with respect to $s$ from $s = -a$ to $s = 0$ gives
+\begin{equation*}
+    \int_{-a}^{0} \frac{1}{w(s)} \frac{dw(s)}{ds}\,ds = -\int_{-a}^{0} \mu(a + s)\,ds.
+\end{equation*}
+Evaluating the left-hand side and applying the change of variables $\tau = a + s$ ($d\tau = ds$) on the right-hand side, we obtain
+\begin{equation*}
+    \ln\frac{w(0)}{w(-a)} = -\int_{0}^{a} \mu(\tau)\,d\tau.
+\end{equation*}
+Exponentiating both sides and noting that $w(0) = n(t, a)$ and $w(-a) = n(t - a, 0) = B(t - a)$, we arrive at
+\begin{equation}
+    n(t, a) = B(t - a) \exp\left( -\int_{0}^{a} \mu(\tau)\,d\tau \right) = B(t - a)\,\ell(a), \quad \text{for } t > a,
+    \label{eq:sol_case1}
+\end{equation}
+where $\ell(a) = \exp\bigl(-\int_{0}^{a} \mu(\tau)\,d\tau\bigr)$ is the survival function. Equation \eqref{eq:sol_case1} states that the density of individuals of age $a$ at time $t$ equals the cohort born at time $t - a$ multiplied by the probability of surviving to age $a$.
+
+\subsubsection*{Case 2: Cohorts Present at Initial Time ($t \le a$)}
+
+When $t \le a$, tracing the characteristic backward in time reaches the initial axis $t = 0$ at age $a - t \ge 0$ (corresponding to $s = -t$). Integrating \eqref{eq:char_ode} from $s = -t$ to $s = 0$ yields
+\begin{equation*}
+    \int_{-t}^{0} \frac{1}{w(s)} \frac{dw(s)}{ds}\,ds = -\int_{-t}^{0} \mu(a + s)\,ds.
+\end{equation*}
+Substituting $\tau = a + s$ on the right-hand side gives
+\begin{equation*}
+    \ln\frac{w(0)}{w(-t)} = -\int_{a - t}^{a} \mu(\tau)\,d\tau.
+\end{equation*}
+Since $w(0) = n(t, a)$ and $w(-t) = n(0, a - t) = n_0(a - t)$, exponentiating both sides produces
+\begin{equation}
+    n(t, a) = n_0(a - t) \exp\left( -\int_{a - t}^{a} \mu(\tau)\,d\tau \right) = n_0(a - t)\,\frac{\ell(a)}{\ell(a - t)}, \quad \text{for } t \le a,
+    \label{eq:sol_case2}
+\end{equation}
+where $\ell(a)/\ell(a - t)$ represents the conditional probability that an individual already alive at age $a - t$ survives to age $a$.
+
+\subsubsection*{3.2. Complete Piecewise Solution and Lotka's Renewal Equation}
+
+Combining \eqref{eq:sol_case1} and \eqref{eq:sol_case2}, the explicit solution of the Lotka--McKendrick PDE along characteristics is given by
+\begin{equation}
+    n(t, a) = \begin{cases}
+        B(t - a)\,\ell(a), & t > a, \\[8pt]
+        n_0(a - t)\,\dfrac{\ell(a)}{\ell(a - t)}, & t \le a.
+    \end{cases}
+    \label{eq:full_char_sol}
+\end{equation}
+
+Finally, substituting the piecewise solution \eqref{eq:full_char_sol} into the nonlocal renewal boundary condition $B(t) = \int_{0}^{\infty} \beta(a)\,n(t, a)\,da$ splits the integral at $a = t$:
+\begin{equation*}
+    B(t) = \int_{0}^{t} \beta(a)\,\ell(a)\,B(t - a)\,da + \int_{t}^{\infty} \beta(a)\,\frac{\ell(a)}{\ell(a - t)}\,n_0(a - t)\,da.
+\end{equation*}
+Defining the kernel $K(a) = \beta(a)\,\ell(a)$ and the initial-cohort birth contribution $F(t) = \int_{t}^{\infty} \beta(a)\,\frac{\ell(a)}{\ell(a - t)}\,n_0(a - t)\,da$, the entire PDE system reduces to \textbf{Lotka's integral equation} (a linear Volterra integral equation of the second kind):
+\begin{equation}
+    B(t) = \int_{0}^{t} K(a)\,B(t - a)\,da + F(t), \quad t > 0.
+    \label{eq:lotka_renewal}
+\end{equation}
+
+
+
+
+
+
