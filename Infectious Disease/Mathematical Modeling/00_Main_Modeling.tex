@@ -9,6 +9,7 @@
 \usepackage{indentfirst}
 \usepackage[labelfont=bf]{caption}
 \usepackage[normalem]{ulem}
+\usepackage{tcolorbox}
 
 % --- フォント設定（dvipdfmx と互換性の高い Times パッケージ） ---
 \usepackage{mathptmx} % 本文・数式を Times New Roman 風に
@@ -28,23 +29,23 @@
 
 \newtheorem{theorem}{Theorem}
 % ----------------------------------------------------Reference
-\usepackage[backend=biber, 
-style=nature, 
-natbib = true, 
-date=year %Pick up "year" for Nature format
-]{biblatex}
-\let\citep\autocite % natbibの \citep を強制的に右上上付き（\autocite）として機能させる設定
+%\usepackage[backend=biber, 
+%style=nature, 
+%natbib = true, 
+%date=year %Pick up "year" for Nature format
+%]{biblatex}
+%\let\citep\autocite % natbibの \citep を強制的に右上上付き（\autocite）として機能させる設定
 
-\DeclareSourcemap{
-  \maps[datatype=bibtex]{
-    \map{
-      \step[fieldset=language, null] % 1. "en." の原因である language フィールドを完全に抹消
-      \step[fieldset=issue, null] % 2 issue フィールドを完全に抹消
-    }
-  }
-} 
+%\DeclareSourcemap{
+ % \maps[datatype=bibtex]{
+  %  \map{
+   %   \step[fieldset=language, null] % 1. "en." の原因である language フィールドを完全に抹消
+    %  \step[fieldset=issue, null] % 2 issue フィールドを完全に抹消
+   % }
+  %}
+%} 
 
-\addbibresource{20260522_ReferenceList.bib} %Reference list (BibLaTex file)
+%\addbibresource{20260522_ReferenceList.bib} %Reference list (BibLaTex file)
 % -------------------------------------------------Reference
 
 
@@ -57,68 +58,23 @@ date=year %Pick up "year" for Nature format
 
 \begin{center}
 {\sffamily\LARGE\bfseries
-Statistical Modeling of Wastewater Surveillance \\[-0.3em]
-for Epidemic and Outbreak Risk Assessment \\[0.2em]
-to Inform Public Health Actions
-}
+Infectious Disease Modeling}
 \end{center}
 
 \vspace{0.5cm}
-
-{\large \textit{Proposal for Doctoral Dissertation in Environmental Health Sciences}}
-
-\vspace{1.0cm}
-
+\begin{flushright}
 {\Large \textbf{Hiroki Ando}}
-
-\vspace{0.1cm}
-
-hirokiando@arizona.edu
+\end{flushright}
 
 \vspace{1.0cm}
 
-\textit{
-Department of Community, Environment \& Policy\\
-Mel and Enid Zuckerman College of Public Health\\
-The University of Arizona
-}
-
-\vspace{1.5cm}
-
-\noindent
-\textbf{Dissertation Committee Chair:} Dr.\ Kelly Reynolds\\
-\textbf{Dissertation Committee Members:} Dr.\ Amanda Wilson, Dr.\ Marc Verhougstraete\\
-\textbf{Minor Chair:} Dr.\ Heidi Brown
 
 
 
-% ================================================== Abstact
-\vspace{1.5cm}
-{\Large \sffamily \textbf{Abstract}}
 
-Infectious diseases have posed substantial burdens on public health and socioeconomic systems worldwide.
-Since the COVID-19 pandemic, wastewater surveillance has gained increasing attention as a promising tool
-for obtaining population-level epidemiological information and complementing traditional clinical surveillance.
-However, infectious disease control measures still rely largely on clinical surveillance data,
-while wastewater surveillance data are not consistently incorporated into public health decision-making.
-This limitation is partly attributable to the lack of robust analytical frameworks for interpreting wastewater-based data.
-This proposal aims to develop frameworks for estimating epidemic and outbreak risk to inform public health actions.
-Specifically, this study focuses on the development of modeling frameworks for
-(1) handling left-censored wastewater surveillance data,
-(2) characterizing epidemic dynamics using wastewater surveillance data,
-(3) estimating epidemic risk at the municipal level, and
-(4) estimating nosocomial transmission risk.
-The proposed frameworks will be developed using state-space modeling,
-infectious disease modeling, and Bayesian inference approaches.
-Their utility and practical applicability will be evaluated through applications to both simulated data
-and real-world wastewater surveillance datasets.
-As preliminary progress, the fundamental structures of the modeling frameworks have been developed and 
-necessary data have been collected.
-Initial analyses demonstrated that the developed modeling frameworks function appropriately for each objective.
-Although additional validation procedures including sensitivity analyses are still required,
-these preliminary findings support the feasibility of the proposed research.
-The developed analytical frameworks may contribute to advancing the practical utility of wastewater surveillance
-for the timely and accurate formulation of infectious disease control strategies.
+% ================================================== Reference
+\vspace{0.5cm}
+\tableofcontents
 
 \vspace{0.1cm}
 
@@ -126,27 +82,20 @@ for the timely and accurate formulation of infectious disease control strategies
 }
 \thispagestyle{empty} %remove page number
 
-
 % =============================================================================
 \newpage
 % ここからページ番号を開始
 \setcounter{page}{1}
 
-\input{CP_01_Specific_Aim.tex}
+\section{Fundamental of infectious disease models}
+\input{01_Lotka–McKendrick_system.tex}
 \newpage
-\section{Research Strategy}
-\input{CP_02_Significance.tex}
-\input{CP_03_Innovation.tex}
-\input{CP_04_Approach.tex}
 
-\input{CP_05_Aim1.tex}
-\input{CP_06_Aim2_a_shedding_variablity.tex}
-\input{CP_07_Aim3.tex}
-\input{CP_08_Aim4.tex}
+
 % ================================================================================
 % ==================================================
 \newpage
-\printbibliography
+%\printbibliography
 
 
 \end{document}

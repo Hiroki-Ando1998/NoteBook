@@ -1,0 +1,108 @@
+
+\subsection{Lotka-Mckendric System}
+The \textbf{Lotka--McKendrick equation} is a continuous-time, continuous-age partial differential equation (PDE) model 
+describing age-structured population dynamics. 
+In mathematical epidemiology, 
+it also serves as the foundational framework for generalized SIR models structured by time since infection (infection age).
+Below, we first provide the mathematical definitions of the state variables and model parameters, 
+followed by a formal derivation of the governing equation from the conservation law (continuity equation).
+
+\subsubsection*{1. Mathematical Definitions of State Variables and Parameters}
+Let time $t \ge 0$ and chronological age $a \ge 0$ be the independent variables. 
+Also, let the age density function $n(t, a)$ denote the population density of individuals of age $a$ at time $t$ (units: $\text{individuals} \cdot \text{time}^{-1}$).
+The total number of individuals across all ages at time $t$ (units: $\text{individuals}$) is defined as
+    \begin{equation*}
+        N(t) = \int_{0}^{\infty} n(t, a)\,da.
+    \end{equation*}
+%-------
+The number of individuals within an arbitrary age interval $[a_1, a_2]$ at time $t$, denoted by $N_{[a_1, a_2]}(t)$, is given by
+    \begin{equation*}
+        N_{[a_1, a_2]}(t) = \int_{a_1}^{a_2} n(t, a)\,da.
+    \end{equation*} 
+
+Let \textbf{Age-specific fertility rate} $\beta(t, a)$ denote 
+The instantaneous per-capita rate at which an individual of age $a$ produces newborn offspring at time $t$ (units: $\text{time}^{-1}$).
+The total number of newborns entering the population at age $a = 0$ per unit time at time $t$ (units: $\text{individuals} \cdot \text{time}^{-1}$), which defines the renewal boundary condition:
+    \begin{equation*}
+        B(t) = n(t, 0) = \int_{0}^{\infty} \beta(t, a) n(t, a)\,da.
+    \end{equation*}
+
+Let \textbf{Age-specific mortality rate (hazard rate)}, $\mu(t, a)$ denote
+The instantaneous per-capita probability rate at which an individual of age $a$ dies at time $t$ (units: $\text{time}^{-1}$).
+The total number of newborns entering the population at age $a = 0$ per unit time at time $t$ (units: $\text{individuals} \cdot \text{time}^{-1}$), which defines the renewal boundary condition:
+    \begin{equation*}
+        D(t) = \int_{0}^{\infty} \mu(t, a) n(t, a)\,da.
+    \end{equation*}
+    
+From the hazard rate $\mu(t, a)$ and fertility rate $\beta(t, a)$, we can further define the survival probability and the net reproduction number. 
+In the time-autonomous case where $\mu(t, a) = \mu(a)$ and $\beta(t, a) = \beta(a)$, the \textbf{survival function}, 
+$\ell(a)$ (dimensionless), representing the probability that a newborn survives to age $a$, is defined by
+\begin{equation*}
+    \ell(a) = \exp\left( -\int_{0}^{a} \mu(s)\,ds \right).
+\end{equation*}
+\noindent \textit{Remark:} In the general time-nonautonomous case, the cohort survival probability for an individual born at time $t_0$ to reach age $a$ is given along the characteristic line by $\ell(t_0, a) = \exp\bigl( -\int_{0}^{a} \mu(t_0 + s, s)\,ds \bigr)$.
+
+Combining the age-specific fertility rate and the survival function yields the \textbf{net reproduction number}, $R_0$, which measures the expected total number of offspring produced by a single newborn over its entire lifetime:
+\begin{equation*}
+    R_0 = \int_{0}^{\infty} \beta(a)\,\ell(a)\,da = \int_{0}^{\infty} \beta(a) \exp\left( -\int_{0}^{a} \mu(s)\,ds \right) da.
+\end{equation*}
+
+\subsubsection*{2. Derivation of the Lotka--McKendrick Equation}
+
+Consider a fixed arbitrary age interval $[a_1, a_2]$ with $0 \le a_1 < a_2$, and examine the conservation of population numbers over an infinitesimal time step $\Delta t > 0$.
+
+\paragraph{Step 1: Population balance over $\Delta t$.}
+Between time $t$ and $t + \Delta t$, the number of individuals within the age interval $[a_1, a_2]$ changes due to three processes:
+\begin{enumerate}
+    \item \textbf{Inflow across the lower boundary $a_1$ (aging in):} Individuals in the age cohort $[a_1 - \Delta t, a_1]$ at time $t$ age past $a_1$ during $\Delta t$:
+    \begin{equation*}
+        \text{Inflow} \approx n(t, a_1)\,\Delta t.
+    \end{equation*}
+
+    \item \textbf{Outflow across the upper boundary $a_2$ (aging out):} Individuals in the age cohort $[a_2 - \Delta t, a_2]$ at time $t$ age past $a_2$ during $\Delta t$:
+    \begin{equation*}
+        \text{Outflow} \approx n(t, a_2)\,\Delta t.
+    \end{equation*}
+
+    \item \textbf{Removal by mortality within $[a_1, a_2]$:} Individuals inside the interval die at the age-specific rate $\mu(t, a)$:
+    \begin{equation*}
+        \text{Deaths} \approx \left( \int_{a_1}^{a_2} \mu(t, a) n(t, a)\,da \right) \Delta t.
+    \end{equation*}
+\end{enumerate}
+
+\noindent Combining these contributions yields the net change in population within $[a_1, a_2]$ over $[t, t + \Delta t]$:
+\begin{equation*}
+    \int_{a_1}^{a_2} n(t + \Delta t, a)\,da - \int_{a_1}^{a_2} n(t, a)\,da
+    = n(t, a_1)\,\Delta t - n(t, a_2)\,\Delta t - \left( \int_{a_1}^{a_2} \mu(t, a) n(t, a)\,da \right) \Delta t + o(\Delta t).
+\end{equation*}
+
+\vspace{0.3cm}
+\paragraph{Step 2: Taking the limit $\Delta t \to 0$ and applying the Fundamental Theorem of Calculus.}
+Dividing both sides by $\Delta t$ and taking the limit as $\Delta t \to 0^+$ (assuming $n(t, a)$ is continuously differentiable), we obtain
+\begin{equation*}
+    \int_{a_1}^{a_2} \frac{\partial n(t, a)}{\partial t}\,da
+    = -\bigl(n(t, a_2) - n(t, a_1)\bigr) - \int_{a_1}^{a_2} \mu(t, a) n(t, a)\,da.
+\end{equation*}
+Applying the Fundamental Theorem of Calculus,
+\begin{equation*}
+    n(t, a_2) - n(t, a_1) = \int_{a_1}^{a_2} \frac{\partial n(t, a)}{\partial a}\,da,
+\end{equation*}
+to the first term on the right-hand side and collecting all terms under a single integral gives
+\begin{equation*}
+    \int_{a_1}^{a_2} \left( \frac{\partial n(t, a)}{\partial t} + \frac{\partial n(t, a)}{\partial a} + \mu(t, a) n(t, a) \right) da = 0.
+\end{equation*}
+
+
+Consider the general time-nonautonomous system in which both the mortality rate $\mu$ and the fertility rate $\beta$ depend explicitly on chronological time $t$ and age $a$:
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Lotka--McKendrick System}]
+\begin{equation*}
+\begin{cases}
+    \dfrac{\partial n(t, a)}{\partial t} + \dfrac{\partial n(t, a)}{\partial a} = -\mu(t, a)\,n(t, a), & t > 0,\; a > 0, \\[12pt]
+    n(t, 0) = \displaystyle\int_{0}^{\infty} \beta(t, a)\,n(t, a)\,da, & t > 0, \\[12pt]
+    n(0, a) = n_0(a), & a \ge 0.
+\end{cases}
+\end{equation*}
+\end{tcolorbox}
+
+\noindent Where Second equation (Boundary condition) represents a nonlocal renewal boundary condition specifying the inflow of newborns at age $a = 0$ and 
+third equation (Initial condition) represents the prescribed initial age density distribution across all ages at time $t = 0$.
