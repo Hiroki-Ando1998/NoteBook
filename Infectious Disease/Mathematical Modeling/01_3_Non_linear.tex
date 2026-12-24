@@ -1,0 +1,135 @@
+
+\subsection{Nonlinear Lotka--McKendrick System}
+When the fertility rate $\beta$ and the mortality rate $\mu$) depend on the population distribution $n(t, a)$ itself, the system is modified into a nonlinear Lotka--McKendrick model (a generalization of the Gurtin--MacCamy model).
+
+Considering a single population in which $\beta$ and $\mu$ depend on $N$ functionals (environmental or feedback variables) $E_1(t), 
+\dots, E_N(t)$ corresponding to different weightings of the age distribution,
+each weighted population size is defined by an integral with an age-specific weight function $w_k(a)$:
+\begin{equation*}
+    E_k(t) = \int_{0}^{\infty} w_k(a)\,n(t, a)\,da, \qquad k = 1, \dots, N.
+\end{equation*}
+We collect these variables into a vector $\mathbf{E}(t) = \bigl(E_1(t), E_2(t), \dots, E_N(t)\bigr)$.
+
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Nonlinear Lotka--McKendrick System (Gurtin--MacCamy Type)}]
+\begin{equation*}
+\begin{cases}
+    \dfrac{\partial n(t, a)}{\partial t} + \dfrac{\partial n(t, a)}{\partial a}
+    = -\mu\bigl(t, a, \mathbf{E}(t)\bigr)\,n(t, a), & t > 0,\; a > 0, \\[12pt]
+    n(t, 0) = \displaystyle\int_{0}^{\infty} \beta\bigl(t, a, \mathbf{E}(t)\bigr)\,n(t, a)\,da, & t > 0, \\[12pt]
+    n(0, a) = n_0(a), & a \ge 0,
+\end{cases}
+\end{equation*}
+\end{tcolorbox}
+
+\medskip
+\noindent\textbf{Examples:}
+\begin{itemize}
+    \item Setting $w_1(a) \equiv 1$ yields the total population $E_1(t) = \int_{0}^{\infty} n(t, a)\,da = n(t)$, which recovers the classical Gurtin--MacCamy model.
+    \item Setting $w_2(a) = a$ or an indicator function $\mathbf{1}_{[a_1, a_2]}(a)$ restricted to a specific age class allows the model to represent quantities such as total biomass, the working-age population, or the size of an age group that consumes resources heavily.
+\end{itemize}
+
+\textbf{Existence and Uniqueness:} Under standard regularity assumptions---namely,
+nonnegative integrable initial data $n_0 \in L^1_+(0, \infty)$, 
+bounded nonnegative weight functions $w_k \in L^\infty_+(0, \infty)$, and 
+nonnegative vital rates $\beta, \mu$ that are locally Lipschitz continuous in $\mathbf{E}$ and bounded on bounded sets (with $\beta$ uniformly bounded above or regulated by negative density dependence to prevent blow-up)---the coupled integral system for $\bigl(B(t), \mathbf{E}(t)\bigr)$ 
+admits a unique nonnegative global solution via the Banach fixed-point theorem, 
+which in turn uniquely determines $n(t, a)$ for all $t \ge 0$.
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Implicit Representation of the Solution via Characteristics}]
+Integrating the nonlinear Lotka--McKendrick system along characteristic lines $a - t = \mathrm{const}$ yields an implicit representation of the solution $n(t, a)$ in terms of the initial distribution $n_0$, the birth rate (inflow at age $0$) $B(t) := n(t, 0)$, and the environmental feedback vector $\mathbf{E}(t)$:
+\begin{equation*}
+    n(t, a) =
+    \begin{cases}
+        B(t - a)\,\exp\!\left(-\displaystyle\int_{0}^{a} \mu\bigl(t - a + \sigma,\, \sigma,\, \mathbf{E}(t - a + \sigma)\bigr)\,d\sigma\right), & t > a, \\[14pt]
+        n_0(a - t)\,\exp\!\left(-\displaystyle\int_{0}^{t} \mu\bigl(\sigma,\, a - t + \sigma,\, \mathbf{E}(\sigma)\bigr)\,d\sigma\right), & t \le a.
+    \end{cases}
+\end{equation*}
+\end{tcolorbox}
+
+Substituting this expression into the renewal boundary condition shows that the birth rate $B(t)$ 
+satisfies the nonlinear Volterra integral equation
+\begin{equation}
+\begin{aligned}
+    B(t) ={}& \int_{0}^{t} \beta\bigl(t, a, \mathbf{E}(t)\bigr)\,B(t - a)\,\exp\!\left(-\int_{0}^{a} \mu\bigl(t - a + \sigma,\, \sigma,\, \mathbf{E}(t - a + \sigma)\bigr)\,d\sigma\right) da \\[6pt]
+    &+ \int_{t}^{\infty} \beta\bigl(t, a, \mathbf{E}(t)\bigr)\,n_0(a - t)\,\exp\!\left(-\int_{0}^{t} \mu\bigl(\sigma,\, a - t + \sigma,\, \mathbf{E}(\sigma)\bigr)\,d\sigma\right) da,
+\end{aligned}
+\end{equation}
+
+%-------------------------------------------------------------------
+\subsubsection{Allee--Logistic Nonlinear Model and Equilibrium Sizes}
+
+\subsubsection{Example: Single Environmental Variable (Weighted Population Size)}
+Consider a single environmental variable (weighted population size) $E(t) = \int_{0}^{\infty} w(a)\,n(t, a)\,da$ with vital rates
+\begin{equation*}
+    \beta(a, E) = \beta_0(a)\exp\!\left(\varepsilon E\left(1 - \frac{E}{K}\right)\right), \qquad \mu(a, E) = \mu_0(a),
+\end{equation*}
+where $\varepsilon > 0$ measures the strength of the Allee and density-dependent effects and $K > 0$ represents the carrying capacity scale.
+
+\begin{equation}
+\begin{cases}
+    \dfrac{\partial n(t, a)}{\partial t} + \dfrac{\partial n(t, a)}{\partial a}
+    = -\mu_0(a)\,n(t, a), & t > 0,\; a > 0, \\[12pt]
+    n(t, 0) = \exp\!\left(\varepsilon E\left(1 - \dfrac{E}{K}\right)\right) \displaystyle\int_{0}^{\infty} \beta_0(a)\,n(t, a)\,da, & t > 0, \\[12pt]
+    n(0, a) = n_0(a), & a \ge 0.
+\end{cases}
+\end{equation}
+
+
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{a nontrivial equilibrium of a simple Lotka--McKendrick system}]
+At equilibrium, $\frac{\partial n}{\partial t} = 0$, 
+The governing PDE reduces to the ODE:
+\begin{equation*}
+    \frac{dn^*(a)}{da} = -\mu_0(a, E^*)\,n^*(a),
+\end{equation*}
+This formula is solved analytically:
+\begin{equation*}
+\begin{aligned}
+    n^*(a) &= n^*(0)\,\exp\!\left(-\int_{0}^{a} \mu_0(\tau, E^*)\,d\tau\right) \\
+    n^*(a) &= B^*\,l_0(a),
+\end{aligned}
+\end{equation*}
+where $B^* := n^*(0)$ is the equilibrium birth rate and $l_0(a)$ is the baseline survival probability to age $a$.
+
+$n^*(0) = \int_{0}^{\infty} \beta(a, E^*)\,n^*(a)\,da$ gives
+\begin{equation*}
+    B^* = B^* \int_{0}^{\infty} \beta(a, E^*)\,l_0(a, E^*)\,da,
+\end{equation*}
+
+\medskip
+\textbf{Equilibrium Condition for $E^*$} must be satisfied for any positive equilibrium to exist:
+\begin{equation*}
+    R(E^*) = \int_{0}^{\infty} \beta(a, E^*)\,l(a, E^*)\,da = 1,\\
+\end{equation*}
+\end{tcolorbox}
+
+
+Based on the analysis of the equilibrium condition for $E^*$, 
+we can determine the existence and number of positive equilibria depending on the value of the baseline net reproduction number $R_0$.
+Let $R_0$ denote the baseline net reproduction number ($R_0 := \int_{0}^{\infty} \beta_0(a)\,l_0(a)\,da$).
+Any positive equilibrium ($B^* > 0$) must satisfy
+\begin{equation*}
+    R_0 \exp\!\left(\varepsilon E^*\left(1 - \frac{E^*}{K}\right)\right) = 1
+    \;\Longleftrightarrow\;
+    (E^*)^2 - K E^* - \frac{K}{\varepsilon}\ln R_0 = 0.
+\end{equation*}
+%----------------------
+Solving the quadratic equation gives the candidate positive equilibria
+\begin{equation*}
+    E^*_{\pm} = \frac{K}{2}\left(1 \pm \sqrt{1 + \frac{4}{\varepsilon K}\ln R_0}\right).
+\end{equation*}
+The number of positive equilibrium sizes $E^* > 0$ depends on $R_0$ as follows:
+\begin{itemize}
+    \item $R_0 > 1$: There is a \emph{unique} positive equilibrium $E^*_+ > K$ (since $E^*_- < 0$).
+    \item $\exp\!\left(-\dfrac{\varepsilon K}{4}\right) < R_0 < 1$: There exist \emph{two} positive equilibria $0 < E^*_- < \dfrac{K}{2} < E^*_+ < K$, where $E^*_-$ acts as an Allee threshold and $E^*_+$ is the larger equilibrium (bistability).
+    \item $R_0 = \exp\!\left(-\dfrac{\varepsilon K}{4}\right)$: A saddle--node bifurcation occurs, yielding a single positive equilibrium $E^* = \dfrac{K}{2}$.
+    \item $R_0 < \exp\!\left(-\dfrac{\varepsilon K}{4}\right)$: No positive equilibrium exists; only the trivial equilibrium $E^* = 0$ remains.
+\end{itemize}
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{system}]
+Once $E^*$ is determined, the corresponding equilibrium age distribution is uniquely given by
+\begin{equation*}
+    n^*(a) = \frac{E^*}{\displaystyle\int_{0}^{\infty} w(a')\,l_0(a')\,da'}\,l_0(a).
+\end{equation*}
+\end{tcolorbox}

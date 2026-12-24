@@ -3,3 +3,6 @@
 \contentsline {paragraph}{Step 1: Population balance over $\Delta t$.}{2}{paragraph*.1}%
 \contentsline {paragraph}{Step 2: Taking the limit $\Delta t \to 0$ and applying the Fundamental Theorem of Calculus.}{2}{paragraph*.2}%
 \contentsline {subsection}{\numberline {1.2}Incorporating Age Profile System}{5}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Nonlinear Lotka--McKendrick System}{7}{subsection.1.3}%
+\contentsline {subsubsection}{\numberline {1.3.1}Allee--Logistic Nonlinear Model and Equilibrium Sizes}{8}{subsubsection.1.3.1}%
+\contentsline {subsubsection}{\numberline {1.3.2}Example: Single Environmental Variable (Weighted Population Size)}{8}{subsubsection.1.3.2}%
