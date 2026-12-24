@@ -1,0 +1,56 @@
+\subsection{Defining Epidemiological Baselines and Early Outbreak Detection}
+Early detection of an emerging epidemic is a cornerstone of public health surveillance. 
+However, mathematically defining what constitutes an epidemic versus normal (baseline) activity inherently carries uncertainty. 
+Seasonal fluctuations, reporting delays, changes in healthcare-seeking behavior, and demographic shifts blur the boundary between random stochastic variation and the onset of sustained transmission.
+
+A naive approach defines the baseline as the historical mean of non-epidemic periods, 
+with an alert triggered when observed counts exceed the mean plus a multiple of the standard deviation ($\mu + k\sigma$). 
+While intuitive, this method struggles with strong seasonality, overdispersion, and the difficulty of retrospectively determining which past weeks were truly ``non-epidemic.''
+
+\subsubsection{Alternative Statistical Approaches for Baseline Estimation}
+To overcome the limitations of simple historical averages, epidemiologists employ several more robust statistical and time-series frameworks:
+
+\begin{itemize}
+    \item \textbf{Harmonic Regression (Serfling-Type Models):}
+    Developed to capture regular annual seasonality, Serfling models fit a linear or generalized linear model with sinusoidal terms to historical baseline data after excluding known epidemic periods:
+    \begin{equation}
+        Y_t = \beta_0 + \beta_1 t + \sum_{k=1}^{K} \left[ \alpha_k \sin\!\left(\frac{2\pi k t}{T}\right) + \gamma_k \cos\!\left(\frac{2\pi k t}{T}\right) \right] + \varepsilon_t,
+    \end{equation}
+    where $T$ is the period (e.g., 52 weeks) and $\varepsilon_t$ represents random error. An epidemic threshold is typically set at the upper bound of the $95\%$ prediction interval.
+
+    \item \textbf{Farrington Flexible Algorithm:}
+    Widely used by European public health agencies for automated syndromic surveillance, this method fits a quasi-Poisson generalized linear model to historical counts within a sliding reference window around the corresponding week of previous years. Crucially, it automatically \emph{downweights} past observations with unusually high residuals (previous outbreaks) so they do not artificially inflate the current baseline.
+
+    \item \textbf{Moving Epidemic Method (MEM):}
+    Commonly adopted in Europe for influenza and respiratory syncytial virus (RSV), MEM uses historical epidemic curves to mathematically identify the sharpest increase in activity (the ``maximum accumulated percentage''). It then separates pre-epidemic from epidemic weeks across past seasons, establishing both an epidemic threshold and intensity tiers (e.g., low, medium, and high).
+
+    \item \textbf{Time-Series and Control Chart Methods (ARIMA, CUSUM, and EWMA):}
+    When surveillance data exhibit strong autocorrelation, Seasonal ARIMA models explicitly account for temporal dependence in historical counts. For rapid detection of small, persistent upward shifts, statistical process control charts such as \textbf{Cumulative Sum (CUSUM)} and \textbf{Exponentially Weighted Moving Average (EWMA)} accumulate recent deviations from the expected baseline and trigger an alarm once a predefined threshold is crossed.
+\end{itemize}
+
+\subsubsection{The CDC Approach for Influenza Baseline Definition}
+For seasonal influenza surveillance in the United States, 
+CDC monitors the percentage of outpatient visits for influenza-like illness (ILI) through the ILINet system. 
+Rather than fitting a complex sinusoidal curve for the national threshold, 
+the CDC establishes a \textbf{national baseline} using non-influenza weeks from recent seasons:
+
+\begin{enumerate}
+    \item \textbf{Identifying Non-Influenza Weeks:} Using virologic surveillance data, the CDC defines ``non-influenza weeks'' as periods of two or more consecutive weeks in which each week accounts for less than $2\%$ of the season's total positive influenza specimens.
+    \item \textbf{Calculating the Baseline:} The national baseline is computed as the \textbf{mean percentage} of patient visits for ILI during these non-influenza weeks over the preceding three seasons, \textbf{plus two standard deviations} ($\mu_{\text{non-flu}} + 2\sigma_{\text{non-flu}}$).
+    \item \textbf{Regional Baselines:} Because the timing and intensity of influenza vary geographically, the CDC calculates separate baselines for each of the 10 U.S. Department of Health and Human Services (HHS) regions using the same methodology.
+\end{enumerate}
+%----------------------------------------------
+An influenza epidemic is operationally signaled when the percentage of ILI visits exceeds this baseline for consecutive weeks, often evaluated alongside virologic positivity rates and hospitalization surveillance.
+
+\subsubsection{Key Methodological Limitations and Challenges}
+Each baseline and detection framework involves distinct trade-offs between sensitivity, specificity, and adaptability:
+\begin{itemize}
+    \item \textbf{Sensitivity to Historical Outliers (Non-Epidemic Contamination):}
+    Simple mean-plus-SD and CDC-style baselines depend heavily on accurately classifying past ``non-epidemic'' periods. If a past season experienced an unusually mild, prolonged, or atypical wave—or overlapping surges from other respiratory pathogens such as COVID-19 or RSV—the estimated baseline may be distorted.
+    \item \textbf{Assumption of Stationarity (Serfling and SARIMA):}
+    Harmonic regression and seasonal time-series models assume that seasonal patterns remain relatively stable over time. Shifts in healthcare utilization, testing policies, or pathogen evolution can cause structural breaks that lead to excessive false alarms or delayed detection.
+    \item \textbf{Subjectivity in Threshold Tuning (CUSUM/EWMA):}
+    Control chart methods require calibrating sensitivity parameters (e.g., reference values and decision intervals). Lower thresholds accelerate early detection (high sensitivity) but increase the burden of false positives (low specificity), while higher thresholds delay public health responses.
+    \item \textbf{Data Quality and Denominator Issues (CDC ILINet):}
+    Syndromic baselines such as ILI reflect non-specific symptoms caused by multiple pathogens. Moreover, because the metric is a percentage of total outpatient visits, changes in healthcare-seeking behavior for non-respiratory conditions can alter the denominator and shift the baseline independently of true influenza incidence.
+\end{itemize}
