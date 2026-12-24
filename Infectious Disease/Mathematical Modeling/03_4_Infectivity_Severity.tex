@@ -1,0 +1,64 @@
+\subsection{Transmissibility and Severity}
+Evaluating both transmissibility and severity is essential in infectious disease epidemiology, 
+as these two dimensions jointly determine the potential public health burden and healthcare impact within a population. 
+While severity quantifies the clinical outcome among infected individuals (e.g., through the infection fatality risk or case hospitalization risk), 
+transmissibility characterizes the pathogen's capacity to spread from person to person.
+
+A commonly used measure of transmissibility in close-contact settings is the \textbf{secondary attack risk (SAR)}, 
+defined as the proportion of susceptible contacts who become infected following exposure to a primary case. 
+\begin{equation}
+    \text{SAR} = \frac{I_{\text{secondary}}}{S_{\text{exposed}}}
+\end{equation}
+Despite its intuitive appeal, estimating the SAR presents substantial methodological challenges, 
+particularly regarding the definition of the denominator:
+\begin{itemize}
+    \item Identifying who constitutes a truly ``susceptible'' and ``exposed'' contact is often ambiguous due to varying contact intensities, pre-existing immunity (e.g., from prior infection or vaccination), and incomplete contact tracing.
+    \item In settings with ongoing community transmission, distinguishing secondary infections caused by the index case from independent community exposures (tertiary or external infections) can further bias estimates.
+\end{itemize}
+
+Because of these ambiguities in defining the population at risk, epidemiologists frequently turn to the \textbf{basic reproduction number ($R_0$)} as a more standardized and population-level metric of transmissibility. Defined as the expected number of secondary cases produced by a single typical infectious individual in a completely susceptible population, $R_0$ directly informs both the epidemic potential ($R_0 > 1$) and the critical threshold required for herd immunity ($1 - 1/R_0$).
+
+\subsubsection{Statistical Estimation of the Basic Reproduction Number ($R_0$)}
+Depending on the available epidemiological data and the phase of the epidemic, $R_0$ is estimated using several established statistical and mathematical approaches:
+
+\begin{enumerate}
+    \item \textbf{Intrinsic Growth Rate and Generation Time Distribution (Wallinga--Lipsitch Framework):}
+    During the early exponential growth phase of an outbreak, the incidence $I(t)$ grows approximately as $I(t) \propto e^{rt}$, where $r$ is the intrinsic exponential growth rate estimated via Poisson or negative binomial regression on case counts. 
+    By incorporating the generation time distribution $g(a)$, 
+    $R_0$ can be computed via the Euler--Lotka equation:
+    \begin{equation}
+        R_0 = \frac{1}{\int_0^{\infty} e^{-ra} g(a) \, da} = \frac{1}{M_g(-r)},
+    \end{equation}
+    where $M_g(-r)$ is the moment-generating function of the generation time distribution evaluated at $-r$. In practice, the observable \emph{serial interval} is often used as a proxy for $g(a)$.
+
+    \item \textbf{Next-Generation Matrix (NGM) Method:}
+    In structured populations (e.g., stratified by age, spatial location, or contact setting), $R_0$ is derived from a mechanistic transmission model (such as an SEIR model). The next-generation matrix $\mathbf{K}$ captures the expected number of new infections in group $i$ caused by an infectious individual in group $j$. Under this framework, $R_0$ is defined as the \textbf{spectral radius} (dominant eigenvalue) of $\mathbf{K}$:
+    \begin{equation}
+        R_0 = \rho(\mathbf{K}).
+    \end{equation}
+    Parameters within $\mathbf{K}$ (such as transmission probabilities) are typically fitted to age-specific incidence or serological data using maximum likelihood estimation (MLE) or Bayesian inference (e.g., Markov chain Monte Carlo).
+
+    \item \textbf{Final Size Equation (Post-Epidemic or Serological Data):}
+    When estimating $R_0$ after an epidemic wave has concluded, the final cumulative proportion of the population infected, $z$, can be linked directly to $R_0$ in a homogeneously mixing, completely susceptible population via the final size equation:
+    \begin{equation}
+        1 - z = e^{-R_0 z} \implies R_0 = -\frac{\ln(1 - z)}{z}.
+    \end{equation}
+    This approach requires serological survey data to accurately capture both symptomatic and asymptomatic infections.
+
+    \item \textbf{Renewal Equation (Time-Varying Reproduction Number, $R_t$):}
+    Using a branching process framework (e.g., the Cori et al.\ method), the expected incidence at time $t$ is modeled as:
+    \begin{equation}
+        E[I(t)] = R_t \sum_{s=1}^{t} I(t-s) w_s,
+    \end{equation}
+    where $w_s$ is the discretized infectivity profile (generation time distribution). In the earliest stage of an outbreak before behavioral changes or interventions occur, the estimated $R_t$ serves as an approximation of $R_0$.
+\end{enumerate}
+
+\subsubsection{Indicators of Severity}
+Severity indicators are crucial for understanding the clinical impact of an infectious disease and for guiding public health responses. 
+Common measures include:
+\begin{itemize}
+    \item \textbf{Case Fatality Rate (CFR):} The proportion of confirmed cases that result in death, providing an estimate of the lethality of the disease.
+    \item \textbf{Hospitalization Rate:} The proportion of infected individuals requiring hospital care, reflecting the severity of clinical manifestations.
+    \item \textbf{Intensive Care Unit (ICU) Admission Rate:} The proportion of infected individuals requiring intensive care, indicating the most severe cases.
+    \item \textbf{Symptomatic vs. Asymptomatic Ratio:} The relative frequency of symptomatic versus asymptomatic infections, which helps assess the overall burden of disease and the potential for silent transmission.
+\end{itemize}

@@ -1,0 +1,42 @@
+\subsection{Incubation Period}
+
+The incubation period refers to the time interval between exposure to a pathogen and the manifestation of clinical symptoms. 
+It is a fundamental parameter in infectious disease epidemiology, linking infection dynamics to surveillance.
+Because the actual moment of infection is rarely observed, clinical surveillance relies on symptom onset dates or reporting dates. 
+The incubation period serves as a biological bridge that allows epidemiologists to reconstruct the unobserved epidemic curve of true infection times from observed symptom onset data via deconvolution techniques.
+Incubation period also informs Public Health Interventions. 
+The cumulative distribution function (CDF) of the incubation period directly informs the optimal duration of quarantine for exposed individuals. 
+For example, setting a quarantine period equal to the 95th or 99th percentile of the incubation period distribution ensures that the vast majority of infected individuals will develop symptoms before being released back into the community.
+
+
+\subsubsection{Data Requirements and Alternative Sources}
+Ideally, estimating the incubation period requires paired observations of the exact time of exposure ($E$) and the exact time of symptom onset ($S$) for each individual $i$, yielding the incubation time $T_i = S_i - E_i$.
+In practice, exact exposure times are seldom known. Consequently, epidemiologists rely on 
+\textbf{interval-censored data} (i.e., the exact infection time is unknown, but it is known to lie within a specific interval)
+ and alternative proxies:
+\begin{itemize}
+    \item \textbf{Exposure Windows:} Rather than a single timestamp, investigators record an exposure interval $[E_L, E_R]$ (e.g., the dates a traveler visited an endemic area or had contact with an index case).
+    \item \textbf{Symptom Onset Intervals:} Similarly, recall bias or vague prodromal symptoms may require representing onset as an interval $[S_L, S_R]$.
+    \item \textbf{Alternative/Proxy Data:} When direct exposure histories are unavailable, the \textbf{serial interval} (the time between symptom onset in a primary case and a secondary case) is often used as a proxy, particularly when combined with generation time assumptions. Additionally, genomic epidemiology (phylogenetic trees) can sometimes bound plausible transmission windows, and serological or viral load kinetics data can supplement onset timing when symptoms are mild or absent.
+\end{itemize}
+
+\subsubsection{Statistical Methods and Parametric Distributions}
+Because exposure and onset times are typically observed as intervals rather than exact points, 
+the incubation period is most rigorously estimated using \textbf{doubly interval-censored likelihood methods} (e.g., the framework popularized by Reich et al., 2009).
+%------------------------------
+For an individual $i$ with exposure occurring in $[E_{L,i}, E_{R,i}]$ and symptom onset in $[S_{L,i}, S_{R,i}]$, the likelihood contribution is given by integrating over all plausible exposure and onset times:
+\begin{equation}
+    L_i(\theta) = \int_{E_{L,i}}^{E_{R,i}} \int_{S_{L,i}}^{S_{R,i}} g_i(e) \, f(s - e \mid \theta) \, ds \, de,
+\end{equation}
+where $f(t \mid \theta)$ is the probability density function of the incubation period with parameters $\theta$, and $g_i(e)$ represents the probability density of exposure occurring at time $e$ within the interval $[E_{L,i}, E_{R,i}]$.
+%-----------------------------
+Because incubation periods are strictly positive and typically right-skewed, 
+the following parametric distributions are standard:
+\begin{itemize}
+    \item \textbf{Log-normal distribution:} Frequently provides the best empirical fit for acute respiratory and viral infections, reflecting the multiplicative nature of pathogen replication kinetics (Sartwell's model).
+    \item \textbf{Gamma (or Erlang) distribution:} Widely used because it integrates naturally into compartmental epidemic models (e.g., SEIR models with multiple exposed stages).
+    \item \textbf{Weibull distribution:} Offers flexibility in modeling both increasing and decreasing hazard rates for symptom onset over time.
+\end{itemize}
+
+\paragraph{Addressing Bias and Truncation.}
+During a growing epidemic, naive estimation can suffer from \textbf{right truncation bias} (individuals with shorter incubation periods are more likely to have developed symptoms and been observed by the cutoff date) and \textbf{exponential growth bias} (exposures are more likely to occur toward the end of the exposure window $[E_L, E_R]$). Modern estimation frameworks adjust for these by specifying an exponentially growing prior for $g_i(e)$ and conditioning the likelihood on symptom onset occurring before the end of the observation period. Model selection is typically performed using information criteria (AIC/BIC) or cross-validation, implemented via maximum likelihood estimation (MLE) or Bayesian inference (e.g., MCMC).
