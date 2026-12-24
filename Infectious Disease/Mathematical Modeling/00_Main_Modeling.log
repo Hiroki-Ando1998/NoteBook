@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  7 DEC 2026 21:05
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  23 DEC 2026 21:18
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -749,7 +749,7 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <6> not available
 
 [1
 
-] (./01_Lotka–McKendrick_system.tex
+] (./01_1_Lotka–McKendrick_system.tex
 LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
 (Font)              scaled to size 11.54663pt on input line 2.
 LaTeX Font Info:    Font shape `JY2/mc/m/n' will be
@@ -792,24 +792,38 @@ Overfull \hbox (40.24991pt too wide) in paragraph at lines 193--194
 []\OT1/ptm/m/n/10.95 Finally, sub-sti-tut-ing the piece-wise so-lu-tion [] into the non-lo-cal re-newal bound-ary con-di-tion $\OML/ztmcm/m/it/10.95 B\OT1/ztmcm/m/n/10.95 (\OML/ztmcm/m/it/10.95 t\OT1/ztmcm/m/n/10.95 ) = [][] \OML/ztmcm/m/it/10.95 ^^L\OT1/ztmcm/m/n/10.95 (\OML/ztmcm/m/it/10.95 a\OT1/ztmcm/m/n/10.95 ) \OML/ztmcm/m/it/10.95 n\OT1/ztmcm/m/n/10.95 (\OML/ztmcm/m/it/10.95 t; a\OT1/ztmcm/m/n/10.95 ) \OML/ztmcm/m/it/10.95 da$
  []
 
-)
+) (./01_2_Age_Profile.tex
 
-[4] (./00_Main_Modeling.aux)
+[4]
+Overfull \hbox (0.72379pt too wide) in paragraph at lines 10--22
+[]\OT1/ptm/m/n/10.95 Substituting $\OML/ztmcm/m/it/10.95 n\OT1/ztmcm/m/n/10.95 (\OML/ztmcm/m/it/10.95 t; a\OT1/ztmcm/m/n/10.95 ) = \OML/ztmcm/m/it/10.95 n\OT1/ztmcm/m/n/10.95 (\OML/ztmcm/m/it/10.95 t\OT1/ztmcm/m/n/10.95 ) \OML/ztmcm/m/it/10.95 W\OT1/ztmcm/m/n/10.95 (\OML/ztmcm/m/it/10.95 a; t\OT1/ztmcm/m/n/10.95 )$ \OT1/ptm/m/n/10.95 into the orig-i-nal Lotka--McKendrick sys-tem, the closed and self-contained
+ []
+
+LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
+(Font)              No change on input line 49.
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 56.
+(c:/texlive/2025/texmf-dist/tex/latex/psnfss/ts1ptm.fd
+File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
+))
+
+[5]
+
+[6] (./00_Main_Modeling.aux)
  ***********
 pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-06-09>
  ***********
 Package rerunfilecheck Info: File `00_Main_Modeling.out' has not changed.
-(rerunfilecheck)             Checksum: E7359CC0CF8F8CB6584C1F95185CC8CB;479.
+(rerunfilecheck)             Checksum: 2DB5D2CF42320C0151919D70B53D5F3C;705.
  ) 
 Here is how much of TeX's memory you used:
- 25327 strings out of 468532
- 483792 string characters out of 5452771
- 955552 words of memory out of 5000000
- 53488 multiletter control sequences out of 15000+600000
- 702902 words of font info for 116 fonts, out of 8000000 for 9000
+ 25373 strings out of 468532
+ 484656 string characters out of 5452771
+ 965552 words of memory out of 5000000
+ 53527 multiletter control sequences out of 15000+600000
+ 703216 words of font info for 117 fonts, out of 8000000 for 9000
  929 hyphenation exceptions out of 8191
- 99i,11n,105p,489b,589s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,15n,105p,566b,589s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 00_Main_Modeling.dvi (5 pages, 26736 bytes).
+Output written on 00_Main_Modeling.dvi (7 pages, 43836 bytes).

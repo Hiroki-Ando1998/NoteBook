@@ -112,8 +112,8 @@ third equation (Initial condition) represents the prescribed initial age density
 
 To obtain an explicit representation of the population age density $n(t, a)$ and 
 reduce the partial differential equation (PDE) system to a single renewal integral equation, 
-we apply the \textbf{method of characteristics}. 
-For analytical clarity, we consider the time-autonomous Lotka--McKendrick system:
+we apply the method of characteristics. 
+For analytical clarity, we consider the \textbf{\uline{time-autonomous}} Lotka--McKendrick system:
 
 \begin{equation}
 \begin{cases}
@@ -191,9 +191,14 @@ Combining \eqref{eq:sol_case1} and \eqref{eq:sol_case2}, the explicit solution o
 \end{equation}
 
 Finally, substituting the piecewise solution \eqref{eq:full_char_sol} into the nonlocal renewal boundary condition $B(t) = \int_{0}^{\infty} \beta(a)\,n(t, a)\,da$ splits the integral at $a = t$:
+
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Lotka's Renewal Equation}]
 \begin{equation*}
     B(t) = \int_{0}^{t} \beta(a)\,\ell(a)\,B(t - a)\,da + \int_{t}^{\infty} \beta(a)\,\frac{\ell(a)}{\ell(a - t)}\,n_0(a - t)\,da.
 \end{equation*}
+\end{tcolorbox}
+
 Defining the kernel $K(a) = \beta(a)\,\ell(a)$ and the initial-cohort birth contribution $F(t) = \int_{t}^{\infty} \beta(a)\,\frac{\ell(a)}{\ell(a - t)}\,n_0(a - t)\,da$, the entire PDE system reduces to \textbf{Lotka's integral equation} (a linear Volterra integral equation of the second kind):
 \begin{equation}
     B(t) = \int_{0}^{t} K(a)\,B(t - a)\,da + F(t), \quad t > 0.

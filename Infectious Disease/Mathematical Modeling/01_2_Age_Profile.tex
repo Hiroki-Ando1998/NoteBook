@@ -1,0 +1,83 @@
+\subsection{Incorporating Age Profile System}
+
+To isolate the dynamics of the population's age structure from its total size, 
+we introduce the total population $n(t)$ and the normalized age profile $W(a, t)$ defined by
+\begin{equation}
+    n(t) = \int_{0}^{\infty} n(t, a)\,da, \qquad W(a, t) = \frac{n(t, a)}{n(t)},
+\end{equation}
+By construction, $W(a, t)$ satisfies the normalization condition $\int_{0}^{\infty} W(a, t)\,da = 1$ for all $t \ge 0$, representing the probability density function of age within the population at time $t$.
+
+Substituting $n(t, a) = n(t)\,W(a, t)$ into the original Lotka--McKendrick system, 
+the closed and self-contained system for the age profile $W(a, t)$ is given by:
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Transformed System for Age Profile $W(a,t)$}]
+\begin{equation*}
+\begin{cases}
+    \dfrac{\partial W(a, t)}{\partial t} + \dfrac{\partial W(a, t)}{\partial a}
+    = -\left(\mu(t, a) + \displaystyle\int_{0}^{\infty} \bigl(\beta(t, a') - \mu(t, a')\bigr)\,W(a', t)\,da'\right) W(a, t), & t > 0,\; a > 0, \\[14pt]
+    W(0, t) = \displaystyle\int_{0}^{\infty} \beta(t, a)\,W(a, t)\,da, & t > 0, \\[14pt]
+    W(a, 0) = W_0(a) := \dfrac{n_0(a)}{\displaystyle\int_{0}^{\infty} n_0(a')\,da'}, & a \ge 0, \\[14pt]
+    \displaystyle\int_{0}^{\infty} W(a, t)\,da = 1, & t \ge 0.
+\end{cases}
+\end{equation*}
+\end{tcolorbox}
+
+The relative growth rate $\frac{1}{n(t)}\frac{dn(t)}{dt}$ of the total population is derived 
+by integrating the governing PDE over all ages $a' \in [0, \infty)$ 
+under the natural boundary condition $\lim_{a' \to \infty} n(t, a') = 0$, 
+and applying the renewal boundary condition at $a' = 0$:
+\begin{align*}
+    n(t) &= \int_{0}^{\infty} n(t, a')\,da' \\[6pt]
+    \frac{dn(t)}{dt}
+    &= \int_{0}^{\infty} \frac{\partial n(t, a')}{\partial t}\,da'
+    = -\int_{0}^{\infty} \frac{\partial n(t, a')}{\partial a'}\,da' - \int_{0}^{\infty} \mu(t, a')\,n(t, a')\,da' \\[6pt]
+    &= -\Big[n(t, a')\Big]_{a'=0}^{a'=\infty} - \int_{0}^{\infty} \mu(t, a')\,n(t, a')\,da' \\[6pt]
+    &= n(t, 0) - \int_{0}^{\infty} \mu(t, a')\,n(t, a')\,da' \\[6pt]
+    &= \int_{0}^{\infty} \beta(t, a')\,n(t, a')\,da' - \int_{0}^{\infty} \mu(t, a')\,n(t, a')\,da' \\[6pt]
+    &= \int_{0}^{\infty} \bigl(\beta(t, a') - \mu(t, a')\bigr)\,n(t, a')\,da' \\[8pt]
+    \frac{1}{n(t)}\frac{dn(t)}{dt}
+    &= \int_{0}^{\infty} \bigl(\beta(t, a') - \mu(t, a')\bigr)\,\frac{n(t, a')}{n(t)}\,da' \\[6pt]
+    &= \int_{0}^{\infty} \bigl(\beta(t, a') - \mu(t, a')\bigr)\,W(a', t)\,da'
+\end{align*}
+
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Malthusian Parameter (Intrinsic Rate of Natural Increase)}]
+In the transformed age-profile system, the time-dependent per capita growth rate of the total population,
+\begin{equation*}
+    \bar{r}(t) := \frac{1}{n(t)}\frac{dn(t)}{dt}
+    = \int_{0}^{\infty} \bigl(\beta(t, a') - \mu(t, a')\bigr)\,W(a', t)\,da',
+\end{equation*}
+represents the instantaneous (nonautonomous) counterpart of the \emph{Malthusian parameter}.
+
+\medskip
+\textbf{1. Definition and Interpretation}
+
+In the simplest Malthusian growth model without age structure or explicit time dependence, $\frac{dn}{dt} = r\,n(t)$ with solution $n(t) = n(0)\,e^{rt}$. The constant $r$ is the Malthusian parameter, representing the per capita rate of population growth per unit time:
+\begin{itemize}
+    \item $r > 0$: exponential growth;
+    \item $r = 0$: stationary (constant) population;
+    \item $r < 0$: exponential decay (eventual extinction).
+\end{itemize}
+In the general age-structured, time-nonautonomous system, $\bar{r}(t)$ is the weighted average of the age-specific net growth rates $\beta(t, a') - \mu(t, a')$ with respect to the current age profile $W(a', t)$. (Strictly speaking, in the autonomous case where $\beta$ and $\mu$ depend only on age $a$, the classical Malthusian parameter $r$ is the constant limit attained as $W(a, t)$ converges to the stable age distribution $W^*(a)$.)
+
+\medskip
+\textbf{2. Connections to Key Demographic and Epidemiological Quantities}
+\begin{itemize}
+    \item \textbf{Euler--Lotka Characteristic Equation:} In the autonomous case, the Malthusian parameter $r$ is uniquely determined as the real root of
+    \begin{equation*}
+        \int_{0}^{\infty} \beta(a)\,e^{-ra}\,\underbrace{\exp\!\left(-\int_{0}^{a} \mu(\tau)\,d\tau\right)}_{l(a)}\,da = 1,
+    \end{equation*}
+    where $l(a)$ denotes the survival probability to age $a$.
+
+    \item \textbf{Net (or Basic) Reproduction Number $R_0$:} Evaluating the left-hand side of the Euler--Lotka equation at $r = 0$ gives
+    \begin{equation*}
+        R_0 = \int_{0}^{\infty} \beta(a)\,l(a)\,da.
+    \end{equation*}
+    The signs of $r$ and $R_0 - 1$ always coincide: $r > 0 \iff R_0 > 1$ (growth), $r = 0 \iff R_0 = 1$ (stationarity), and $r < 0 \iff R_0 < 1$ (decline).
+
+    \item \textbf{Exponential Epidemic Growth and Doubling Time:} During the initial exponential phase of an epidemic where $I(t) \approx I(0)\,e^{rt}$, the Malthusian parameter $r$ acts as the epidemic growth rate. It relates approximately to $R_0$ and the mean generation time $T_g$ via
+    \begin{equation*}
+        r \approx \frac{\ln R_0}{T_g},
+    \end{equation*}
+    and directly determines the doubling time $T_d = \dfrac{\ln 2}{r}$ (for $r > 0$).
+\end{itemize}
+\end{tcolorbox}

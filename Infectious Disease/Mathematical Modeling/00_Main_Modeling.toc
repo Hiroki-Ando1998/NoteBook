@@ -2,3 +2,4 @@
 \contentsline {subsection}{\numberline {1.1}Lotka-Mckendric System}{1}{subsection.1.1}%
 \contentsline {paragraph}{Step 1: Population balance over $\Delta t$.}{2}{paragraph*.1}%
 \contentsline {paragraph}{Step 2: Taking the limit $\Delta t \to 0$ and applying the Fundamental Theorem of Calculus.}{2}{paragraph*.2}%
+\contentsline {subsection}{\numberline {1.2}Incorporating Age Profile System}{5}{subsection.1.2}%
