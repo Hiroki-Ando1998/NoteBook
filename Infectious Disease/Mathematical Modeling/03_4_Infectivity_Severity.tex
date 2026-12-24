@@ -27,6 +27,13 @@ Depending on the available epidemiological data and the phase of the epidemic, $
     By incorporating the generation time distribution $g(a)$, 
     $R_0$ can be computed via the Euler--Lotka equation:
     \begin{equation}
+        \begin{aligned}
+    I(t) &= \int_0^{\infty} I(t - a) \, R_0 \, g(a) \, da \\
+    I_0 e^{rt} &= \int_0^{\infty} \left( I_0 e^{rt} e^{-ra} \right) R_0 \, g(a) \, da
+        \end{aligned}
+    \end{equation}
+
+    \begin{equation}
         R_0 = \frac{1}{\int_0^{\infty} e^{-ra} g(a) \, da} = \frac{1}{M_g(-r)},
     \end{equation}
     where $M_g(-r)$ is the moment-generating function of the generation time distribution evaluated at $-r$. In practice, the observable \emph{serial interval} is often used as a proxy for $g(a)$.

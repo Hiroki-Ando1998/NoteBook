@@ -1,0 +1,87 @@
+\subsection{Contact Rate}
+In infectious disease epidemiology, 
+the contact rate refers to the number of effective interactions an individual with others per unit time 
+It is a primary determinant of the force of infection. 
+Traditional compartmental models often assume \emph{homogeneous mixing}, 
+in which every individual shares the same average contact rate $\langle k \rangle$. 
+However, empirical contact patterns exhibit substantial heterogeneity, 
+particularly in sexually transmitted infections and pathogens prone to superspreading. 
+In such settings, a small core group with disproportionately high contact rates 
+can sustain an epidemic even when the population-wide average contact rate is low.
+
+\subsubsection{Effect of Contact-Rate Variance on $R_0$}
+Let $k$ denote an individual's contact rate (or network degree) drawn from a probability distribution $P(k)$, with mean $\langle k \rangle$ and variance $\mathrm{Var}(k)$. Because individuals with higher contact rates are both more likely to become infected and more likely to transmit the pathogen, the effective transmission potential under proportionate mixing scales with the ratio of the second moment to the first moment, $\langle k^2 \rangle / \langle k \rangle$, rather than $\langle k \rangle$ alone. Consequently, the basic reproduction number $R_0$ is amplified by the coefficient of variation of the contact rate:
+\begin{equation}
+    R_0 = R_{0,\mathrm{hom}} \left( 1 + \frac{\mathrm{Var}(k)}{\langle k \rangle^2} \right) = \beta \tau \, \frac{\langle k^2 \rangle}{\langle k \rangle},
+\end{equation}
+where $\beta$ is the transmission probability per contact and $\tau$ is the mean infectious period. (In static network representations where an infected node cannot reinfect its infector, the numerator becomes $\langle k^2 \rangle - \langle k \rangle$.)
+
+
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Derivation of $R_0$ under Heterogeneous Contact Rates}]
+\textbf{Step 1: Contact-Rate Distribution of a Typical Infected Individual.} \\
+Suppose a fraction $P(k)$ of the population has a contact rate (or degree) $k$. Because individuals with contact rate $k$ appear in contacts $k$ times as frequently as those with a single contact, the probability $q(k)$ that a newly infected individual has contact rate $k$ is proportional to $k P(k)$. 
+\begin{equation*}
+    q(k) = \frac{k P(k)}{\sum_{k'} k' P(k')} = \frac{k P(k)}{\langle k \rangle}.
+\end{equation*}
+
+\textbf{Step 2: Mean Contact Rate of a Newly Infected Individual.} \\
+The expected contact rate of a newly infected individual drawn from $q(k)$ is:
+\begin{equation*}
+    \mathbb{E}_{\text{infected}}[k] = \sum_{k} k \, q(k) = \sum_{k} k \left( \frac{k P(k)}{\langle k \rangle} \right) = \frac{\sum_{k} k^2 P(k)}{\langle k \rangle} = \frac{\langle k^2 \rangle}{\langle k \rangle},
+\end{equation*}
+where $\langle k^2 \rangle = \sum_{k} k^2 P(k)$ is the second moment of $P(k)$.
+
+\textbf{Step 3: Basic Reproduction Number $R_0$ (Second-Moment Form).} \\
+Multiplying the transmission probability per contact ($\beta$), the mean infectious period ($\tau$), and the mean contact rate of a typical infected individual gives:
+\begin{equation*}
+    R_0 = \beta \tau \, \mathbb{E}_{\text{infected}}[k] = \beta \tau \, \frac{\langle k^2 \rangle}{\langle k \rangle}.
+\end{equation*}
+
+\textbf{Step 4: Variance Formulation.} \\
+Using $\mathrm{Var}(k) = \langle k^2 \rangle - \langle k \rangle^2$, we substitute $\langle k^2 \rangle = \mathrm{Var}(k) + \langle k \rangle^2$ into Step~3:
+\begin{align*}
+    R_0 &= \beta \tau \, \frac{\mathrm{Var}(k) + \langle k \rangle^2}{\langle k \rangle} \\
+        &= \beta \tau \left( \langle k \rangle + \frac{\mathrm{Var}(k)}{\langle k \rangle} \right) \\
+        &= \underbrace{\beta \tau \langle k \rangle}_{R_{0,\mathrm{hom}}} \left( 1 + \frac{\mathrm{Var}(k)}{\langle k \rangle^2} \right) = R_{0,\mathrm{hom}} \left( 1 + \frac{\mathrm{Var}(k)}{\langle k \rangle^2} \right),
+\end{align*}
+where $R_{0,\mathrm{hom}} = \beta \tau \langle k \rangle$ is the basic reproduction number in a homogeneous population.
+\end{tcolorbox}
+
+
+
+
+\subsubsection{Probability Distributions for Contact Rates}
+To capture the empirically observed right-skewed variance in contact rates $P(k)$, several parametric distributions are commonly employed:
+\begin{itemize}
+    \item \textbf{Power-Law (Scale-Free) Distribution:} $P(k) = c k^{-\gamma}$ (for $k \ge k_{\min}$). Frequently used to describe sexual partnership distributions. When $2 < \gamma \le 3$, the mean $\langle k \rangle$ remains finite while the second moment $\langle k^2 \rangle$ diverges as the population size grows, theoretically driving the epidemic threshold toward zero.
+    \item \textbf{Truncated Power-Law Distribution:} $P(k) \propto k^{-\gamma} e^{-k/\kappa}$. Because physical time and behavioral constraints cap the maximum feasible contact rate, introducing an exponential cutoff $\kappa$ yields finite moments and a more realistic representation of human contact limits.
+    \item \textbf{Negative Binomial Distribution:} The standard framework for modeling \emph{overdispersion} in contact counts and offspring distributions. Parameterized by mean $\mu$ and dispersion parameter $\alpha$, its variance is $\mathrm{Var}(k) = \mu + \mu^2/\alpha$, corresponding to a Poisson contact process whose underlying rate varies across individuals according to a Gamma distribution.
+    \item \textbf{Log-Normal Distribution:} Often provides a strong empirical fit to heavy-tailed daily social contact surveys and partner counts without imposing a strict power-law exponent.
+    \item \textbf{Poisson Distribution:} Assumes homogeneous, independent contact events with $\mathrm{Var}(k) = \langle k \rangle$; it serves primarily as a baseline null model to test for overdispersion.
+\end{itemize}
+
+\subsubsection{Matrix-Based Formulations of Stratified Contact Rates}
+When variations in contact rates are systematically associated with observable demographic or behavioral attributes (e.g., age, sexual activity class, or location), 
+the population is partitioned into $n$ discrete strata. 
+Contact patterns are then represented by a \textbf{contact matrix} $\mathbf{C} = [c_{ij}]$, where $c_{ij}$ denotes the average number of contacts per unit time that an individual in stratum $i$ makes with individuals in stratum $j$.
+To ensure internal consistency at the population level, 
+the matrix must satisfy the \textbf{reciprocity condition}:
+\begin{equation}
+    N_i c_{ij} = N_j c_{ji},
+\end{equation}
+where $N_i$ is the population size of stratum $i$. Matrix formulations naturally distinguish among three canonical mixing structures:
+\begin{enumerate}
+    \item \textbf{Assortative Mixing:} Individuals preferentially interact with others in the same stratum, yielding large diagonal entries in $\mathbf{C}$ (e.g., age-structured respiratory infections).
+    \item \textbf{Disassortative Mixing:} Individuals preferentially interact across distinct strata, yielding large off-diagonal entries (e.g., heterosexual transmission).
+    \item \textbf{Proportionate Mixing:} Contact probabilities depend solely on each stratum's activity rate $a_i$, such that $c_{ij} \propto a_i a_j$.
+\end{enumerate}
+Multiplying the contact matrix by transmission probabilities and infectious durations constructs the next-generation matrix $\mathbf{K}$, from which the basic reproduction number is derived as the spectral radius $R_0 = \rho(\mathbf{K})$.
+
+\subsection{Network-Based Perspectives on Contact Rates}
+Network epidemiology explicitly models contacts as edges linking individual nodes, revealing structural effects of contact rates that aggregate mean-field models miss:
+\begin{itemize}
+    \item \textbf{Excess Degree and the Friendship Paradox:} In heterogeneous mean-field models stratified by degree $k$, the force of infection depends on the \emph{excess degree distribution} $q(k) = k P(k) / \langle k \rangle$. Because high-contact individuals appear disproportionately often at the end of a randomly chosen edge, newly infected individuals typically have more contacts than the population average.
+    \item \textbf{Clustering (Transitivity):} When contacts are tightly clustered into closed triangles, an individual's effective contact rate with \emph{new} susceptible hosts is reduced relative to a random-mixing network with the same degree distribution, slowing epidemic growth.
+    \item \textbf{Temporal Contact Rates and Concurrency:} Static degree counts obscure the timing and overlap of interactions. In sexual transmission epidemiology, \emph{concurrency} (overlapping sexual partnerships) yields a markedly higher effective transmission rate than serial monogamy, even when the total cumulative contact rate per individual is identical.
+\end{itemize}

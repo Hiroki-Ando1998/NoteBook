@@ -16,7 +16,12 @@
 \contentsline {subsection}{\numberline {2.4}Transmissibility and Severity}{11}{subsection.2.4}%
 \contentsline {subsubsection}{\numberline {2.4.1}Statistical Estimation of the Basic Reproduction Number ($R_0$)}{12}{subsubsection.2.4.1}%
 \contentsline {subsubsection}{\numberline {2.4.2}Indicators of Severity}{13}{subsubsection.2.4.2}%
-\contentsline {section}{\numberline {3}Data analysis in the pre-epidemic period}{14}{section.3}%
-\contentsline {section}{\numberline {4}Data analysis in the early-epidemic period}{15}{section.4}%
-\contentsline {section}{\numberline {5}Data analysis in the epidemic period}{16}{section.5}%
-\contentsline {section}{\numberline {6}Data analysis in the late-epidemic period}{17}{section.6}%
+\contentsline {subsection}{\numberline {2.5}Contact Rate}{13}{subsection.2.5}%
+\contentsline {subsubsection}{\numberline {2.5.1}Effect of Contact-Rate Variance on $R_0$}{13}{subsubsection.2.5.1}%
+\contentsline {subsubsection}{\numberline {2.5.2}Probability Distributions for Contact Rates}{14}{subsubsection.2.5.2}%
+\contentsline {subsubsection}{\numberline {2.5.3}Matrix-Based Formulations of Stratified Contact Rates}{15}{subsubsection.2.5.3}%
+\contentsline {subsection}{\numberline {2.6}Network-Based Perspectives on Contact Rates}{15}{subsection.2.6}%
+\contentsline {section}{\numberline {3}Data analysis in the pre-epidemic period}{17}{section.3}%
+\contentsline {section}{\numberline {4}Data analysis in the early-epidemic period}{18}{section.4}%
+\contentsline {section}{\numberline {5}Data analysis in the epidemic period}{19}{section.5}%
+\contentsline {section}{\numberline {6}Data analysis in the late-epidemic period}{20}{section.6}%
