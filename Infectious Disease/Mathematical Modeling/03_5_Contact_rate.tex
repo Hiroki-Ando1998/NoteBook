@@ -78,7 +78,7 @@ where $N_i$ is the population size of stratum $i$. Matrix formulations naturally
 \end{enumerate}
 Multiplying the contact matrix by transmission probabilities and infectious durations constructs the next-generation matrix $\mathbf{K}$, from which the basic reproduction number is derived as the spectral radius $R_0 = \rho(\mathbf{K})$.
 
-\subsection{Network-Based Perspectives on Contact Rates}
+\subsubsection{Network-Based Perspectives on Contact Rates}
 Network epidemiology explicitly models contacts as edges linking individual nodes, revealing structural effects of contact rates that aggregate mean-field models miss:
 \begin{itemize}
     \item \textbf{Excess Degree and the Friendship Paradox:} In heterogeneous mean-field models stratified by degree $k$, the force of infection depends on the \emph{excess degree distribution} $q(k) = k P(k) / \langle k \rangle$. Because high-contact individuals appear disproportionately often at the end of a randomly chosen edge, newly infected individuals typically have more contacts than the population average.
