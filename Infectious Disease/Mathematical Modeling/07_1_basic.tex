@@ -1,0 +1,36 @@
+
+
+\subsection{Disentangling Vaccine Effects Using Secondary Attack Risk (SAR)}
+A foundational approach to quantifying vaccine effectiveness (VE) in observational and household transmission studies is 
+comparing the secondary attack risk (SAR) between vaccinated and unvaccinated groups. In its simplest form, overall vaccine effectiveness against infection is calculated as:
+\begin{equation}
+    \mathrm{VE} = 1 - \frac{\mathrm{SAR}_{\mathrm{vaccinated}}}{\mathrm{SAR}_{\mathrm{unvaccinated}}},
+\end{equation}
+where $\mathrm{SAR}$ denotes the proportion of susceptible contacts 
+who become infected following exposure to an index case (see: section 2.4).
+%--------------------------------------------------------------------------
+When study designs carefully record the vaccination status of both the primary (index) case and the exposed contact, epidemiologists can move beyond a single summary measure and disentangle two distinct biological mechanisms of protection:
+\begin{itemize}
+    \item \textbf{Vaccine Effectiveness against Susceptibility ($\mathrm{VE}_S$):} Quantifies the reduction in the probability that a vaccinated individual becomes infected given exposure to an infectious case. Holding the index case's vaccination status fixed (typically unvaccinated), it is estimated as:
+    \begin{equation}
+        \mathrm{VE}_S = 1 - \frac{\mathrm{SAR}_{u \to v}}{\mathrm{SAR}_{u \to u}},
+    \end{equation}
+    where $\mathrm{SAR}_{i \to j}$ represents the secondary attack risk from an index case of status $i$ to a contact of status $j$ ($u$: unvaccinated, $v$: vaccinated).
+
+    \item \textbf{Vaccine Effectiveness against Infectiousness ($\mathrm{VE}_I$):} Quantifies the reduction in onward transmission from a vaccinated individual who experiences a breakthrough infection, relative to an unvaccinated case. Holding the contact's vaccination status fixed, it is estimated as:
+    \begin{equation}
+        \mathrm{VE}_I = 1 - \frac{\mathrm{SAR}_{v \to u}}{\mathrm{SAR}_{u \to u}}.
+    \end{equation}
+\end{itemize}
+Additionally, when both individuals are vaccinated, the combined (total) protection against transmission is given by $1 - (1 - \mathrm{VE}_S)(1 - \mathrm{VE}_I)$, assuming multiplicative independence of the two effects. (In practice, clinical studies also estimate effectiveness against progression to severe disease or death, $\mathrm{VE}_P$, conditional on infection.)
+
+Once $\mathrm{VE}_S$ and $\mathrm{VE}_I$ are empirically estimated, 
+these parameters can be integrated directly into structured compartmental models such as stratified SIR frameworks
+to capture population-level transmission dynamics.
+Distinguishing between $\mathrm{VE}_S$ and $\mathrm{VE}_I$ in a compartmental framework 
+provides critical insights that a single aggregate VE cannot offer:
+\begin{itemize}
+    \item \textbf{Herd Immunity and Effective Reproduction Number ($R_t$):} Both $\mathrm{VE}_S$ and $\mathrm{VE}_I$ reduce the overall transmission chain, lowering the effective reproduction number and altering the vaccination coverage threshold required for herd immunity.
+    \item \textbf{Indirect (Population-Level) Effects:} A vaccine with strong $\mathrm{VE}_I$ protects even unvaccinated community members by curbing onward spread, whereas a vaccine that primarily reduces severe disease ($\mathrm{VE}_P$) without strong $\mathrm{VE}_S$ or $\mathrm{VE}_I$ will mitigate hospitalizations while allowing high infection incidence to persist.
+    \item \textbf{Healthcare Capacity Projections:} By coupling the simulated infection trajectories ($I_u(t)$ and $I_v(t)$) with stratum-specific clinical progression probabilities (e.g., infection hospitalization risk $\mathrm{IHR}_u, \mathrm{IHR}_v$ and infection fatality risk $\mathrm{IFR}_u, \mathrm{IFR}_v$), public health modelers can forecast peak hospital bed occupancy, intensive care unit (ICU) demand, and mortality across different vaccination rollout scenarios.
+\end{itemize}

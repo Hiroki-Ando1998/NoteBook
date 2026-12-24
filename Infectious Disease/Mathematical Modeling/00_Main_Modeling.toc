@@ -26,4 +26,5 @@
 \contentsline {section}{\numberline {5}Data analysis in the epidemic period}{19}{section.5}%
 \contentsline {section}{\numberline {6}Data analysis in the late-epidemic period}{20}{section.6}%
 \contentsline {section}{\numberline {7}Evaluation of Vaccination Strategies}{21}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Disentangling Vaccine Effects Using Secondary Attack Risk (SAR)}{21}{subsection.7.1}%
 \contentsline {section}{\numberline {8}Evaluation of Non-Pharmaceutical Interventions}{22}{section.8}%
