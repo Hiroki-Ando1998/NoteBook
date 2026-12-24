@@ -144,10 +144,10 @@ From the Poisson result, the inner conditional expectation is $\mathbb{E}[s^Z \m
 %---------------------
 \begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Extinction Probability of the Geometric Distribution}]
 Evaluating the exponential integral $\int_{0}^{\infty} e^{-\lambda \nu} \, d\nu = \frac{1}{\lambda}$ with $\lambda = \frac{1}{R_0} + 1 - s$, we obtain:
-\begin{align*}
-    G(s) &= \frac{1 / R_0}{\frac{1}{R_0} + 1 - s} \\
-         &= \frac{1}{1 + R_0(1 - s)}.
-\end{align*}
+\begin{equation*}
+    G(s) = \frac{1 / R_0}{\frac{1}{R_0} + 1 - s} \\
+         = \frac{1}{1 + R_0(1 - s)}.
+\end{equation*}
 By the same branching process recurrence $q_{n+1} = G(q_n)$ and taking the limit $n \to \infty$, the ultimate extinction probability $q$ is the smallest non-negative root of the fixed-point equation $q = G(q)$:
 \begin{equation*}
     q = \frac{1}{1 + R_0(1 - q)}.
