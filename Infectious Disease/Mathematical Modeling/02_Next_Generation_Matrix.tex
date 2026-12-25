@@ -1,0 +1,226 @@
+\subsection{Next-Generation (WAIFW) Matrix and Basic Reproduction Number}
+The assumption of homogeneous mixing in infectious disease modeling
+is rarely realistic because individuals of different ages interact with varying frequencies and intensities. 
+To incorporate this heterogeneity into compartmental models (and the next-generation matrix framework), epidemiologists use the \textbf{Who Acquires Infection From Whom (WAIFW)} matrix, denoted $\mathbf{B} = [\beta_{ij}]$.
+
+Divide the population into $n$ discrete age groups (e.g., infants, school-age children, young adults, and older adults). The entry $\beta_{ij}$ of the $n \times n$ WAIFW matrix $\mathbf{B}$ represents the effective transmission rate (combining contact rate and transmission probability per contact) to a susceptible individual in age group $i$ from an infectious individual in age group $j$:
+\begin{equation}
+    \mathbf{B} =
+    \begin{pmatrix}
+        \beta_{11} & \beta_{12} & \cdots & \beta_{1n} \\
+        \beta_{21} & \beta_{22} & \cdots & \beta_{2n} \\
+        \vdots     & \vdots     & \ddots & \vdots     \\
+        \beta_{n1} & \beta_{n2} & \cdots & \beta_{nn}
+    \end{pmatrix}.
+\end{equation}
+Under this formulation, the age-specific force of infection $\lambda_i(t)$ experienced by a susceptible individual in age group $i$ is given by the weighted sum of infectious individuals across all age groups:
+\begin{equation}
+    \lambda_i(t) = \sum_{j=1}^{n} \beta_{ij} I_j(t).
+\end{equation}
+Note that $\mathbf{B}$ is directly related to the next-generation matrix $\mathbf{K}$; for a constant recovery rate $\gamma$ and population sizes $N_i$, $K_{ij} = \beta_{ij} N_i / \gamma$.
+
+\subsubsection{Derivation of theBasic Reproduction Number}
+The basic reproduction number $R_0$ is defined as the spectral radius (i.e., the dominant eigenvalue) of the next-generation matrix $\mathbf{K}$, 
+written as $R_0 = \rho(\mathbf{K})$. 
+For a general $n \times n$ WAIFW matrix $\mathbf{B}$, 
+it is generally not possible to write down the basic reproduction number $R_0$ in closed form (as an analytical solution).
+However, neat analytical solutions can be obtained in cases where 
+(i) the matrix is small (n = 2), or 
+(ii) a special structure is assumed for the matrix (such as proportionate mixing, which yields a rank-1 matrix).
+
+\subsubsection*{General Formulation: From the WAIFW Matrix $\mathbf{B}$ to the Next-Generation Matrix $\mathbf{K}$}
+
+Consider a population stratified into $n$ discrete age groups, where $N_i$ denotes the population size of age group $i$ ($i = 1, \dots, n$) and $\gamma$ represents a uniform recovery rate shared across all groups. Let $S_i(t)$ and $I_i(t)$ be the numbers of susceptible and infectious individuals in group $i$ at time $t$, respectively.
+%--------------------------------------------------
+Near the \textbf{disease-free equilibrium (DFE)}, where nearly the entire population is susceptible ($S_i \approx N_i$) and the prevalence of infection is negligible ($I_i \approx 0$), the nonlinear dynamics of the infectious compartments can be linearized as follows:
+\begin{equation}
+    \frac{dI_i}{dt} = \underbrace{N_i \sum_{j=1}^{n} \beta_{ij} I_j}_{\text{new infections } (\mathcal{F}_i)} - \underbrace{\gamma I_i}_{\text{transitions/recovery } (\mathcal{V}_i)}, \qquad (i = 1, \dots, n),
+\end{equation}
+where $\beta_{ij}$ is the $(i, j)$-th entry of the WAIFW matrix $\mathbf{B}$, representing the effective transmission rate from infectious individuals in group $j$ to susceptible individuals in group $i$.
+Following the next-generation method, we decompose the linearized system into the rate of appearance of new infections ($\mathcal{F}_i$) and the net rate of transition out of the infectious compartments ($\mathcal{V}_i$). Evaluating their Jacobian matrices with respect to the infectious states $I_j$ at the DFE yields the transmission matrix $\mathbf{F} = [\partial \mathcal{F}_i / \partial I_j]_{\mathrm{DFE}}$ and the transition matrix $\mathbf{V} = [\partial \mathcal{V}_i / \partial I_j]_{\mathrm{DFE}}$:
+\begin{equation}
+    F_{ij} = N_i \beta_{ij}, \qquad V_{ij} = \gamma \delta_{ij} \quad \bigl(\text{i.e., } \mathbf{V} = \gamma \mathbf{I}_n\bigr),
+\end{equation}
+where $\delta_{ij}$ is the Kronecker delta and $\mathbf{I}_n$ is the $n \times n$ identity matrix.
+
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Next-Generation Matrix (NGM) and Basic Reproduction Number $R_0$}]
+Since the next-generation matrix $\mathbf{K}$ is defined as $\mathbf{K} = \mathbf{F}\mathbf{V}^{-1}$, and $\mathbf{V}^{-1} = \gamma^{-1} \mathbf{I}_n$ (note: $\mathbf{V}^{-1}$ represents the expected duration an individual remains infectious in a given state),
+under a constant recovery rate, the matrix $\mathbf{K}$ and its individual entries take the form:
+\begin{equation}
+    \mathbf{K} = \frac{1}{\gamma} \mathbf{F} \quad \Longleftrightarrow \quad K_{ij} = \frac{N_i \beta_{ij}}{\gamma}.
+\end{equation}
+Epidemiologically, $K_{ij}$ represents the expected number of secondary infections generated in age group $i$ by a single typical infectious individual in age group $j$ over the course of their infectious period ($1/\gamma$) in an otherwise wholly susceptible population.
+%---------------------------
+Consequently, the basic reproduction number $R_0$ is given by the spectral radius $\rho(\mathbf{K})$—that is, the largest real eigenvalue (by the Perron--Frobenius theorem, as $\mathbf{K}$ is non-negative)—obtained as the dominant root of the characteristic equation:
+\begin{equation}
+    \det(\mathbf{K} - \lambda \mathbf{I}_n) = 0.
+\end{equation}
+\end{tcolorbox}
+
+
+\subsubsection*{Analytically Tractable Case I: Two-Group Model ($n = 2$)}
+In a two-group model—such as a population stratified into children ($i = 1$) and adults ($i = 2$)—a closed-form analytical solution can be obtained simply by solving a quadratic equation. The next-generation matrix $\mathbf{K}$ is given by:
+\begin{equation*}
+    \mathbf{K} =
+    \begin{pmatrix}
+        K_{11} & K_{12} \\
+        K_{21} & K_{22}
+    \end{pmatrix}
+    = \frac{1}{\gamma}
+    \begin{pmatrix}
+        N_1 \beta_{11} & N_1 \beta_{12} \\
+        N_2 \beta_{21} & N_2 \beta_{22}
+    \end{pmatrix}.
+\end{equation*}
+%----------------------------------
+Expanding the characteristic equation $\det(\mathbf{K} - \lambda \mathbf{I}_2) = 0$ yields the quadratic polynomial:
+\begin{equation*}
+    \lambda^2 - (K_{11} + K_{22})\lambda + (K_{11}K_{22} - K_{12}K_{21}) = 0.
+\end{equation*}
+%----------------------------------
+Applying the quadratic formula and selecting the larger (positive) root gives the basic reproduction number $R_0$ analytically:
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Next-Generation Matrix (NGM) and Basic Reproduction Number $R_0$}]
+\begin{equation*}
+    R_0 = \rho(\mathbf{K}) = \frac{1}{2} \left[ (K_{11} + K_{22}) + \sqrt{(K_{11} - K_{22})^2 + 4 K_{12} K_{21}} \right].
+\end{equation*}
+\end{tcolorbox}
+%----------------------------------
+For a general WAIFW matrix with $n \ge 3$ age groups, solving this polynomial equation analytically is typically intractable or impossible; therefore, it is standard practice to compute $R_0 = \rho(\mathbf{K})$ numerically using eigenvalue solvers.
+
+
+\subsubsection*{Analytically Tractable Case II: Proportionate Mixing}
+Assuming \textbf{proportionate mixing} in the WAIFW matrix, $\beta_{ij} = a_i a_j$, yields a remarkably clean closed-form analytical solution regardless of the number of groups $n$.
+%----------------------------------------------
+Define the column vector $\mathbf{a}$ containing the activity levels $a_1, a_2, \dots, a_n$ of each group:
+\begin{equation*}
+    \mathbf{a} =
+    \begin{pmatrix}
+        a_1 \\
+        a_2 \\
+        \vdots \\
+        a_n
+    \end{pmatrix}
+    \in \mathbb{R}^n.
+\end{equation*}
+%----------------------------
+Then, the WAIFW matrix $\mathbf{B} = [\beta_{ij}] = [a_i a_j]$ is given by the product of this vector $\mathbf{a}$ and its transpose $\mathbf{a}^\top$:
+\begin{equation*}
+    \mathbf{B} = \mathbf{a}\mathbf{a}^\top =
+    \begin{pmatrix}
+        a_1 \\
+        a_2 \\
+        \vdots \\
+        a_n
+    \end{pmatrix}
+    \begin{pmatrix}
+        a_1 & a_2 & \cdots & a_n
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+        a_1^2   & a_1 a_2 & \cdots & a_1 a_n \\
+        a_2 a_1 & a_2^2   & \cdots & a_2 a_n \\
+        \vdots  & \vdots  & \ddots & \vdots  \\
+        a_n a_1 & a_n a_2 & \cdots & a_n^2
+    \end{pmatrix}.
+\end{equation*}
+%---------------------------------------
+A matrix constructed in this form—as the product of a column vector and a row vector—is a rank-1 matrix 
+(every column is a scalar multiple of $\mathbf{a}$, and every row is a scalar multiple of $\mathbf{a}^\top$) and is \textbf{symmetric} ($\mathbf{B}^\top = \mathbf{B}$).
+
+Under this assumption, the entries of the next-generation matrix factorize into the outer product of a column vector and a row vector (\textbf{\uline{a rank-1 matrix}}):
+\begin{equation}
+    K_{ij} = \frac{N_i a_i a_j}{\gamma} = (\mathbf{u} \mathbf{v}^\top)_{ij},
+\end{equation}
+where $\mathbf{u} = \left(\frac{N_1 a_1}{\gamma}, \dots, \frac{N_n a_n}{\gamma}\right)^\top$ and $\mathbf{v} = (a_1, \dots, a_n)^\top$.
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Theorem (Eigenvalues of a Rank-1 Matrix)}]
+Let $\mathbf{K} = \mathbf{u}\mathbf{v}^\top \in \mathbb{R}^{n \times n}$ be a rank-1 matrix formed by two non-zero vectors $\mathbf{u}, \mathbf{v} \in \mathbb{R}^n$. Then $\mathbf{K}$ has at most one non-zero eigenvalue (with the remaining $n - 1$ eigenvalues all equal to $0$), and this unique non-zero eigenvalue is given by the trace (equivalently, the inner product):
+\begin{equation*}
+    \lambda_1 = \mathrm{tr}(\mathbf{K}) = \mathbf{v}^\top \mathbf{u} = \sum_{i=1}^{n} u_i v_i.
+\end{equation*}
+\end{tcolorbox}
+
+Based on the theorem above, the unique non-zero eigenvalue of the next-generation matrix $\mathbf{K}$ is given by the inner product of the vectors $\mathbf{u}$ and $\mathbf{v}$, 
+which corresponds to the trace of $\mathbf{K}$.
+\begin{equation}
+    R_0 = \rho(\mathbf{K}) = \mathrm{tr}(\mathbf{K}) = \frac{1}{\gamma} \sum_{i=1}^{n} N_i a_i^2.
+\end{equation}
+
+
+\noindent\textbf{Remark (Connection to Variance-Amplified $R_0$).} Letting $N$ denote the total population size and $P_i = N_i / N$ the proportion of individuals in group $i$, suppose that $a_i$ is proportional to the contact rate (or degree) $k_i$, such that $\beta_{ij} = \frac{\beta k_i k_j}{N \langle k \rangle}$. Substituting this into the expression above gives:
+\begin{equation}
+    R_0 = \frac{\beta}{\gamma} \sum_{i=1}^{n} P_i \frac{k_i^2}{\langle k \rangle} = \beta \tau \frac{\langle k^2 \rangle}{\langle k \rangle},
+\end{equation}
+where $\tau = 1/\gamma$ is the mean infectious period. This matches exactly the classic result demonstrating how heterogeneity (variance) in contact rates amplifies $R_0$.
+
+
+
+
+\subsubsection{Estimating the Elements of the WAIFW Matrix}
+There are two primary empirical approaches to estimating the entries $\beta_{ij}$:
+
+\begin{enumerate}
+    \item \textbf{Serological Data (Force-of-Infection Estimation):}
+    In an endemic equilibrium, age-stratified serological surveys measure the proportion of individuals who remain susceptible at age $a$, yielding an estimate of the age-specific force of infection $\lambda_i$ for each age group $i = 1, \dots, n$. Combined with demographic data and the mean infectious period $1/\gamma$, the equilibrium prevalence of infectious individuals $I_j^*$ can be approximated as:
+    \begin{equation}
+        I_j^* \approx \frac{\lambda_j S_j^*}{\gamma}.
+    \end{equation}
+    Substituting $I_j^*$ into the force-of-infection equation yields a linear system relating the observed $\lambda_i$ to the unknown transmission parameters $\beta_{ij}$:
+    \begin{equation}
+        \lambda_i = \sum_{j=1}^{n} \beta_{ij} I_j^* \qquad (i = 1, \dots, n).
+    \end{equation}
+
+    \item \textbf{Empirical Contact Surveys (Social Contact Hypothesis):}
+    Using diary-based contact surveys (e.g., the POLYMOD study), researchers directly measure the average daily number of contacts $c_{ij}$ reported by an individual in age group $i$ with individuals in age group $j$, forming a contact matrix $\mathbf{C} = [c_{ij}]$. Under the \emph{social contact hypothesis} (Wallinga et al., 2006), the transmission matrix is assumed to be proportional to the contact matrix:
+    \begin{equation}
+        \beta_{ij} = q \, c_{ij},
+    \end{equation}
+    where $q$ is a single proportionality constant representing the age-independent transmission probability per contact. Once $\mathbf{C}$ is measured from survey data, $q$ is calibrated so that the model's basic reproduction number $R_0$ (the spectral radius of $\mathbf{K}$) or serological profile matches observed epidemic data.
+\end{enumerate}
+
+\subsubsection{The Identifiability Problem and Common Structural Assumptions}
+When estimating $\mathbf{B}$ solely from serological data, the system faces a fundamental \textbf{identifiability problem}: there are $n$ equations (one observed $\lambda_i$ per age group), yet there are $n^2$ unknown elements $\beta_{ij}$ in the WAIFW matrix. For example, with $n = 5$ age groups, only $5$ values of $\lambda_i$ are available to estimate $25$ parameters.
+To obtain a unique solution, 
+the number of free parameters in $\mathbf{B}$ must be reduced from $n^2$ to at most $n$ by imposing structural assumptions (Anderson \& May, 1991):
+
+\begin{itemize}
+    \item \textbf{Symmetry (Reciprocity):}
+    Because total contacts between age groups $i$ and $j$ must balance at the population level ($\beta_{ij} N_i = \beta_{ji} N_j$), symmetric matrix structures reduce the number of free parameters from $n^2$ to $n(n+1)/2$.
+
+    \item \textbf{Proportionate Mixing:}
+    Assumes that mixing between any two age groups is proportional to their respective overall activity levels:
+    \begin{equation*}
+        \beta_{ij} = a_i a_j.
+    \end{equation*}
+    This separable structure requires only $n$ parameters ($a_1, \dots, a_n$) and assumes no preferential interaction among peers.
+
+    \item \textbf{Assortative (Preferential) Mixing:}
+    Assumes that individuals interact primarily within their own age group (diagonal entries) and share a uniform baseline transmission rate with other age groups (off-diagonal entries):
+    \begin{equation*}
+        \mathbf{B}_{\text{assortative}} =
+        \begin{pmatrix}
+            \beta_1 & \beta_0 & \cdots & \beta_0 \\
+            \beta_0 & \beta_2 & \cdots & \beta_0 \\
+            \vdots  & \vdots  & \ddots & \vdots  \\
+            \beta_0 & \beta_0 & \cdots & \beta_n
+        \end{pmatrix}.
+    \end{equation*}
+    (Usually constrained further so that the total number of free parameters equals $n$.)
+
+    \item \textbf{Constrained Block Structures (Classical WAIFW Configurations):}
+    Epidemiologists often impose $n$ distinct parameter values ($\beta_1, \dots, \beta_n$) arranged into symmetric blocks reflecting realistic social contexts (e.g., high within-school mixing among children, household mixing, and lower uniform mixing among adults). For example, a 4-group configuration might take the form:
+    \begin{equation*}
+        \mathbf{B} =
+        \begin{pmatrix}
+            \beta_1 & \beta_4 & \beta_4 & \beta_4 \\
+            \beta_4 & \beta_2 & \beta_4 & \beta_4 \\
+            \beta_4 & \beta_4 & \beta_3 & \beta_4 \\
+            \beta_4 & \beta_4 & \beta_4 & \beta_4
+        \end{pmatrix}.
+    \end{equation*}
+    In this form, the system $\boldsymbol{\lambda} = \mathbf{B} \mathbf{I}^*$ becomes exactly determined ($n$ equations in $n$ unknowns) and can be solved directly.
+\end{itemize}
+
+
+

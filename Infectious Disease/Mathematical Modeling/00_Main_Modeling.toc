@@ -7,34 +7,38 @@
 \contentsline {subsubsection}{\numberline {1.3.1}Allee--Logistic Nonlinear Model and Equilibrium Sizes}{8}{subsubsection.1.3.1}%
 \contentsline {subsubsection}{\numberline {1.3.2}Example: Single Environmental Variable (Weighted Population Size)}{8}{subsubsection.1.3.2}%
 \contentsline {section}{\numberline {2}Mathematical Modeling of Infectious Disease Models}{10}{section.2}%
-\contentsline {section}{\numberline {3}Data analysis of investigation data}{11}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Infection History}{11}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Incubation Period}{11}{subsection.3.2}%
-\contentsline {subsubsection}{\numberline {3.2.1}Data Requirements and Alternative Sources}{11}{subsubsection.3.2.1}%
-\contentsline {subsubsection}{\numberline {3.2.2}Statistical Methods and Parametric Distributions}{12}{subsubsection.3.2.2}%
-\contentsline {paragraph}{Addressing Bias and Truncation.}{12}{paragraph*.3}%
-\contentsline {subsection}{\numberline {3.3}Generation Interval}{12}{subsection.3.3}%
-\contentsline {subsection}{\numberline {3.4}Transmissibility and Severity}{12}{subsection.3.4}%
-\contentsline {subsubsection}{\numberline {3.4.1}Statistical Estimation of the Basic Reproduction Number ($R_0$)}{13}{subsubsection.3.4.1}%
-\contentsline {subsubsection}{\numberline {3.4.2}Indicators of Severity}{14}{subsubsection.3.4.2}%
-\contentsline {subsection}{\numberline {3.5}Contact Rate}{14}{subsection.3.5}%
-\contentsline {subsubsection}{\numberline {3.5.1}Effect of Contact-Rate Variance on $R_0$}{14}{subsubsection.3.5.1}%
-\contentsline {subsubsection}{\numberline {3.5.2}Probability Distributions for Contact Rates}{15}{subsubsection.3.5.2}%
-\contentsline {subsubsection}{\numberline {3.5.3}Matrix-Based Formulations of Stratified Contact Rates}{16}{subsubsection.3.5.3}%
-\contentsline {subsubsection}{\numberline {3.5.4}Network-Based Perspectives on Contact Rates}{16}{subsubsection.3.5.4}%
-\contentsline {section}{\numberline {4}Data analysis in the pre-epidemic period}{18}{section.4}%
-\contentsline {subsection}{\numberline {4.1}The Extinction Probability in a Branching Process}{18}{subsection.4.1}%
-\contentsline {subsubsection}{\numberline {4.1.1}Poisson Offspring Distribution (Homogeneous Transmission)}{19}{subsubsection.4.1.1}%
-\contentsline {subsubsection}{\numberline {4.1.2}Negative Binomial Offspring Distribution (Heterogeneous Transmission)}{19}{subsubsection.4.1.2}%
-\contentsline {subsubsection}{\numberline {4.1.3}Geometric Offspring Distribution (Special Case $k = 1$)}{20}{subsubsection.4.1.3}%
-\contentsline {section}{\numberline {5}Data analysis in the early-epidemic period}{22}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Defining Epidemiological Baselines and Early Outbreak Detection}{22}{subsection.5.1}%
-\contentsline {subsubsection}{\numberline {5.1.1}Alternative Statistical Approaches for Baseline Estimation}{22}{subsubsection.5.1.1}%
-\contentsline {subsubsection}{\numberline {5.1.2}The CDC Approach for Influenza Baseline Definition}{22}{subsubsection.5.1.2}%
-\contentsline {subsubsection}{\numberline {5.1.3}Key Methodological Limitations and Challenges}{23}{subsubsection.5.1.3}%
-\contentsline {section}{\numberline {6}Data analysis in the epidemic period}{24}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Effective Reproduction Number}{24}{subsection.6.1}%
-\contentsline {section}{\numberline {7}Data analysis in the late-epidemic period}{25}{section.7}%
-\contentsline {section}{\numberline {8}Evaluation of Vaccination Strategies}{26}{section.8}%
-\contentsline {subsection}{\numberline {8.1}Disentangling Vaccine Effects Using Secondary Attack Risk (SAR)}{26}{subsection.8.1}%
-\contentsline {section}{\numberline {9}Evaluation of Non-Pharmaceutical Interventions}{27}{section.9}%
+\contentsline {subsection}{\numberline {2.1}Next-Generation (WAIFW) Matrix and Basic Reproduction Number}{10}{subsection.2.1}%
+\contentsline {subsubsection}{\numberline {2.1.1}Derivation of theBasic Reproduction Number}{10}{subsubsection.2.1.1}%
+\contentsline {subsubsection}{\numberline {2.1.2}Estimating the Elements of the WAIFW Matrix}{13}{subsubsection.2.1.2}%
+\contentsline {subsubsection}{\numberline {2.1.3}The Identifiability Problem and Common Structural Assumptions}{13}{subsubsection.2.1.3}%
+\contentsline {section}{\numberline {3}Data analysis of investigation data}{15}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Infection History}{15}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Incubation Period}{15}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}Data Requirements and Alternative Sources}{15}{subsubsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.2}Statistical Methods and Parametric Distributions}{16}{subsubsection.3.2.2}%
+\contentsline {paragraph}{Addressing Bias and Truncation.}{16}{paragraph*.3}%
+\contentsline {subsection}{\numberline {3.3}Generation Interval}{16}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Transmissibility and Severity}{16}{subsection.3.4}%
+\contentsline {subsubsection}{\numberline {3.4.1}Statistical Estimation of the Basic Reproduction Number ($R_0$)}{17}{subsubsection.3.4.1}%
+\contentsline {subsubsection}{\numberline {3.4.2}Indicators of Severity}{18}{subsubsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.5}Contact Rate}{18}{subsection.3.5}%
+\contentsline {subsubsection}{\numberline {3.5.1}Effect of Contact-Rate Variance on $R_0$}{18}{subsubsection.3.5.1}%
+\contentsline {subsubsection}{\numberline {3.5.2}Probability Distributions for Contact Rates}{19}{subsubsection.3.5.2}%
+\contentsline {subsubsection}{\numberline {3.5.3}Matrix-Based Formulations of Stratified Contact Rates}{20}{subsubsection.3.5.3}%
+\contentsline {subsubsection}{\numberline {3.5.4}Network-Based Perspectives on Contact Rates}{20}{subsubsection.3.5.4}%
+\contentsline {section}{\numberline {4}Data analysis in the pre-epidemic period}{22}{section.4}%
+\contentsline {subsection}{\numberline {4.1}The Extinction Probability in a Branching Process}{22}{subsection.4.1}%
+\contentsline {subsubsection}{\numberline {4.1.1}Poisson Offspring Distribution (Homogeneous Transmission)}{23}{subsubsection.4.1.1}%
+\contentsline {subsubsection}{\numberline {4.1.2}Negative Binomial Offspring Distribution (Heterogeneous Transmission)}{23}{subsubsection.4.1.2}%
+\contentsline {subsubsection}{\numberline {4.1.3}Geometric Offspring Distribution (Special Case $k = 1$)}{24}{subsubsection.4.1.3}%
+\contentsline {section}{\numberline {5}Data analysis in the early-epidemic period}{26}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Defining Epidemiological Baselines and Early Outbreak Detection}{26}{subsection.5.1}%
+\contentsline {subsubsection}{\numberline {5.1.1}Alternative Statistical Approaches for Baseline Estimation}{26}{subsubsection.5.1.1}%
+\contentsline {subsubsection}{\numberline {5.1.2}The CDC Approach for Influenza Baseline Definition}{26}{subsubsection.5.1.2}%
+\contentsline {subsubsection}{\numberline {5.1.3}Key Methodological Limitations and Challenges}{27}{subsubsection.5.1.3}%
+\contentsline {section}{\numberline {6}Data analysis in the epidemic period}{28}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Effective Reproduction Number}{28}{subsection.6.1}%
+\contentsline {section}{\numberline {7}Data analysis in the late-epidemic period}{29}{section.7}%
+\contentsline {section}{\numberline {8}Evaluation of Vaccination Strategies}{30}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Disentangling Vaccine Effects Using Secondary Attack Risk (SAR)}{30}{subsection.8.1}%
+\contentsline {section}{\numberline {9}Evaluation of Non-Pharmaceutical Interventions}{31}{section.9}%

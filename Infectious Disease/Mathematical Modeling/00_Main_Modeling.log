@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  24 DEC 2026 16:40
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  24 DEC 2026 20:55
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -821,13 +821,24 @@ LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 125.
 )
 
-[9]
+[9] (./02_Next_Generation_Matrix.tex
 
-[10] (./03_1_Infection_History.tex) (./03_2_Incubation_time.tex
+[10]
 
-[11]) (./03_3_generation_interval.tex) (./03_4_Infectivity_Severity.tex
+[11]
 
 [12]
+LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
+(Font)              No change on input line 175.
+
+
+[13])
+
+[14] (./03_1_Infection_History.tex) (./03_2_Incubation_time.tex
+
+[15]) (./03_3_generation_interval.tex) (./03_4_Infectivity_Severity.tex
+
+[16]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 21.
@@ -844,7 +855,7 @@ LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 39.
 
 
-[13]) (./03_5_Contact_rate.tex
+[17]) (./03_5_Contact_rate.tex
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 5.
 
@@ -862,9 +873,9 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 
 
 
-[14]
+[18]
 
-[15]
+[19]
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 59.
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
@@ -873,39 +884,39 @@ LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 85.
 
 
-[16]
+[20]
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 86.
 )
 
-[17] (./04_1_Branching_Model.tex
+[21] (./04_1_Branching_Model.tex
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 32.
 
 
-[18]
+[22]
 
-[19]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 127.
-
+[23]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 127.
 
 
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 127.
 
-[20])
 
-[21] (./05_1_Outbreak_Detection.tex
+
+[24])
+
+[25] (./05_1_Outbreak_Detection.tex
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 22.
 
 
-[22])
+[26])
 
-[23] (./06_1_Rt.tex
+[27] (./06_1_Rt.tex
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 34.
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
@@ -918,28 +929,28 @@ LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 35.
 )
 
-[24]
+[28]
 
-[25] (./08_1_basic.tex)
+[29] (./08_1_basic.tex)
 
-[26]
+[30]
 
-[27] (./00_Main_Modeling.aux)
+[31] (./00_Main_Modeling.aux)
  ***********
 pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-06-09>
  ***********
 Package rerunfilecheck Info: File `00_Main_Modeling.out' has not changed.
-(rerunfilecheck)             Checksum: 4D506A406D8644439D631AD200F8D330;10449.
+(rerunfilecheck)             Checksum: 288B8455354A3F0EE227C9655E95406A;11813.
  ) 
 Here is how much of TeX's memory you used:
- 25467 strings out of 468532
- 486849 string characters out of 5452771
- 971912 words of memory out of 5000000
- 53591 multiletter control sequences out of 15000+600000
+ 25480 strings out of 468532
+ 487179 string characters out of 5452771
+ 973295 words of memory out of 5000000
+ 53601 multiletter control sequences out of 15000+600000
  703216 words of font info for 117 fonts, out of 8000000 for 9000
  929 hyphenation exceptions out of 8191
  99i,17n,105p,874b,609s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 00_Main_Modeling.dvi (29 pages, 175644 bytes).
+Output written on 00_Main_Modeling.dvi (33 pages, 207668 bytes).
