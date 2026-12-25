@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  24 DEC 2026 21:37
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  25 DEC 2026 13:17
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -918,7 +918,31 @@ LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 
 [27])
 
-[28] (./06_1_Rt.tex
+[28] (./05_2_Estimation_R0.tex
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <12> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 1.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `subscript' on input line 1.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 1.
+
+
+
+[29])
+
+[30] (./06_1_Rt.tex
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 34.
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
@@ -931,28 +955,28 @@ LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 35.
 )
 
-[29]
-
-[30] (./08_1_basic.tex)
-
 [31]
 
-[32] (./00_Main_Modeling.aux)
+[32] (./08_1_basic.tex)
+
+[33]
+
+[34] (./00_Main_Modeling.aux)
  ***********
 pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-06-09>
  ***********
 Package rerunfilecheck Info: File `00_Main_Modeling.out' has not changed.
-(rerunfilecheck)             Checksum: 73E4FC3AF71BB964F39FECA1FC7D211C;12124.
+(rerunfilecheck)             Checksum: 866996F0F1E3AA1A81E371640B37B202;12813.
  ) 
 Here is how much of TeX's memory you used:
- 25482 strings out of 468532
- 487214 string characters out of 5452771
- 973608 words of memory out of 5000000
- 53603 multiletter control sequences out of 15000+600000
- 703216 words of font info for 117 fonts, out of 8000000 for 9000
+ 25518 strings out of 468532
+ 487803 string characters out of 5452771
+ 974311 words of memory out of 5000000
+ 53636 multiletter control sequences out of 15000+600000
+ 712051 words of font info for 140 fonts, out of 8000000 for 9000
  929 hyphenation exceptions out of 8191
  99i,17n,105p,874b,609s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 00_Main_Modeling.dvi (34 pages, 215676 bytes).
+Output written on 00_Main_Modeling.dvi (36 pages, 228576 bytes).

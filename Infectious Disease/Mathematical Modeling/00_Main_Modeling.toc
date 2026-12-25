@@ -37,9 +37,12 @@
 \contentsline {subsubsection}{\numberline {5.1.1}Alternative Statistical Approaches for Baseline Estimation}{27}{subsubsection.5.1.1}%
 \contentsline {subsubsection}{\numberline {5.1.2}The CDC Approach for Influenza Baseline Definition}{27}{subsubsection.5.1.2}%
 \contentsline {subsubsection}{\numberline {5.1.3}Key Methodological Limitations and Challenges}{28}{subsubsection.5.1.3}%
-\contentsline {section}{\numberline {6}Data analysis in the epidemic period}{29}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Effective Reproduction Number}{29}{subsection.6.1}%
-\contentsline {section}{\numberline {7}Data analysis in the late-epidemic period}{30}{section.7}%
-\contentsline {section}{\numberline {8}Evaluation of Vaccination Strategies}{31}{section.8}%
-\contentsline {subsection}{\numberline {8.1}Disentangling Vaccine Effects Using Secondary Attack Risk (SAR)}{31}{subsection.8.1}%
-\contentsline {section}{\numberline {9}Evaluation of Non-Pharmaceutical Interventions}{32}{section.9}%
+\contentsline {subsection}{\numberline {5.2}Estimation of $R_0$}{29}{subsection.5.2}%
+\contentsline {subsubsection}{\numberline {5.2.1}Upper Bound: Constant (Deterministic) Generation Time}{29}{subsubsection.5.2.1}%
+\contentsline {subsubsection}{\numberline {5.2.2}Exponential Distribution}{29}{subsubsection.5.2.2}%
+\contentsline {section}{\numberline {6}Data analysis in the epidemic period}{31}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Effective Reproduction Number}{31}{subsection.6.1}%
+\contentsline {section}{\numberline {7}Data analysis in the late-epidemic period}{32}{section.7}%
+\contentsline {section}{\numberline {8}Evaluation of Vaccination Strategies}{33}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Disentangling Vaccine Effects Using Secondary Attack Risk (SAR)}{33}{subsection.8.1}%
+\contentsline {section}{\numberline {9}Evaluation of Non-Pharmaceutical Interventions}{34}{section.9}%

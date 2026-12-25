@@ -1,0 +1,72 @@
+\subsection{Estimation of $R_0$}
+In infectious disease epidemiology, 
+the incidence of new infections $i(t)$ at time $t$ can be modeled using the linearized Lotka--McKendrick renewal equation during the early phase of an epidemic (when the susceptible fraction is approximately $1$):
+\begin{equation}
+    i(t) = R_0 \int_{0}^{\infty} i(t - \tau) g(\tau) \, d\tau,
+\end{equation}
+where $g(\tau)$ is the probability density function of the generation time, 
+satisfying $\int_{0}^{\infty} g(\tau)\,d\tau = 1$.
+%------------------------------------------------------
+During the initial epidemic phase, incidence grows exponentially at an intrinsic growth rate $r > 0$:
+$i(t) = i_0 e^{rt}$. 
+Substituting this ansatz into the renewal equation yields:
+\begin{equation*}
+    \begin{aligned}
+    i_0 e^{rt} &= R_0 \int_{0}^{\infty} i_0 e^{r(t - \tau)} g(\tau) \, d\tau.\\
+    1 &= R_0 \int_{0}^{\infty} e^{-r\tau} g(\tau) \, d\tau.
+    \end{aligned}
+\end{equation*}
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Relationship between $R_0$ and the Intrinsic Growth Rate $r$}]
+Recall that the Moment Generating Function (MGF) of a random variable $T \sim g(\tau)$ is defined as
+\begin{equation*}
+    M_g(s) = \mathbb{E}\left[e^{sT}\right] = \int_{0}^{\infty} e^{s\tau} g(\tau) \, d\tau.
+\end{equation*}
+Evaluating the MGF at $s = -r$ directly links $R_0$ to the growth rate $r$ and the generation time distribution:
+\begin{equation*}
+    R_0 = \frac{1}{M_g(-r)} = \frac{1}{\mathbb{E}\left[e^{-rT}\right]}.
+\end{equation*}
+\end{tcolorbox}
+\noindent \textbf{Note:}
+The intrinsic growth rate $r$ used in these formulas is either derived from compartmental model assumptions (e.g., SIR/SEIR models) or estimated directly by fitting an exponential model to early epidemic data.
+
+
+\subsubsection{Upper Bound: Constant (Deterministic) Generation Time}
+Let $\mu = \mathbb{E}[T]$ denote the mean generation time. Since the function $\phi(x) = e^{-rx}$ is strictly convex for $r > 0$, Jensen's inequality gives:
+\begin{equation*}
+    M_g(-r) = \mathbb{E}\left[e^{-rT}\right] \ge e^{-r\mathbb{E}[T]} = e^{-r\mu}.
+\end{equation*}
+Taking reciprocals reverses the inequality, yielding a universal upper bound on $R_0$ for any generation time distribution with fixed mean $\mu$:
+\begin{equation}
+    R_0 = \frac{1}{M_g(-r)} \le e^{r\mu}.
+\end{equation}
+Equality holds if and only if the generation time is constant (deterministic), i.e., $g(\tau) = \delta(\tau - \mu)$.
+
+\subsubsection{Exponential Distribution}
+Suppose the generation time follows a Gamma distribution with shape parameter $k > 0$ and scale parameter $\theta = \mu/k$. 
+Its MGF evaluated at $-r$ is:
+\begin{equation*}
+    M_g(-r) = \left(1 + \frac{r\mu}{k}\right)^{-k},
+\end{equation*}
+which gives the well-known relationship:
+\begin{equation}
+    R_0(k) = \left(1 + \frac{r\mu}{k}\right)^{k}.
+\end{equation}
+Note that $R_0(k)$ is strictly increasing with respect to $k$:
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Relationship between $R_0$ and the Intrinsic Growth Rate $r$}]
+\begin{itemize}
+    \item \textbf{Deterministic limit ($k \to \infty$, $\mathrm{CV} = 0$):}
+    \[
+        \lim_{k \to \infty} \left(1 + \frac{r\mu}{k}\right)^{k} = e^{r\mu} \quad \text{(Upper bound)}.
+    \]
+    \item \textbf{Exponential distribution ($k = 1$, $\mathrm{CV} = 1$):}
+    \[
+        R_0(1) = 1 + r\mu.
+    \]
+\end{itemize}
+\end{tcolorbox}
+\noindent \textbf{Note:}
+The value $1 + r\mu$ is \textbf{\uline{not}} a universal lower bound across all probability distributions. 
+Rather, it is the lower bound within the class of Gamma distributions with $k \ge 1$ (i.e., coefficient of variation $\mathrm{CV} = 1/\sqrt{k} \le 1$). 
+For more overdispersed distributions where $\mathrm{CV} > 1$ (such as Gamma distributions with $0 < k < 1$), $R_0$ can fall strictly below $1 + r\mu$, approaching $1$ as $k \to 0^{+}$.
