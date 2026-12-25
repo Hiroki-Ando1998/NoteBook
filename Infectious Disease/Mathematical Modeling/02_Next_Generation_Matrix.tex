@@ -19,7 +19,7 @@ Under this formulation, the age-specific force of infection $\lambda_i(t)$ exper
 \end{equation}
 Note that $\mathbf{B}$ is directly related to the next-generation matrix $\mathbf{K}$; for a constant recovery rate $\gamma$ and population sizes $N_i$, $K_{ij} = \beta_{ij} N_i / \gamma$.
 
-\subsubsection{Derivation of theBasic Reproduction Number}
+\subsubsection{Derivation of the Basic Reproduction Number}
 The basic reproduction number $R_0$ is defined as the spectral radius (i.e., the dominant eigenvalue) of the next-generation matrix $\mathbf{K}$, 
 written as $R_0 = \rho(\mathbf{K})$. 
 For a general $n \times n$ WAIFW matrix $\mathbf{B}$, 
@@ -153,6 +153,87 @@ which corresponds to the trace of $\mathbf{K}$.
     R_0 = \frac{\beta}{\gamma} \sum_{i=1}^{n} P_i \frac{k_i^2}{\langle k \rangle} = \beta \tau \frac{\langle k^2 \rangle}{\langle k \rangle},
 \end{equation}
 where $\tau = 1/\gamma$ is the mean infectious period. This matches exactly the classic result demonstrating how heterogeneity (variance) in contact rates amplifies $R_0$.
+
+
+\subsubsection{Next generation matrix in compartment models}
+When constructing the next-generation matrix, 
+we extract all infected compartments---that is, 
+every state representing individuals \uline{who carry the pathogen ($I$) or 
+could potentially transmit the infection to others in the future ($E$)}.
+%---------------------------------
+If we were to extract only the currently infectious state ($I$) and 
+omit the latent or exposed state ($E$), 
+we would ignore the crucial waiting period before the next generation of infections occurs. 
+For instance, individuals in the exposed compartment ($E$) do not actively transmit the pathogen right now, 
+but left alone, they will progress to the infectious compartment ($I$) and eventually generate secondary cases.
+Conversely, states from which an individual can never transmit the infection again---such as fully recovered ($R$), deceased ($D$), or 
+strictly isolated individuals with zero contact---do not contribute to 
+the subsequent chain of transmission and therefore need not be extracted.
+
+\subsubsection*{Example: SEIR}
+Consider an SEIR model with birth/natural mortality rate $\mu$, 
+progression rate from latency to infectiousness $\sigma$, and recovery rate $\gamma$:
+\begin{align*}
+    \frac{dE}{dt} &= \underbrace{\beta S I}_{\text{new infections}} - (\sigma + \mu)E, \\
+    \frac{dI}{dt} &= \sigma E - (\gamma + \mu)I.
+\end{align*}
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Next-Generation Matrix of SEIR model}]
+\begin{equation*}
+    \begin{pmatrix}
+        \dfrac{dE}{dt} \\[10pt]
+        \dfrac{dI}{dt}
+    \end{pmatrix}
+    = (\mathbf{F} - \mathbf{V})
+    \begin{pmatrix}
+        E \\
+        I
+    \end{pmatrix}
+    = \left[
+    \begin{pmatrix}
+        0 & \beta N \\
+        0 & 0
+    \end{pmatrix}
+    -
+    \begin{pmatrix}
+        \sigma + \mu & 0 \\
+        -\sigma & \gamma + \mu
+    \end{pmatrix}
+    \right]
+    \begin{pmatrix}
+        E \\
+        I
+    \end{pmatrix}.
+\end{equation*}
+Where $F$ represents the new infection matrix and $V$ represents the transition matrix.
+\end{tcolorbox}
+%---------------------------
+\noindent We first compute the inverse of the $2 \times 2$ matrix $\mathbf{V}$:
+\begin{equation*}
+    \mathbf{V}^{-1} =
+    \begin{pmatrix}
+        \dfrac{1}{\sigma + \mu} & 0 \\[10pt]
+        \dfrac{\sigma}{(\sigma + \mu)(\gamma + \mu)} & \dfrac{1}{\gamma + \mu}
+    \end{pmatrix}.
+\end{equation*}
+%---------------------------
+Left-multiplying $\mathbf{V}^{-1}$ by $\mathbf{F}$ gives the next-generation matrix $\mathbf{K}$:
+\begin{equation*}
+    \mathbf{K} = \mathbf{F}\mathbf{V}^{-1} =
+    \begin{pmatrix}
+        \beta N \cdot \dfrac{\sigma}{(\sigma + \mu)(\gamma + \mu)} & \beta N \cdot \dfrac{1}{\gamma + \mu} \\[10pt]
+        0 & 0
+    \end{pmatrix}.
+\end{equation*}
+%-------------------
+Because the entire second row is zero, the eigenvalues of $\mathbf{K}$ can be read directly from its diagonal entries. Thus, the basic reproduction number is given by the spectral radius $\rho(\mathbf{K})$:
+\begin{equation*}
+    R_0 = \rho(\mathbf{K}) =
+    \underbrace{\frac{\sigma}{\sigma + \mu}}_{\substack{\text{probability of surviving } E \\ \text{to progress to } I}}
+    \cdot
+    \underbrace{\frac{\beta N}{\gamma + \mu}}_{\substack{\text{secondary infections produced} \\ \text{during the infectious period } I}}.
+\end{equation*}
+
 
 
 
