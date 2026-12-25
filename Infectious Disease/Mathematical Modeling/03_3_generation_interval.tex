@@ -1,1 +1,104 @@
-\subsection{Generation Interval}
+\subsection{Generation Interval and Serial Interval}
+Generation interval refers to the time between infection of a primary case and infection of a secondary case.
+Since it is rarely observable directly,
+epidemiologists commonly measure the serial interval $S$, which is the time between symptom onset of the primary case and symptom onset of the secondary case.
+
+Let $t_1$ and $t_2$ denote the times of infection of a primary case (infector) and a secondary case (infectee), respectively, and 
+let $s_1$ and $s_2$ denote their respective times of symptom onset. Define the incubation periods of the primary and secondary cases as:
+\begin{equation*}
+    I_1 = s_1 - t_1, \qquad I_2 = s_2 - t_2.
+\end{equation*}
+By definition, the generation interval is $G = t_2 - t_1$, and the serial interval is $S = s_2 - s_1$. Expressing $S$ in terms of $G$, $I_1$, and $I_2$ yields:
+\begin{equation*}
+    S = (t_2 + I_2) - (t_1 + I_1) = G + (I_2 - I_1).
+\end{equation*}
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Relationship between Serial and Generation Intervals}]
+Taking the expectation of both sides gives the exact relationship between the mean serial interval and the mean generation interval:
+\begin{equation*}
+    \mathbb{E}[S] = (\mathbb{E}[G] + \mathbb{E}[I_2]) - \mathbb{E}[I_1].
+\end{equation*}
+Note that while the means are related strictly by linearity, the distributions and variances of $S$ and $G$ can differ substantially 
+(for instance, $S$ can even take negative values when pre-symptomatic transmission occurs and $I_1 > G + I_2$, whereas $G > 0$ always).
+
+The variance of the serial interval is generally larger than that of the generation interval when $I_1$ and $I_2$ are independent of $G$:
+\begin{equation*}
+    \mathrm{Var}(S) = \mathrm{Var}(G) + \mathrm{Var}(I_1) + \mathrm{Var}(I_2) > \mathrm{Var}(G).
+\end{equation*}
+\end{tcolorbox}
+
+From the equation above, the mean serial interval equals the mean generation interval if and only if the expected incubation periods of the primary and secondary cases are identical:
+\begin{equation*}
+    \mathbb{E}[S] = \mathbb{E}[G] \iff \mathbb{E}[I_1] = \mathbb{E}[I_2].
+\end{equation*}
+However, assuming $\mathbb{E}[I_1] = \mathbb{E}[I_2]$ holds only under restrictive conditions:
+\begin{enumerate}
+    \item \textbf{Intrinsic (State-Independent) Incubation Period:} The incubation period must be a purely biological, intrinsic property of the host--pathogen interaction, independent of the external epidemic dynamics (e.g., it must not vary with the infectious dose, route of transmission, or phase of the epidemic).
+    \item \textbf{Independence Between Infectiousness and Symptom Onset Timing:} Even if $I_1$ and $I_2$ are drawn from the same population distribution, the selection of primary cases into transmission pairs can introduce bias if individuals with shorter or longer incubation periods differ in their infectiousness or contact behavior (e.g., if symptomatic isolation cuts off transmission for some hosts earlier than others).
+    \item \textbf{Absence of Sampling or Censoring Biases (Epidemic Phase Effects):} During a growing or declining epidemic, cross-sectional observation of symptom-onset pairs can induce differences between the realized distributions of $I_1$ and $I_2$ due to right-censoring (recent infections have not yet developed symptoms) and backward/forward selection biases.
+\end{enumerate}
+
+
+\subsubsection{Backward Generation Interval}
+Backward Generation Interval (Period Generation Interval) refers to
+the time interval looking backward from the time of infection $t$ of a secondary case to the time of infection $t - \tau$ of the primary case who transmitted the infection to them. 
+\begin{align*}
+    g_b(t, \tau)
+    &= \frac{A(t, \tau) \, j(t - \tau)}{\displaystyle \int_0^\infty A(t, u) \, j(t - u) \, du}
+    = \frac{A(t, \tau) \, j(t - \tau)}{j(t)} \\[1.2ex]
+    &= \frac{\text{Number of secondary infections at time } t \text{ caused by those infected at time } t - \tau}{\text{Total number of new infections at time } t}. \nonumber
+\end{align*}
+Where $j(t - \tau)$ denotes the number of primary cases infected $\tau$ time units prior to time $t$ (i.e., those with infection age $\tau$ at time $t$) and
+$A(t, \tau)$ denotes the secondary infection hazard (the number of secondary infections generated per unit time) at time $t$ per primary case of infection age $\tau$.
+
+\subsubsection{Forward Generation Interval}
+Forward Generation Interval (Cohort Generation Interval) refers to
+the time interval looking forward from the time of infection $t$ of a primary case to the time of infection $t + \tau$ of a secondary case to whom they transmit the infection.
+\begin{align*}
+    g_f(t, \tau)
+    &= \frac{A(t + \tau, \tau) \, j(t)}{\displaystyle \int_0^\infty A(t + u, u) \, j(t) \, du}
+    = \frac{A(t + \tau, \tau)}{R_c(t)} \\[1.2ex]
+    &= \frac{\text{Number of secondary infections at time } t + \tau \text{ caused by those infected at time } t}{\text{Total number of secondary infections eventually caused by those infected at time } t}. \nonumber
+\end{align*}
+Where $R_c(t) = \int_0^\infty A(t + u, u) \, du$ denotes the cohort reproduction number 
+(the expected total number of secondary cases eventually generated by a single primary case infected at time $t$).
+
+
+\subsubsection{Relationship between Backward and Forward Generation Interval}
+The relationship between the backward and forward generation intervals in the general non-stationary, time-varying case 
+is derived from the definition of the secondary infection hazard and the cohort reproduction number.
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Relationship between Backward and Forward Generation Intervals}]
+\begin{equation*}
+    \begin{aligned}
+        g_b(t, \tau)
+        &= \frac{j(t - \tau) \, R_c(t - \tau) \, g_f(t - \tau, \tau)}{\displaystyle \int_0^\infty j(t - u) \, R_c(t - u) \, g_f(t - u, u) \, du} \\[1.2ex]
+        &= \frac{j(t - \tau) \, R_c(t - \tau)}{j(t)} \, g_f(t - \tau, \tau)
+    \end{aligned}
+\end{equation*}
+The backward generation interval distribution $g_b(t, \tau)$ is obtained 
+by weighting the forward distribution $g_f(t - \tau, \tau)$ 
+by both the past incidence $j(t - \tau)$ and the corresponding cohort reproduction number $R_c(t - \tau)$ relative to the current incidence $j(t)$.
+\end{tcolorbox}
+
+Assume $j(t) = j_0 e^{rt}$, a constant reproduction number $R_c(t - \tau) = R$, and a time-invariant forward generation interval distribution $g_f(t - \tau, \tau) = g_f(\tau)$. Since
+\begin{equation}
+    g_b(\tau) = R \, e^{-r\tau} g_f(\tau).
+\end{equation}
+%---------------------------
+This formula shows that the backward generation interval is influenced by the epidemic trajectory,
+even for the same infectious disease (i.e., with the same fixed forward generation interval distribution $g_f(\tau)$), 
+%---------------------------
+For simplicity, assume that $R_c$ is also constant and focus solely on changes in the incidence $j(t)$. 
+
+\begin{enumerate}
+    \item \textbf{Growth Phase} (early epidemic, $t$ in the upward phase):
+    Because there are far more new infections now than in the past, $j(t - \tau)$ becomes smaller for larger $\tau$ (further in the past). \\
+    $\Rightarrow$ More weight is placed on shorter $\tau$, so $g_b(t, \tau)$ is shorter than the forward distribution $g_f(\tau)$.
+
+    \item \textbf{Near the Peak / Steady State} ($t$ at the plateau):
+    The number of new infections is roughly constant across recent days, i.e., $j(t - \tau) \approx j(t)$. \\
+    $\Rightarrow$ The weighting becomes flat, so $g_b(t, \tau)$ closely matches the forward distribution $g_f(\tau)$.
+
+    \item \textbf{Declining Phase} (late epidemic, $t$ in the downward phase):
+    Because there were far more new infections in the past than now, $j(t - \tau)$ becomes larger for larger $\tau$ (further in the past). \\
+    $\Rightarrow$ More weight is placed on longer $\tau$, so $g_b(t, \tau)$ is longer than the forward distribution $g_f(\tau)$.
+\end{enumerate}
