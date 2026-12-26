@@ -1,7 +1,109 @@
 \subsection{Type-Specific Reproduction Number}
 
+Consider a general $2 \times 2$ next-generation matrix
+\begin{equation*}
+    \mathbf{K} =
+    \begin{pmatrix}
+        k_{11} & k_{12} \\
+        k_{21} & k_{22}
+    \end{pmatrix}.
+\end{equation*}
+To compute the type-reproduction number $T_1$ targeting type~1, we define the unit vector $\mathbf{e}$ and the corresponding projection matrix $\mathbf{P}$ as
+\begin{equation*}
+    \mathbf{e} =
+    \begin{pmatrix}
+        1 \\
+        0
+    \end{pmatrix},
+    \qquad
+    \mathbf{P} = \mathbf{e}\mathbf{e}^\top =
+    \begin{pmatrix}
+        1 & 0 \\
+        0 & 0
+    \end{pmatrix}.
+\end{equation*}
+The complementary projection matrix is therefore
+\begin{equation*}
+    \mathbf{I} - \mathbf{P} =
+    \begin{pmatrix}
+        1 & 0 \\
+        0 & 1
+    \end{pmatrix}
+    -
+    \begin{pmatrix}
+        1 & 0 \\
+        0 & 0
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+        0 & 0 \\
+        0 & 1
+    \end{pmatrix}.
+\end{equation*}
+Left-multiplying $\mathbf{K}$ by $\mathbf{I} - \mathbf{P}$ retains only the second row of $\mathbf{K}$ (representing transmission chains that do not pass through type~1):
+\begin{equation*}
+    (\mathbf{I} - \mathbf{P})\mathbf{K} =
+    \begin{pmatrix}
+        0 & 0 \\
+        0 & 1
+    \end{pmatrix}
+    \begin{pmatrix}
+        k_{11} & k_{12} \\
+        k_{21} & k_{22}
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+        0 & 0 \\
+        k_{21} & k_{22}
+    \end{pmatrix}.
+\end{equation*}
+Subtracting this matrix from the identity matrix $\mathbf{I}$ yields
+\begin{equation*}
+    \mathbf{I} - (\mathbf{I} - \mathbf{P})\mathbf{K} =
+    \begin{pmatrix}
+        1 & 0 \\
+        0 & 1
+    \end{pmatrix}
+    -
+    \begin{pmatrix}
+        0 & 0 \\
+        k_{21} & k_{22}
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+        1 & 0 \\
+        -k_{21} & 1 - k_{22}
+    \end{pmatrix}.
+\end{equation*}
+Assuming the applicability condition $\rho\bigl((\mathbf{I} - \mathbf{P})\mathbf{K}\bigr) = k_{22} < 1$ holds (so that $1 - k_{22} > 0$), the determinant is $\det\bigl(\mathbf{I} - (\mathbf{I} - \mathbf{P})\mathbf{K}\bigr) = 1 - k_{22}$, and the inverse is
+\begin{equation*}
+    \bigl(\mathbf{I} - (\mathbf{I} - \mathbf{P})\mathbf{K}\bigr)^{-1}
+    = \frac{1}{1 - k_{22}}
+    \begin{pmatrix}
+        1 - k_{22} & 0 \\
+        k_{21} & 1
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+        1 & 0 \\[6pt]
+        \dfrac{k_{21}}{1 - k_{22}} & \dfrac{1}{1 - k_{22}}
+    \end{pmatrix}.
+\end{equation*}
+Substituting this into the Roberts--Heesterbeek formula $T_1 = \mathbf{e}^\top \mathbf{K}\bigl(\mathbf{I} - (\mathbf{I} - \mathbf{P})\mathbf{K}\bigr)^{-1}\mathbf{e}$, we first evaluate the product $\mathbf{K}\bigl(\mathbf{I} - (\mathbf{I} - \mathbf{P})\mathbf{K}\bigr)^{-1}$:
+\begin{equation*}
+    \mathbf{K}\bigl(\mathbf{I} - (\mathbf{I} - \mathbf{P})\mathbf{K}\bigr)^{-1}
+    =
+    \begin{pmatrix}
+        k_{11} & k_{12} \\
+        k_{21} & k_{22}
+    \end{pmatrix}
+    \begin{pmatrix}
+        1 & 0 \\[6pt]
+        \dfrac{k_{21}}{1 - k_{22}} & \dfrac{1}{1 - k_{22}}
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+        k_{11} + \dfrac{k_{12}k_{21}}{1 - k_{22}} & \dfrac{k
 
 
-\subsection{Final size estimation incorporting heterogeneity in contact patterns and transmission rates}
-Final size by considering the heterogeneity in contact patterns and transmission rates across different age groups.
 
