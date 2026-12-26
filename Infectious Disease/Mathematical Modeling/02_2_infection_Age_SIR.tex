@@ -1,0 +1,140 @@
+\subsection{Compartmental Formulation with Infection Age}
+By incorporating infection age $\tau$ (the time elapsed since infection), 
+the SIR model generalizes to the Kermack--McKendrick age-structured partial differential equation (PDE) system. 
+This formulation allows both the transmission rate $\beta(\tau)$ and recovery rate $\gamma(\tau)$ to vary arbitrarily with the stage of infection:
+
+\begin{align*}
+\frac{dS(t)}{dt} &= -S(t) \int_0^\infty \beta(\tau)\, i(t, \tau)\, d\tau, \\
+\left(\frac{\partial}{\partial t} + \frac{\partial}{\partial \tau}\right) i(t, \tau) &= -\gamma(\tau)\, i(t, \tau), \qquad t > 0,\ \tau > 0, \\
+i(t, 0) &= S(t) \int_0^\infty \beta(\tau)\, i(t, \tau)\, d\tau, \qquad t > 0, \\
+\frac{dR(t)}{dt} &= \int_0^\infty \gamma(\tau)\, i(t, \tau)\, d\tau,
+\end{align*}
+
+\subsubsection{Linearized PDE System and Renewal Equation}
+Consider the following linearized PDE system for the infection-age-structured density $i(t, \tau)$:
+\begin{align*}
+\frac{\partial i}{\partial t} + \frac{\partial i}{\partial \tau} &= -\gamma(\tau)\, i(t, \tau), \qquad t > 0,\ \tau > 0, \\
+i(t, 0) &= S(t) \int_0^\infty \beta(\tau)\, i(t, \tau)\, d\tau, \qquad t > 0 \quad \text{(boundary condition)}, \\
+i(0, \tau) &= i_0(\tau), \qquad \tau \ge 0 \quad \text{(initial condition)}.
+\end{align*}
+This problem can be solved along the characteristic curves in the same way as for Lotka--McKendrick systems (see section 1).
+Consider a curve $(t(s), \tau(s))$ in the $(t, \tau)$-plane parameterized by $s$. 
+Differentiating $i(t(s), \tau(s))$ with respect to $s$ using the chain rule yields the identity
+\begin{equation}
+\frac{di}{ds} = \frac{dt}{ds} \frac{\partial i}{\partial t} + \frac{d\tau}{ds} \frac{\partial i}{\partial \tau}. \label{eq:chain}
+\end{equation}
+On the other hand, rearranging the original PDE gives
+\begin{equation}
+-\gamma(\tau)\, i = 1 \cdot \frac{\partial i}{\partial t} + 1 \cdot \frac{\partial i}{\partial \tau}. \label{eq:pde_rearranged}
+\end{equation}
+Comparing \eqref{eq:chain} and \eqref{eq:pde_rearranged} term by term,
+\begin{align*}
+\underbrace{\frac{di}{ds}}_{\text{LHS}} &= \underbrace{\frac{dt}{ds}}_{\text{coeff.}} \frac{\partial i}{\partial t} + \underbrace{\frac{d\tau}{ds}}_{\text{coeff.}} \frac{\partial i}{\partial \tau}, \\
+\underbrace{-\gamma(\tau)\, i}_{\text{LHS}} &= \underbrace{1}_{\text{coeff.}} \cdot \frac{\partial i}{\partial t} + \underbrace{1}_{\text{coeff.}} \cdot \frac{\partial i}{\partial \tau}.
+\end{align*}
+If we choose the curve $(t(s), \tau(s))$ such that the right-hand sides match, namely
+\begin{equation}
+\frac{dt}{ds} = 1, \qquad \frac{d\tau}{ds} = 1, \qquad
+\frac{di}{ds} = -\gamma(\tau)\, i.\label{eq:char_curves}
+\end{equation}
+%-----------------------------
+Integrating the first two equations in \eqref{eq:char_curves} with respect to $s$ gives
+\begin{align*}
+\frac{dt}{ds} = 1 &\implies t(s) = s + c_1, \\
+\frac{d\tau}{ds} = 1 &\implies \tau(s) = s + c_2,
+\end{align*}
+where $c_1$ and $c_2$ are constants of integration. Since $t - \tau = c_1 - c_2$ is constant along each characteristic line, the solution splits into two cases depending on whether the starting point at $s = 0$ hits the boundary ($\tau = 0$) or the initial axis ($t = 0$).
+
+\subsubsection*{Case 1: $t > \tau$ (Characteristics Starting from the Boundary $\tau = 0$)}
+\noindent
+Setting the starting point at $s = 0$ to $(t(0), \tau(0)) = (t_0, 0)$ yields $c_1 = t_0$ and $c_2 = 0$, so that
+\[
+t(s) = s + t_0, \qquad \tau(s) = s.
+\]
+Substituting $\tau(s) = s$ into \eqref{eq:char_ode} gives
+\[
+\frac{di}{ds} = -\gamma(s)\, i.
+\]
+Separating variables and integrating from $0$ to $s$, we obtain
+\[
+\int_{i(0)}^{i(s)} \frac{di}{i} = -\int_0^s \gamma(u)\, du \implies \ln\frac{i(s)}{i(0)} = -\int_0^s \gamma(u)\, du,
+\]
+and hence
+\[
+i(s) = i(0)\, \exp\!\left(-\int_0^s \gamma(u)\, du\right).
+\]
+Since $i(0) = i(t_0, 0)$, and the relations $t = s + t_0$ and $\tau = s$ give $s = \tau$ and $t_0 = t - \tau$, substituting back yields
+\begin{equation}
+i(t, \tau) = i(t - \tau, 0)\, \exp\!\left(-\int_0^\tau \gamma(u)\, du\right), \qquad t > \tau.
+\end{equation}
+
+\subsubsection*{Case 2: $t \le \tau$ (Characteristics Starting from the Initial Axis $t = 0$)}
+\noindent
+Setting the starting point at $s = 0$ to $(t(0), \tau(0)) = (0, \tau_0)$ yields $c_1 = 0$ and $c_2 = \tau_0$, so that
+\[
+t(s) = s, \qquad \tau(s) = s + \tau_0.
+\]
+Substituting $\tau(s) = s + \tau_0$ into \eqref{eq:char_ode} gives
+\[
+\frac{di}{ds} = -\gamma(s + \tau_0)\, i.
+\]
+Separating variables and integrating from $0$ to $s$, we obtain
+\[
+\ln\frac{i(s)}{i(0)} = -\int_0^s \gamma(v + \tau_0)\, dv.
+\]
+Using the substitution $u = v + \tau_0$ (so that $v = 0 \to u = \tau_0$ and $v = s \to u = s + \tau_0$), we get
+\[
+i(s) = i(0)\, \exp\!\left(-\int_{\tau_0}^{s + \tau_0} \gamma(u)\, du\right).
+\]
+From the initial condition \eqref{eq:ic}, $i(0) = i(0, \tau_0) = i_0(\tau_0)$. Using $s = t$ and $\tau_0 = \tau - t$, substituting back yields
+\begin{equation}
+i(t, \tau) = i_0(\tau - t)\, \exp\!\left(-\int_{\tau - t}^\tau \gamma(u)\, du\right), \qquad t \le \tau.
+\end{equation}
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Solution of the PDF for $i(t, \tau)$}]
+\begin{equation*}
+i(t, \tau) = \begin{cases}
+i(t - \tau, 0)\, \mathcal{F}(\tau), & t > \tau, \\[8pt]
+i_0(\tau - t)\, \dfrac{\mathcal{F}(\tau)}{\mathcal{F}(\tau - t)}, & t \le \tau.
+\end{cases}
+\end{equation*}
+Defining the survival probability of remaining infected up to infection age $\tau$ as
+\[
+\mathcal{F}(\tau) = \exp\!\left(-\int_0^\tau \gamma(u)\, du\right),
+\]
+\end{tcolorbox}
+
+\noindent
+Substituting this into the boundary condition yields the following renewal equation:
+\begin{equation*}
+\begin{aligned}
+i(t, 0) &= S(t) \int_0^\infty \beta(\tau)\, i(t, \tau)\, d\tau \\[6pt]
+        &= S(t) \left[ \int_0^t \beta(\tau)\, i(t, \tau)\, d\tau + \int_t^\infty \beta(\tau)\, i(t, \tau)\, d\tau \right] \\[6pt]
+        &= S(t) \left[ \int_0^t \beta(\tau)\mathcal{F}(\tau)\, i(t - \tau, 0)\, d\tau + \int_t^\infty \beta(\tau)\frac{\mathcal{F}(\tau)}{\mathcal{F}(\tau - t)}\, i_0(\tau - t)\, d\tau \right]
+\end{aligned}
+\end{equation*}
+\noindent
+Suppose that the infectious period is bounded by a finite maximum duration $\omega > 0$, such that $\beta(\tau) = 0$ for all $\tau > \omega$. 
+Then, for $t > \omega$, the contribution from initially infected individuals vanishes identically,
+and the upper limit of the first integral reduces from $t$ to $\omega$. Consequently, for $t > \omega$, the renewal equation simplifies to
+\begin{align*}
+i(t, 0) &= S(t) \int_0^\infty \beta(\tau)\mathcal{F}(\tau)\, i(t - \tau, 0)\, d\tau. \\
+V(t) &= S(t) \int_0^\infty \beta(\tau)\mathcal{F}(\tau)\, V(t - \tau)\, d\tau.
+\end{align*}
+where $V(t)$ denotes the incidence (newly infected individuals per unit time) $i(t, 0)$.
+
+\subsubsection{Early phase of the epidemic}
+In the early phase of the epidemic, we approximate the susceptible population as constant, $S(t) \approx S_0$.
+Assuming exponential growth in the early phase, we substitute the ansatz $V(t) = V_0 e^{rt}$ (with constant $V_0 > 0$ and intrinsic growth rate $r$):
+\begin{align*}
+V_0 e^{rt} &= S_0 \int_0^\infty \beta(\tau)\mathcal{F}(\tau)\, V_0 e^{r(t - \tau)}\, d\tau \\[6pt]
+           &= V_0 e^{rt} S_0 \int_0^\infty \beta(\tau)\mathcal{F}(\tau)\, e^{-r\tau}\, d\tau.
+\end{align*}
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Euler--Lotka equation}]
+\begin{align*}
+1 &= \int_0^\infty S_0 \beta(\tau)\mathcal{F}(\tau)\, e^{-r\tau}\, d\tau. \\
+R_0 &= \int_0^\infty S_0 \beta(\tau)\mathcal{F}(\tau)\, d\tau.
+\end{align*}
+\end{tcolorbox}
+

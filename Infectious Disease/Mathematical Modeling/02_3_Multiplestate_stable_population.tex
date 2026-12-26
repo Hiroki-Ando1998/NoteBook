@@ -1,0 +1,414 @@
+\subsection{Multiple-state stable population and Next generation matrix}
+
+We model the transitions of an infected individual among these multiple discrete states as a continuous-time Markov process 
+governed by the infection-age-dependent transition rate matrix $\mathbf{Q}(\tau) = (q_{jk}(\tau)) \in \mathbb{R}^{n \times n}$.
+\begin{equation*}
+\mathbf{Q}(\tau) =
+\begin{pmatrix}
+q_{11}(\tau) & q_{12}(\tau) & \cdots & q_{1n}(\tau) \\
+q_{21}(\tau) & q_{22}(\tau) & \cdots & q_{2n}(\tau) \\
+\vdots & \vdots & \ddots & \vdots \\
+q_{n1}(\tau) & q_{n2}(\tau) & \cdots & q_{nn}(\tau)
+\end{pmatrix}.
+\end{equation*}
+where $q_{jk}(\tau)$ represents the transition rate from state $k$ to state $j$ at infection age $\tau$ (\textbf{Off-diagonal entries ($j \neq k$)}) and
+$q_{kk}(\tau) \le 0$ represents the negative total outflow rate from state $k$ (\textbf{Diagonal entries}) is given by
+  \begin{equation*}
+  q_{kk}(\tau) = -\sum_{j \neq k} q_{jk}(\tau) - \gamma_k(\tau),
+  \end{equation*}
+where $\sum_{j \neq k} q_{jk}(\tau)$ is the total rate of transitioning to other infected states and $\gamma_k(\tau) \ge 0$ is the recovery (or removal) rate from state $k$.
+Under this Markovian formulation, 
+the entries of $\mathbf{Q}(\tau)$ depend only on the current state and infection age $\tau$.
+Note that the sum of the entries in the $k$-th column equals $-\gamma_k(\tau) \le 0$, reflecting the loss of infected individuals due to recovery (or death) rather than probability conservation within the infected states alone. 
+
+Let $\mathbf{i}(t, \tau) = (i_1(t, \tau), \dots, i_n(t, \tau))^\top \in \mathbb{R}^n$ 
+denote the column vector of infected densities across $n$ discrete states at time $t$ and infection age $\tau$. 
+the multi-state age-structured PDE system is given by
+\begin{align}
+\left(\frac{\partial}{\partial t} + \frac{\partial}{\partial \tau}\right) \mathbf{i}(t, \tau) &= \mathbf{Q}(\tau)\, \mathbf{i}(t, \tau), \qquad t > 0,\ \tau > 0, \notag \\
+\mathbf{i}(t, 0) &= \mathbf{S}(t) \int_0^\infty \mathbf{B}(\tau)\, \mathbf{i}(t, \tau)\, d\tau, \qquad t > 0, \label{eq:multi_bc} \\
+\mathbf{i}(0, \tau) &= \mathbf{i}_0(\tau), \qquad \tau \ge 0, \notag
+\end{align}
+where $\mathbf{S}(t) = \mathrm{diag}(S_1(t), \dots, S_n(t))$ is the diagonal matrix of susceptible populations and $\mathbf{B}(\tau) = (\beta_{jk}(\tau)) \in \mathbb{R}^{n \times n}$ is the transmission rate matrix at infection age $\tau$.
+
+
+\subsubsection{Vector Renewal Equation and Next Generation Matrix}
+
+Along the characteristic lines $t(s) = s + c_1$ and $\tau(s) = s + c_2$, 
+the chain rule reduces the vector PDE to the linear ODE system
+\begin{equation*}
+\frac{d\mathbf{i}}{ds} = \mathbf{Q}(\tau(s))\, \mathbf{i}(s).
+\end{equation*}
+Because the matrices $\mathbf{Q}(\tau)$ do not necessarily commute at different infection ages, we introduce the fundamental solution (survival and state-transition) matrix $\mathbf{L}(\tau) \in \mathbb{R}^{n \times n}$ defined as the unique solution to the matrix ODE
+\begin{equation}
+\frac{d\mathbf{L}(\tau)}{d\tau} = \mathbf{Q}(\tau)\, \mathbf{L}(\tau), \qquad \mathbf{L}(0) = \mathbf{I},
+\end{equation}
+where $\mathbf{I}$ is the $n \times n$ identity matrix. The $(j, k)$-entry of $\mathbf{L}(\tau)$ represents the probability that an individual who is in state $k$ at infection age $0$ remains infected and occupies state $j$ at infection age $\tau$.
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Solution of the Multi-State PDE for $\mathbf{i}(t, \tau)$}]
+\begin{equation*}
+\mathbf{i}(t, \tau) = \begin{cases}
+\mathbf{L}(\tau)\, \mathbf{i}(t - \tau, 0), & t > \tau, \\[8pt]
+\mathbf{L}(\tau)\mathbf{L}(\tau - t)^{-1}\, \mathbf{i}_0(\tau - t), & t \le \tau.
+\end{cases}
+\end{equation*}
+\end{tcolorbox}
+
+Substituting the solution for $\mathbf{i}(t, \tau)$ into the boundary condition yields the vector renewal equation:
+\begin{equation*}
+\begin{aligned}
+\mathbf{i}(t, 0) &= \mathbf{S}(t) \int_0^\infty \mathbf{B}(\tau)\, \mathbf{i}(t, \tau)\, d\tau \\[6pt]
+                 &= \mathbf{S}(t) \left[ \int_0^t \mathbf{B}(\tau)\, \mathbf{i}(t, \tau)\, d\tau + \int_t^\infty \mathbf{B}(\tau)\, \mathbf{i}(t, \tau)\, d\tau \right] \\[6pt]
+                 &= \mathbf{S}(t) \left[ \int_0^t \mathbf{B}(\tau)\mathbf{L}(\tau)\, \mathbf{i}(t - \tau, 0)\, d\tau + \int_t^\infty \mathbf{B}(\tau)\mathbf{L}(\tau)\mathbf{L}(\tau - t)^{-1}\, \mathbf{i}_0(\tau - t)\, d\tau \right].
+\end{aligned}
+\end{equation*}
+Denoting the incidence vector by $\mathbf{V}(t) := \mathbf{i}(t, 0)$, linearizing near the disease-free equilibrium ($\mathbf{S}(t) \approx \mathbf{S}_0$), and assuming a finite maximum infectious period $\omega$ such that $\mathbf{B}(\tau) = \mathbf{0}$ for $\tau > \omega$, the renewal equation for $t > \omega$ simplifies to
+\begin{equation}
+\mathbf{V}(t) = \int_0^\omega \mathbf{A}(\tau)\, \mathbf{V}(t - \tau)\, d\tau,
+\end{equation}
+where $\mathbf{A}(\tau) := \mathbf{S}_0 \mathbf{B}(\tau) \mathbf{L}(\tau)$ is the \textbf{\uline{net infection kernel matrix}}.
+%--------------------------------------
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Next-Generation Matrix}]
+\begin{equation*}
+\mathbf{K} := \int_0^\omega \mathbf{A}(\tau)\, d\tau = \int_0^\omega \mathbf{S}_0 \mathbf{B}(\tau) \mathbf{L}(\tau)\, d\tau.
+\end{equation*}
+The basic reproduction number $R_0$ of the multi-state epidemic system is given by the spectral radius of the next-generation matrix $\mathbf{K}$:
+$R_0 = \rho(\mathbf{K}).$
+\end{tcolorbox}
+
+The survival/transition matrix $\mathbf{L}(\tau)$ and the next-generation matrix $\mathbf{K}$ are defined as follows:
+    The solution to $\dfrac{d\mathbf{L}}{d\tau} = \mathbf{Q}\mathbf{L}(\tau)$ with initial condition $\mathbf{L}(0) = \mathbf{I}$ is $\mathbf{L}(\tau) = e^{\mathbf{Q}\tau}$. Since all eigenvalues of $\mathbf{Q}$ are strictly negative, integrating over the entire infection age gives $\int_0^\infty e^{\mathbf{Q}\tau}\, d\tau = -\mathbf{Q}^{-1}$. Thus, the next-generation matrix is
+    \begin{equation*}
+        \mathbf{K} = \int_0^\infty \mathbf{S}_0 \mathbf{B}\, \mathbf{L}(\tau)\, d\tau = \mathbf{S}_0 \mathbf{B}(-\mathbf{Q}^{-1}).
+    \end{equation*}
+
+
+\subsubsection{Duration-dependent McKendrick PDE System}
+Next, we consider a duration-dependent (sojourn-time-dependent) model. 
+In this model, the sojourn time is reset to zero whenever an individual transitions to another state, 
+so the inflow terms appear in the boundary condition.
+In vector form, the modified McKendrick PDE system is given by
+\begin{align*}
+\left(\frac{\partial}{\partial t} + \frac{\partial}{\partial \tau}\right) \mathbf{i}(t, \tau) &= -\mathbf{U}(\tau)\, \mathbf{i}(t, \tau), \qquad t > 0,\ \tau > 0, \\
+\mathbf{i}(t, 0) &= \mathbf{S}(t) \int_0^\infty (\mathbf{B}(\tau) + \mathbf{Q}_{\mathrm{off}})\, \mathbf{i}(t, \tau)\, d\tau, \qquad t > 0,
+\end{align*}
+%---------------------------------
+where $\mathbf{U}(\tau) \in \mathbb{R}^{n \times n}$ is the diagonal matrix of total outflow rates with $\mu_j(\tau) := \sum_{k \neq j} q_{kj}(\tau) + \gamma_j(\tau)$, and 
+$\mathbf{Q}_{\mathrm{off}}(\tau) \in \mathbb{R}^{n \times n}$ is the transition inflow matrix obtained by setting the diagonal entries of the original transition rate matrix $\mathbf{Q}(\tau)$ to zero (retaining only the off-diagonal entries $q_{jk}(\tau)$):
+\begin{equation*}
+\mathbf{U}(\tau) =
+\begin{pmatrix}
+\mu_1(\tau) & 0 & \cdots & 0 \\
+0 & \mu_2(\tau) & \cdots & 0 \\
+\vdots & \vdots & \ddots & \vdots \\
+0 & 0 & \cdots & \mu_n(\tau)
+\end{pmatrix},
+\qquad
+\mathbf{Q}_{\mathrm{off}}(\tau) =
+\begin{pmatrix}
+0 & q_{12}(\tau) & \cdots & q_{1n}(\tau) \\
+q_{21}(\tau) & 0 & \cdots & q_{2n}(\tau) \\
+\vdots & \vdots & \ddots & \vdots \\
+q_{n1}(\tau) & q_{n2}(\tau) & \cdots & 0
+\end{pmatrix}.
+\end{equation*}
+
+Because the matrices $\mathbf{U}(\tau)$ do not necessarily commute at different infection ages, we introduce the fundamental solution (survival and state-transition) matrix $\mathbf{L}(\tau) \in \mathbb{R}^{n \times n}$ defined as the unique solution to the matrix ODE
+\begin{equation*}
+\frac{d\mathbf{L}(\tau)}{d\tau} = \mathbf{U}(\tau)\, \mathbf{L}(\tau), \qquad \mathbf{L}(0) = \mathbf{I},
+\end{equation*}
+
+\begin{equation*}
+\mathbf{L}(\tau) = \exp\!\left(-\int_0^\tau \mathbf{U}(u)\, du\right)
+\end{equation*}
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Next-Generation Matrix}]
+\begin{equation*}
+\mathbf{K} := \int_0^\omega \mathbf{A}(\tau)\, d\tau = \int_0^\omega \mathbf{S}_0 (\mathbf{B}(\tau) + \mathbf{Q}_{\mathrm{off}}(\tau)) \mathbf{L}(\tau)\, d\tau.
+\end{equation*}
+\end{tcolorbox}
+
+\subsubsection{Example: SEIR model}
+When constructing the next-generation matrix, 
+we extract all infected compartments---that is, 
+every state representing individuals \uline{who carry the pathogen ($I$) or 
+could potentially transmit the infection to others in the future ($E$)}.
+%---------------------------------
+If we were to extract only the currently infectious state ($I$) and 
+omit the latent or exposed state ($E$), 
+we would ignore the crucial waiting period before the next generation of infections occurs. 
+For instance, individuals in the exposed compartment ($E$) do not actively transmit the pathogen right now, 
+but left alone, they will progress to the infectious compartment ($I$) and eventually generate secondary cases.
+Conversely, states from which an individual can never transmit the infection again---such as fully recovered ($R$), deceased ($D$), or 
+strictly isolated individuals with zero contact---do not contribute to 
+the subsequent chain of transmission and therefore need not be extracted.
+
+Consider an SEIR model with birth/natural mortality rate $\mu$, transmission rate $\beta$, progression rate from latency to infectiousness $\sigma$, and recovery rate $\gamma$:
+\begin{align*}
+    \frac{dS}{dt} &= \mu N - \beta S I - \mu S, \\
+    \frac{dE}{dt} &= \beta S I - (\sigma + \mu)E, \\
+    \frac{dI}{dt} &= \sigma E - (\gamma + \mu)I, \\
+    \frac{dR}{dt} &= \gamma I - \mu R,
+\end{align*}
+with total population $N = S + E + I + R$.
+
+\subsubsection*{Case 1: Multiple-state stable population}
+Near the disease-free equilibrium ($S(t) \approx S_0 = N$), we formulate the infected subsystems $(E, I)$ as an age-structured PDE system where transitions between states appear on the right-hand side of the PDE:
+\begin{equation*}
+    \left(\frac{\partial}{\partial t} + \frac{\partial}{\partial \tau}\right)
+    \begin{pmatrix}
+        i_E(t, \tau) \\
+        i_I(t, \tau)
+    \end{pmatrix}
+    = \mathbf{Q}
+    \begin{pmatrix}
+        i_E(t, \tau) \\
+        i_I(t, \tau)
+    \end{pmatrix},
+    \qquad
+    \begin{pmatrix}
+        i_E(t, 0) \\
+        i_I(t, 0)
+    \end{pmatrix}
+    = \mathbf{S}_0 \int_0^\infty \mathbf{B}
+    \begin{pmatrix}
+        i_E(t, \tau) \\
+        i_I(t, \tau)
+    \end{pmatrix}
+    d\tau.
+\end{equation*}
+The transition rate matrix $\mathbf{Q}$ and the transmission rate matrix $\mathbf{B}$ are given by
+    \begin{equation*}
+        \mathbf{Q} =
+        \begin{pmatrix}
+            -(\sigma + \mu) & 0 \\
+            \sigma & -(\gamma + \mu)
+        \end{pmatrix},
+        \qquad
+        \mathbf{B} =
+        \begin{pmatrix}
+            0 & \beta \\
+            0 & 0
+        \end{pmatrix},
+    \end{equation*}
+%------------------------------------------    
+Computing the inverse of $-\mathbf{Q}$,
+    \begin{equation*}
+        -\mathbf{Q}^{-1} =
+        \begin{pmatrix}
+            \dfrac{1}{\sigma + \mu} & 0 \\[10pt]
+            \dfrac{\sigma}{(\sigma + \mu)(\gamma + \mu)} & \dfrac{1}{\gamma + \mu}
+        \end{pmatrix},
+    \end{equation*}
+    we obtain
+    \begin{equation*}
+        \mathbf{K} =
+        \begin{pmatrix}
+            0 & \beta N \\
+            0 & 0
+        \end{pmatrix}
+        \begin{pmatrix}
+            \dfrac{1}{\sigma + \mu} & 0 \\[10pt]
+            \dfrac{\sigma}{(\sigma + \mu)(\gamma + \mu)} & \dfrac{1}{\gamma + \mu}
+        \end{pmatrix}
+        =
+        \begin{pmatrix}
+            \dfrac{\sigma}{\sigma + \mu} \cdot \dfrac{\beta N}{\gamma + \mu} & \dfrac{\beta N}{\gamma + \mu} \\[10pt]
+            0 & 0
+        \end{pmatrix}.
+    \end{equation*}
+%------------
+    Solving the characteristic equation $\det(\lambda \mathbf{I} - \mathbf{K}) = 0$,
+    \begin{equation*}
+        \det
+        \begin{pmatrix}
+            \lambda - \dfrac{\sigma \beta N}{(\sigma + \mu)(\gamma + \mu)} & -\dfrac{\beta N}{\gamma + \mu} \\[10pt]
+            0 & \lambda
+        \end{pmatrix}
+        = \lambda \left(\lambda - \frac{\sigma}{\sigma + \mu} \cdot \frac{\beta N}{\gamma + \mu}\right) = 0,
+    \end{equation*}
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{$R_0$ in the Multi-State Model}]
+The basic reproduction number is given by the spectral radius $\rho(\mathbf{K})$:
+    \begin{equation*}
+        R_0 = \rho(\mathbf{K}) = \frac{\sigma}{\sigma + \mu} \cdot \frac{\beta N}{\gamma + \mu}.
+    \end{equation*}
+\end{tcolorbox}
+
+\subsubsection*{Case 2: Duration-dependent population}
+Near the disease-free equilibrium ($S(t) \approx S_0 = N$), 
+the duration-dependent (semi-Markov) PDE system with constant rates ($\beta, \sigma, \gamma, \mu$) is given by
+\begin{equation*}
+    \left(\frac{\partial}{\partial t} + \frac{\partial}{\partial \tau}\right)
+    \begin{pmatrix}
+        i_E(t, \tau) \\
+        i_I(t, \tau)
+    \end{pmatrix}
+    = -\mathbf{U}
+    \begin{pmatrix}
+        i_E(t, \tau) \\
+        i_I(t, \tau)
+    \end{pmatrix},
+\end{equation*}
+\begin{equation*}
+    \begin{pmatrix}
+        i_E(t, 0) \\
+        i_I(t, 0)
+    \end{pmatrix}
+    = \mathbf{S}_0 \int_0^\infty \mathbf{B}
+    \begin{pmatrix}
+        i_E(t, \tau) \\
+        i_I(t, \tau)
+    \end{pmatrix}
+    d\tau
+    + \int_0^\infty \mathbf{Q}_{\mathrm{off}}
+    \begin{pmatrix}
+        i_E(t, \tau) \\
+        i_I(t, \tau)
+    \end{pmatrix}
+    d\tau,
+\end{equation*}
+where the diagonal outflow matrix $\mathbf{U}$, the transition inflow matrix $\mathbf{Q}_{\mathrm{off}}$, and the transmission rate matrix $\mathbf{B}$ are
+\begin{equation*}
+    \mathbf{U} =
+    \begin{pmatrix}
+        \sigma + \mu & 0 \\
+        0 & \gamma + \mu
+    \end{pmatrix},
+    \qquad
+    \mathbf{Q}_{\mathrm{off}} =
+    \begin{pmatrix}
+        0 & 0 \\
+        \sigma & 0
+    \end{pmatrix},
+    \qquad
+    \mathbf{B} =
+    \begin{pmatrix}
+        0 & \beta \\
+        0 & 0
+    \end{pmatrix},
+\end{equation*}
+%---------------------------------
+Combining both inflow terms in the boundary condition into $\mathbf{F}_{\mathrm{all}} := \mathbf{S}_0 \mathbf{B} + \mathbf{Q}_{\mathrm{off}}$, we have
+\begin{equation*}
+    \mathbf{F}_{\mathrm{all}} =
+    \begin{pmatrix}
+        0 & \beta N \\
+        \sigma & 0
+    \end{pmatrix}.
+\end{equation*}
+Taking the inverse of the diagonal matrix $\mathbf{U}$
+gives the combined next-generation matrix $\mathbf{K}_{\mathrm{all}} = \mathbf{F}_{\mathrm{all}}\mathbf{U}^{-1}$:
+\begin{equation*}
+    \mathbf{K}_{\mathrm{all}} =
+    \begin{pmatrix}
+        0 & \beta N \\
+        \sigma & 0
+    \end{pmatrix}
+    \begin{pmatrix}
+        \dfrac{1}{\sigma + \mu} & 0 \\[10pt]
+        0 & \dfrac{1}{\gamma + \mu}
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+        0 & \dfrac{\beta N}{\gamma + \mu} \\[10pt]
+        \dfrac{\sigma}{\sigma + \mu} & 0
+    \end{pmatrix}.
+\end{equation*}
+Solving the characteristic equation $\det(\lambda \mathbf{I} - \mathbf{K}_{\mathrm{all}}) = 0$,
+\begin{equation*}
+    \det
+    \begin{pmatrix}
+        \lambda & -\dfrac{\beta N}{\gamma + \mu} \\[10pt]
+        -\dfrac{\sigma}{\sigma + \mu} & \lambda
+    \end{pmatrix}
+    = \lambda^2 - \frac{\sigma}{\sigma + \mu} \cdot \frac{\beta N}{\gamma + \mu} = 0,
+\end{equation*}
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{$R_0$ in the Duration-dependent Model}]
+Because the state transition $E \to I$ is included in $\mathbf{F}_{\mathrm{all}}$ as a separate generation step, the spectral radius of $\mathbf{K}_{\mathrm{all}} = (\mathbf{S}_0 \mathbf{B} + \mathbf{Q}_{\mathrm{off}})\mathbf{U}^{-1}$ is the square root of the basic reproduction number:
+\begin{equation*}
+    \rho(\mathbf{K}_{\mathrm{all}}) = \sqrt{\frac{\sigma}{\sigma + \mu} \cdot \frac{\beta N}{\gamma + \mu}} = \sqrt{R_0}.
+\end{equation*}
+In contrast, treating $E \to I$ as part of the transition matrix $\mathbf{U} - \mathbf{Q}_{\mathrm{off}}$ yields $\mathbf{K} = \mathbf{S}_0 \mathbf{B}(\mathbf{U} - \mathbf{Q}_{\mathrm{off}})^{-1}$, whose spectral radius gives $R_0 = \dfrac{\sigma}{\sigma + \mu} \cdot \dfrac{\beta N}{\gamma + \mu}$ directly.
+\end{tcolorbox}
+
+
+
+\subsubsection{Example: Vector model}
+Consider a simple host--vector SIR model with host compartments $(S_h, I_h, R_h)$ and vector compartments $(S_v, I_v)$ (assuming no recovery for vectors). Let $\mu_h, \mu_v$ be the birth/natural mortality rates, $\gamma_h$ the host recovery rate, and $\beta_{hv}, \beta_{vh}$ the vector-to-host and host-to-vector transmission rates:
+\begin{align*}
+    \frac{dS_h}{dt} &= \mu_h N_h - \beta_{hv} S_h I_v - \mu_h S_h, &
+    \frac{dS_v}{dt} &= \mu_v N_v - \beta_{vh} S_v I_h - \mu_v S_v, \\
+    \frac{dI_h}{dt} &= \beta_{hv} S_h I_v - (\gamma_h + \mu_h) I_h, &
+    \frac{dI_v}{dt} &= \beta_{vh} S_v I_h - \mu_v I_v, \\
+    \frac{dR_h}{dt} &= \gamma_h I_h - \mu_h R_h.
+\end{align*}
+Notably, individuals do not transition \uline{from one infected state to another}.
+The multi-population structure thus provides the same $R_0$ estimates as the duration-dependent model.
+Near the disease-free equilibrium ($S_h \approx N_h$, $S_v \approx N_v$), with infected state vector $\mathbf{i}(t, \tau) = (i_h(t, \tau),\, i_v(t, \tau))^\top$, the susceptible matrix $\mathbf{S}_0$, transmission rate matrix $\mathbf{B}$, and transition rate matrix $\mathbf{Q}$ are given by
+\begin{equation*}
+    \mathbf{S}_0 =
+    \begin{pmatrix}
+        N_h & 0 \\
+        0 & N_v
+    \end{pmatrix},
+    \qquad
+    \mathbf{B} =
+    \begin{pmatrix}
+        0 & \beta_{hv} \\
+        \beta_{vh} & 0
+    \end{pmatrix},
+    \qquad
+    \mathbf{Q} =
+    \begin{pmatrix}
+        -(\gamma_h + \mu_h) & 0 \\
+        0 & -\mu_v
+    \end{pmatrix}.
+\end{equation*}
+Note that since hosts and vectors do not transition directly into each other without a new infection event, $\mathbf{Q}$ is diagonal ($\mathbf{Q}_{\mathrm{off}} = \mathbf{0}$). Its negative inverse is
+\begin{equation*}
+    -\mathbf{Q}^{-1} =
+    \begin{pmatrix}
+        \dfrac{1}{\gamma_h + \mu_h} & 0 \\[10pt]
+        0 & \dfrac{1}{\mu_v}
+    \end{pmatrix},
+\end{equation*}
+which yields the next-generation matrix $\mathbf{K} = \mathbf{S}_0 \mathbf{B}(-\mathbf{Q}^{-1})$:
+\begin{equation*}
+    \mathbf{K} =
+    \begin{pmatrix}
+        0 & \beta_{hv} N_h \\
+        \beta_{vh} N_v & 0
+    \end{pmatrix}
+    \begin{pmatrix}
+        \dfrac{1}{\gamma_h + \mu_h} & 0 \\[10pt]
+        0 & \dfrac{1}{\mu_v}
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+        0 & \dfrac{\beta_{hv} N_h}{\mu_v} \\[10pt]
+        \dfrac{\beta_{vh} N_v}{\gamma_h + \mu_h} & 0
+    \end{pmatrix}.
+\end{equation*}
+Solving the characteristic equation $\det(\lambda \mathbf{I} - \mathbf{K}) = 0$,
+\begin{equation*}
+    \det
+    \begin{pmatrix}
+        \lambda & -\dfrac{\beta_{hv} N_h}{\mu_v} \\[10pt]
+        -\dfrac{\beta_{vh} N_v}{\gamma_h + \mu_h} & \lambda
+    \end{pmatrix}
+    = \lambda^2 - \frac{\beta_{hv} N_h}{\mu_v} \cdot \frac{\beta_{vh} N_v}{\gamma_h + \mu_h} = 0,
+\end{equation*}
+gives the eigenvalues $\lambda = \pm \sqrt{\dfrac{\beta_{hv} N_h}{\mu_v} \cdot \dfrac{\beta_{vh} N_v}{\gamma_h + \mu_h}}$.
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{$R_0$ in the Vector-Borne SIR Model}]
+The basic reproduction number is given by the spectral radius $\rho(\mathbf{K})$:
+\begin{equation*}
+    R_0 = \rho(\mathbf{K}) =
+    \sqrt{
+        \underbrace{\frac{\beta_{hv} N_h}{\mu_v}}_{\substack{\text{vector-to-host} \\ \text{secondary infections}}}
+        \cdot
+        \underbrace{\frac{\beta_{vh} N_v}{\gamma_h + \mu_h}}_{\substack{\text{host-to-vector} \\ \text{secondary infections}}}
+    }.
+\end{equation*}
+\end{tcolorbox}
