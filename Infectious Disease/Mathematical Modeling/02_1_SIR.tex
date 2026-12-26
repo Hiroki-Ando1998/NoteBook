@@ -1,0 +1,307 @@
+\subsection{The Kermack--McKendrick SIR Model}
+In the classical Kermack--McKendrick SIR model for a closed population of constant size $N$, individuals are classified into three compartments at time $t$: susceptible $S(t)$, infectious $I(t)$, and recovered (or removed) $R(t)$, satisfying $S(t) + I(t) + R(t) = N$. The dynamics are governed by the following system of ordinary differential equations:
+\begin{align*}
+    \frac{dS}{dt} &= -\beta S(t) I(t), \\
+    \frac{dI}{dt} &= \beta S(t) I(t) - \gamma I(t), \\
+    \frac{dR}{dt} &= \gamma I(t),
+\end{align*}
+where $\beta > 0$ is the transmission rate coefficient and $\gamma > 0$ is the recovery rate (so that the mean infectious period is $T_g = 1/\gamma$, which corresponds to the mean generation time in this Markovian setting).
+%--------------------------
+\subsubsection{The threshold principle}
+During the initial phase of an epidemic in a nearly fully susceptible population, 
+we have $S(t) \approx S_0 \approx N$. Substituting this approximation into the differential equation for $I(t)$ yields a linear ordinary differential equation:
+\begin{equation*}
+    \frac{dI}{dt} \approx (\beta S_0 - \gamma) I(t) = \lambda I(t),
+\end{equation*}
+where $\lambda$ denotes the \textbf{intrinsic growth rate} (Malthusian parameter).
+Solving this equation with initial condition $I(0) = I_0$ gives 
+the exponential (Malthusian) growth law:
+\begin{equation*}
+    I(t) \approx I_0 e^{\lambda t}.
+\end{equation*}
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Kermack--McKendrick Threshold Principle}]
+From the exponential growth solution, an epidemic takes off if and only if the intrinsic growth rate is strictly positive ($\lambda > 0$), and dies out if $\lambda < 0$:
+\begin{equation*}
+    \lambda > 0 \iff \beta S_0 - \gamma > 0 \iff \frac{\beta S_0}{\gamma} = R_0  > 1.
+\end{equation*}
+\end{tcolorbox}
+
+\noindent
+The intrinsic growth rate $\lambda$ connects $R_0$, and the mean generation time $T_g = 1/\gamma$:
+\begin{equation*}
+    \lambda = \gamma \left(\frac{\beta S_0}{\gamma} - 1\right) = \gamma (R_0 - 1) = \frac{R_0 - 1}{T_g}.
+\end{equation*}
+Rearranging for $R_0$ gives:
+\begin{equation*}
+    R_0 = 1 + \lambda T_g,
+\end{equation*}
+which coincides with the Euler--Lotka equation $R_0 = 1/M_g(-\lambda)$ when the generation time follows an exponential distribution with mean $T_g = 1/\gamma$.
+
+
+
+
+\subsubsection{Final size equation}
+Dividing the second equation by the first in the Kermack--McKendrick SIR model 
+eliminates time $t$ and yields a first-order differential equation relating $I$ and $S$ directly:
+\begin{equation*}
+    \frac{dI}{dS} = \frac{\beta S I - \gamma I}{-\beta S I} = -1 + \frac{\gamma}{\beta S} = -1 + \frac{1}{R_0} \cdot \frac{S_0}{S},
+\end{equation*}
+Integrating both sides with respect to $S$ from the initial state $(S_0, I_0)$ to an arbitrary state $(S(t), I(t))$ gives:
+\begin{equation*}
+    \begin{aligned}
+    I(t) - I_0 &= -\bigl(S(t) - S_0\bigr) + \frac{S_0}{R_0} \ln\left(\frac{S(t)}{S_0}\right) \\
+    S(t) &= I_0 + S_0 -I(t) + \frac{S_0}{R_0} \ln\left(\frac{S(t)}{S_0}\right).
+\end{aligned}
+\end{equation*}
+%----------------------------
+As $t \to \infty$, the epidemic dies out, so $\lim_{t \to \infty} I(t) = 0$. 
+Let $S_\infty = \lim_{t \to \infty} S(t)$ denote the final number of susceptible individuals remaining at the end of the epidemic. Taking the limit $t \to \infty$ gives:
+\begin{equation}
+    S_\infty - S_0 - I_0 = \frac{S_0}{R_0} \ln\left(\frac{S_\infty}{S_0}\right).
+\end{equation}
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Final Size Equation}]
+Under the standard initial condition of a very small number of initial infectives ($I_0 \approx 0$, so that $S_0 \approx N$), define the \emph{final epidemic size} (the cumulative fraction of the population infected) as
+\begin{equation*}
+    z = 1 - \frac{S_\infty}{N}.
+\end{equation*}
+Since $S_\infty / N = 1 - z$, substituting this into the relation above yields the celebrated \textbf{final size equation}:
+\begin{equation*}
+    1 - z = e^{-R_0 z}.
+\end{equation*}
+\end{tcolorbox}
+\noindent \textbf{Note:}
+For $R_0 \le 1$, the only non-negative solution is $z = 0$ (no major epidemic occurs).
+
+
+
+
+\subsubsection{Endemic SIR Model}
+To capture long-term (endemic) disease dynamics, 
+we incorporate vital dynamics—a constant birth rate $b > 0$ (or per capita birth rate) and 
+a per capita natural death rate $\mu > 0$—into the Kermack--McKendrick SIR model. Assuming a closed population with equal birth and death rates ($b = \mu N$, or in proportion form $b = \mu$) so that the total population size $N$ remains constant, the system is given by:
+\begin{align*}
+    \frac{dS}{dt} &= \mu N - \beta S(t) I(t) - \mu S(t), \\
+    \frac{dI}{dt} &= \beta S(t) I(t) - (\gamma + \mu) I(t), \\
+    \frac{dR}{dt} &= \gamma I(t) - \mu R(t),
+\end{align*}
+%--------------------
+During the early phase of an epidemic, we approximate $S(t) \approx S_0$. 
+Substituting this into the differential equation for $I(t)$ yields the linearized equation:
+\begin{equation}
+    \frac{dI(t)}{dt} \approx \bigl(\beta S_0 - (\gamma + \mu)\bigr) I(t) = \lambda I(t),
+\end{equation}
+where $\lambda$ is the intrinsic growth rate.
+An epidemic takes off only if the intrinsic growth rate is strictly positive ($\lambda > 0$):
+\begin{equation}
+    \lambda > 0 \iff \beta S_0 - (\gamma + \mu) > 0 \iff \frac{\beta S_0}{\gamma + \mu} = R_0 > 1.
+\end{equation}
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Interpretation of $R_0$ with Vital Dynamics}]
+Because infected individuals now leave the infectious compartment $I$ either by recovery (at rate $\gamma$) or by natural death (at rate $\mu$), the mean effective infectious period is shortened from $1/\gamma$ to $1/(\gamma + \mu)$. Consequently, $R_0$ is the product of the number of new infections generated per unit time ($\beta S_0$) and the mean time spent in the infectious state ($1/(\gamma + \mu)$).
+\end{tcolorbox}
+
+
+\subsubsection{Stability of the Endemic Equilibrium ($R_0 > 1$)}
+Setting $\frac{dS}{dt} = 0$ and $\frac{dI}{dt} = 0$ with $I^* > 0$, 
+we obtain the unique \textbf{endemic equilibrium} $E^* = (S^*, I^*)$:
+\begin{equation}
+    S^* = \frac{\gamma + \mu}{\beta} = \frac{N}{R_0}, \qquad
+    I^* = \frac{b - \mu S^*}{\gamma + \mu} = \frac{\mu}{\beta}(R_0 - 1).
+\end{equation}
+Clearly, $E^*$ lies in the biologically feasible region $\{(S, I) : S > 0, I > 0\}$ if and only if $R_0 > 1$.
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Linearization Around the Endemic Equilibrium}]
+To examine local stability around the endemic equilibrium $E^* = (S^*, I^*)$, we introduce small perturbations $x(t)$ and $y(t)$ such that
+\begin{equation*}
+    S(t) = S^* + x(t), \qquad I(t) = I^* + y(t).
+\end{equation*}
+Since $S^*$ and $I^*$ are constants, we have $\frac{dx}{dt} = \frac{dS}{dt}$ and $\frac{dy}{dt} = \frac{dI}{dt}$.
+
+Define the right-hand sides of the system as
+\begin{align*}
+    \frac{dS}{dt} = f(S, I) &= b - \beta S I - \mu S, \\
+    \frac{dI}{dt} = g(S, I) &= \beta S I - (\gamma + \mu) I.
+\end{align*}
+Applying a first-order Taylor expansion around $(S^*, I^*)$ gives:
+\begin{align*}
+    \frac{dx}{dt} &= f(S^* + x, I^* + y) \approx f(S^*, I^*) + \frac{\partial f}{\partial S}(S^*, I^*)\, x + \frac{\partial f}{\partial I}(S^*, I^*)\, y, \\
+    \frac{dy}{dt} &= g(S^* + x, I^* + y) \approx g(S^*, I^*) + \frac{\partial g}{\partial S}(S^*, I^*)\, x + \frac{\partial g}{\partial I}(S^*, I^*)\, y.
+\end{align*}
+Because $(S^*, I^*)$ is an equilibrium point, $f(S^*, I^*) = 0$ and $g(S^*, I^*) = 0$. Therefore, the linearized system can be written in matrix form as
+\begin{equation*}
+    \frac{d}{dt}\begin{pmatrix} x \\ y \end{pmatrix}
+    = \begin{pmatrix}
+        \dfrac{\partial f}{\partial S} & \dfrac{\partial f}{\partial I} \\[2ex]
+        \dfrac{\partial g}{\partial S} & \dfrac{\partial g}{\partial I}
+    \end{pmatrix}_{(S^*, I^*)}
+    \begin{pmatrix} x \\ y \end{pmatrix}
+    = J(E^*) \begin{pmatrix} x \\ y \end{pmatrix}.
+\end{equation*}
+\end{tcolorbox}
+%----------
+\noindent Computing each partial derivative explicitly at a general point $(S, I)$ yields:
+\begin{align*}
+    \frac{\partial f}{\partial S} &= -\beta I - \mu, &
+    \frac{\partial f}{\partial I} &= -\beta S, \\
+    \frac{\partial g}{\partial S} &= \beta I, &
+    \frac{\partial g}{\partial I} &= \beta S - (\gamma + \mu).
+\end{align*}
+Hence, the Jacobian matrix evaluated at $(S, I)$ is
+\begin{equation*}
+    J(S, I) = \begin{pmatrix}
+        -\beta I - \mu & -\beta S \\
+        \beta I & \beta S - (\gamma + \mu)
+    \end{pmatrix}.
+\end{equation*}
+%-------------------------
+Substituting $S^* = (\gamma + \mu)/\beta$ and $\beta I^* = \mu(R_0 - 1)$, 
+the Jacobian matrix at the endemic equilibrium $E^*$ simplifies to:
+\begin{equation}
+    J(E^*) = \begin{pmatrix}
+        -\mu R_0 & -(\gamma + \mu) \\
+        \mu(R_0 - 1) & 0
+    \end{pmatrix}.
+\end{equation}
+The characteristic equation $\det(J(E^*) - \lambda I_2) = 0$ is given by:
+\begin{equation*}
+    \lambda^2 + \mu R_0 \lambda + \mu(\gamma + \mu)(R_0 - 1) = 0.
+\end{equation*}
+Notice that the trace and determinant of $J(E^*)$ are:
+\begin{align*}
+    \operatorname{tr}(J(E^*)) &= -\mu R_0 < 0, \\
+    \det(J(E^*)) &= \mu(\gamma + \mu)(R_0 - 1) > 0 \quad (\text{since } R_0 > 1).
+\end{align*}
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Local Asymptotic Stability}]
+By the Routh--Hurwitz criterion for a $2 \times 2$ matrix, since $\operatorname{tr}(J(E^*)) < 0$ and $\det(J(E^*)) > 0$, both eigenvalues $\lambda_1, \lambda_2$ satisfy $\operatorname{Re}(\lambda_i) < 0$:
+\begin{equation*}
+    \lambda_{1,2} = \frac{-\mu R_0 \pm \sqrt{(\mu R_0)^2 - 4\mu(\gamma + \mu)(R_0 - 1)}}{2}.
+\end{equation*}
+(More specifically, if the discriminant is positive, $E^*$ is a stable node; if it is negative, $E^*$ is a stable focus/spiral, reflecting damped epidemic oscillations.)
+    Whenever $R_0 > 1$, all eigenvalues of the Jacobian matrix $J(E^*)$ have strictly negative real parts. Therefore, the endemic equilibrium $E^* = (S^*, I^*)$ is \textbf{locally asymptotically stable}.
+\end{tcolorbox}
+
+
+\subsubsection*{Global Asymptotic Stability (Lyapunov Function)}
+
+A Lyapunov function $V(S, I)$ is used to prove global stability without directly solving the differential equations 
+by showing that the system's ``height'' always decreases toward the equilibrium.
+It can be understood as a ``virtual energy'' (or height) of the system—analogous to a marble rolling inside a bowl with friction until it settles at the bottom ($E^*$)
+
+In principle, $V$ can be chosen freely as long as it satisfies two conditions (see below). 
+However, simple guess typically fail to meet the conditions. 
+Consequently, papers and textbooks usually present a known constructed function.
+To establish that every solution starting in the positive quadrant $\Omega = \{(S, I) : S > 0, I > 0\}$ converges to $E^*$ as $t \to \infty$ (not just solutions starting close to $E^*$), we construct a classic Volterra-type Lyapunov function:
+\begin{equation}
+    V(S, I) = \left(S - S^* - S^* \ln \frac{S}{S^*}\right) + \left(I - I^* - I^* \ln \frac{I}{I^*}\right).
+\end{equation}
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Global Asymptotic Stability (LaSalle's Invariance Principle)}]
+Using the equilibrium identities $b = \beta S^* I^* + \mu S^*$ and $\gamma + \mu = \beta S^*$, 
+we compute the time derivative of $V$ along the trajectories of the system
+(i.e., substituting the endemic SIR model for dS/dt and dI/dt):
+\begin{align*}
+    \frac{dV}{dt}
+    &= \left(1 - \frac{S^*}{S}\right)\frac{dS}{dt} + \left(1 - \frac{I^*}{I}\right)\frac{dI}{dt} \\[1ex]
+    &= \left(1 - \frac{S^*}{S}\right)\bigl(b - \beta S I - \mu S\bigr)
+       + \left(1 - \frac{I^*}{I}\right)\bigl(\beta S I - (\gamma + \mu) I) \\[1ex]
+    &= \left(1 - \frac{S^*}{S}\right)\bigl(\beta S^* I^* + \mu S^* - \beta S I - \mu S\bigr)
+       + \left(1 - \frac{I^*}{I}\right)\bigl(\beta S I - \beta S^* I\bigr) \\[1ex]
+    &= \mu S^*\left(1 - \frac{S^*}{S}\right)\left(1 - \frac{S}{S^*}\right)
+       + \beta S^* I^*\left(1 - \frac{S^*}{S} - \frac{SI}{S^* I^*} + \frac{I}{I^*}\right)
+       + \beta S^* I^*\left(\frac{SI}{S^* I^*} - \frac{I}{I^*} - \frac{S}{S^*} + 1\right) \\[1ex]
+    &= -\frac{\mu (S - S^*)^2}{S} + \beta S^* I^*\left(2 - \frac{S^*}{S} - \frac{S}{S^*}\right) \\[1ex]
+    &= -\frac{(\mu + \beta I^*)(S - S^*)^2}{S} \le 0.
+\end{align*}
+    By \textbf{LaSalle's invariance principle}, since $V(S, I)$ is positive definite on $\Omega$, $\frac{dV}{dt} \le 0$, and 
+    the only invariant set where $\frac{dV}{dt} = 0$ is $\{E^*\}$, 
+    the endemic equilibrium $E^*$ is globally asymptotically stable in $\{(S, I) : S > 0, I > 0\}$ whenever $R_0 > 1$.
+\end{tcolorbox}
+
+
+\noindent \textbf{\uline{Note 1}}: How Stability Is Determined from a Lyapunov Function
+
+\noindent From the Lyapunov function $V(S, I)$ and the sign of its time derivative $\dfrac{dV}{dt}$, the stability of the equilibrium $E^* = (S^*, I^*)$ is determined through the following steps:
+\begin{enumerate}
+    \item \textbf{Stability (solutions do not escape):}
+    A Lyapunov function satisfies two properties:
+    \begin{itemize}
+        \item \emph{Bowl shape (positive definiteness):} $V(E^*) = 0$, and $V(S, I) > 0$ everywhere else.
+        \item \emph{Non-increasing:} $\dfrac{dV}{dt} \le 0$ along trajectories.
+    \end{itemize}
+    Therefore, starting from any initial condition $(S_0, I_0)$, the inequality $V(S(t), I(t)) \le V(S_0, I_0)$ holds for all $t \ge 0$. This guarantees that solutions cannot escape far from the neighborhood of $E^*$ (Lyapunov stability).
+
+    \item \textbf{Asymptotic stability (solutions converge to $E^*$):}
+    There are two cases depending on the sign of $\dfrac{dV}{dt}$:
+    \begin{itemize}
+        \item \emph{Case A: $\dfrac{dV}{dt} < 0$ (strictly negative everywhere except at $E^*$).}
+        Because the ``energy'' $V$ decreases continuously without stopping until it reaches $E^*$, all solutions converge unconditionally to $E^*$ (global asymptotic stability).
+        \item \emph{Case B: $\dfrac{dV}{dt} \le 0$ (zero occurs at points other than $E^*$).}
+        In this case, LaSalle's invariance principle is used to show that $E^*$ is the only invariant point inside the set where $\dfrac{dV}{dt} = 0$, thereby establishing convergence to $E^*$.
+    \end{itemize}
+\end{enumerate}
+
+
+\noindent \textbf{\uline{Note 2}}: Mathematical Conditions for a Lyapunov Function
+
+\noindent Any smooth function $V(S, I)$ serves as a Lyapunov function for the equilibrium $E^* = (S^*, I^*)$ on a domain $\Omega$ if it satisfies:
+\begin{enumerate}
+    \item \textbf{Positive definiteness (bowl shape):} $V(E^*) = 0$, and $V(S, I) > 0$ for all $(S, I) \neq E^*$ in $\Omega$.
+    \item \textbf{Non-increasing along trajectories (downhill):} $\dfrac{dV}{dt} \le 0$ along the solutions of the system.
+    (If $\frac{dV}{dt} < 0$ everywhere except $E^*$, global asymptotic stability follows directly. If $\frac{dV}{dt} = 0$ on a larger set, LaSalle's invariance principle is used to show that $E^*$ is the only invariant point in that set.)
+\end{enumerate}
+
+
+\subsubsection{Assumption for transmissibility}
+In standard compartmental infectious disease models, 
+the rate at which susceptible individuals become infected is governed by the \emph{force of infection} $\lambda(t)$, defined as the per capita rate at which a susceptible individual acquires the infection.
+
+Consider two populations—say, susceptible individuals of size $N_1$ (i.e., $S(t)$) and infectious individuals of size $N_2$ (i.e., $I(t)$)—homogeneously distributed within a region of area $A$. 
+Under the assumption of random mixing, 
+the total number of contacts between the two populations per unit time is proportional to the product of their densities multiplied by the area, or equivalently:
+\begin{equation*}
+    \text{Total contacts per unit time} \propto \frac{N_1 N_2}{A}.
+\end{equation*}
+%----------------------------
+More generally, let $c(N(t))$ denote the \emph{per capita contact rate}—the average number of contacts made by a single individual per unit time—which may depend on the total population size $N(t) = S(t) + I(t) + R(t)$.
+Assuming random mixing, the probability that a randomly chosen contact partner is infectious is given by the prevalence (proportion of infectious individuals in the population):
+\begin{equation*}
+    \Pr(\text{contact is infectious}) = \frac{I(t)}{N(t)}.
+\end{equation*}
+Let $\phi \in [0, 1]$ denote the transmission probability per contact. 
+Then, the force of infection $\lambda(t)$ experienced by a single susceptible individual is given by the product of these three terms:
+\begin{equation}
+    \lambda(t) = \underbrace{c(N(t))}_{\text{contact rate}} \cdot \underbrace{\frac{I(t)}{N(t)}}_{\text{prob.\ partner is infectious}} \cdot \underbrace{\phi}_{\text{transmission prob.\ per contact}}.
+\end{equation}
+Consequently, the total incidence (number of new infections per unit time) is:
+\begin{equation*}
+    \lambda(t) S(t) = \phi\, c(N(t)) \frac{S(t) I(t)}{N(t)}.
+\end{equation*}
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Two Classical Special Cases}]
+The functional form of the per capita contact rate $c(N(t))$ determines the two fundamental transmission regimes in mathematical epidemiology:
+\begin{enumerate}
+    \item \textbf{Density-dependent (Mass-action) transmission:} \\
+    If the area $A$ is fixed, the number of contacts an individual makes per unit time scales linearly with the population density $N(t)/A$:
+    \begin{equation*}
+        c(N(t)) = \kappa \frac{N(t)}{A},
+    \end{equation*}
+    where $\kappa > 0$ is a proportionality constant. Substituting this into $\lambda(t)$ cancels $N(t)$ and yields:
+    \begin{equation*}
+        \lambda(t) = \left(\kappa \frac{N(t)}{A}\right) \frac{I(t)}{N(t)} \phi = \underbrace{\frac{\kappa \phi}{A}}_{\beta} I(t) = \beta I(t).
+    \end{equation*}
+    Here, the incidence is $\beta S(t) I(t)$, which is directly proportional to the number of infected individuals $I(t)$ (assuming fixed area $A$).
+
+    \item \textbf{Frequency-dependent (Standard) transmission:} \\
+    In many human populations, social structure limits the number of contacts per day regardless of total population size, so the contact rate is approximately constant:
+    \begin{equation*}
+        c(N(t)) = c_0 \quad (\text{constant}).
+    \end{equation*}
+    Substituting this into $\lambda(t)$ yields:
+    \begin{equation*}
+        \lambda(t) = \underbrace{c_0 \phi}_{\beta} \frac{I(t)}{N(t)} = \beta \frac{I(t)}{N(t)}.
+    \end{equation*}
+    Here, the incidence is $\beta \frac{S(t) I(t)}{N(t)}$, which depends on the \emph{fraction} (frequency) of infected individuals rather than their absolute count.
+\end{enumerate}
+\end{tcolorbox}
