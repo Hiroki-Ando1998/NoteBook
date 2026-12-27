@@ -1,43 +1,54 @@
-\contentsline {section}{\numberline {1}Introduction: The Environment At Risk}{3}{}%
-\contentsline {subsection}{\numberline {1.1}Environment Health}{3}{}%
-\contentsline {subsection}{\numberline {1.2}Environment for human health}{3}{}%
-\contentsline {section}{\numberline {2}Environment Epidemiology}{4}{}%
-\contentsline {subsection}{\numberline {2.1}Brief History of Environmenal Epdimiology}{5}{}%
-\contentsline {subsection}{\numberline {2.2}Causality in Epidemiologica Studies}{5}{}%
-\contentsline {subsection}{\numberline {2.3}Limitations of Environmental Epidemiology}{6}{}%
-\contentsline {section}{\numberline {3}Environment Toxicology}{6}{}%
-\contentsline {subsection}{\numberline {3.1}Why toxicology is important?}{6}{}%
-\contentsline {subsection}{\numberline {3.2}Terminology used in the Field of Toxicology}{7}{}%
-\contentsline {subsection}{\numberline {3.3}Links Between Toxicology and Risk Assessment}{7}{}%
-\contentsline {section}{\numberline {4}Environmental Policy and Regulation}{8}{}%
-\contentsline {subsection}{\numberline {4.1}Background of Environmental Policy Development}{8}{}%
-\contentsline {subsection}{\numberline {4.2}Principles of Environmental Policy Development}{9}{}%
-\contentsline {subsection}{\numberline {4.3}The Policy Cycle}{10}{}%
-\contentsline {subsection}{\numberline {4.4}Risk Assessment and Policy Development}{10}{}%
-\contentsline {subsection}{\numberline {4.5}Federal Agencies in Environmental Health}{11}{}%
-\contentsline {section}{\numberline {5}Zoonotic and Vector-Borne Diseases}{12}{}%
-\contentsline {subsection}{\numberline {5.1}Key Terms in Vector-Borne and Zoonotic Diseases}{12}{}%
-\contentsline {section}{\numberline {6}Toxic Metals and Elements}{12}{}%
-\contentsline {subsection}{\numberline {6.1}Environmental Sources and Routes of Exposure}{13}{}%
-\contentsline {subsection}{\numberline {6.2}Toxic Heavy Metals}{14}{}%
-\contentsline {subsection}{\numberline {6.3}Essential Metals with Potential for Toxicity}{14}{}%
-\contentsline {section}{\numberline {7}Pesticides and Other Organic Chemicals}{15}{}%
-\contentsline {section}{\numberline {8}Ionizing and Nonionizing Radiation}{15}{}%
-\contentsline {subsection}{\numberline {8.1}Health Effects of Exposure to Ionizing Radiation}{16}{}%
-\contentsline {section}{\numberline {9}Water Quality}{17}{}%
-\contentsline {subsection}{\numberline {9.1}Water Resources Terms}{17}{}%
-\contentsline {subsection}{\numberline {9.2}Waterborne Diseases}{17}{}%
-\contentsline {section}{\numberline {10}Air Quality}{18}{}%
-\contentsline {subsection}{\numberline {10.1}Brief History of Air Pollution}{18}{}%
-\contentsline {subsection}{\numberline {10.2}Causes of Air Pollution}{19}{}%
-\contentsline {subsection}{\numberline {10.3}Temperature Inversion}{19}{}%
-\contentsline {subsection}{\numberline {10.4}Health Effects of Air Pollution}{19}{}%
-\contentsline {subsection}{\numberline {10.5}Indoor Air Quality}{20}{}%
-\contentsline {subsection}{\numberline {10.6}Climate Change and Global Warming}{20}{}%
-\contentsline {section}{\numberline {11}Food Quality}{21}{}%
-\contentsline {subsection}{\numberline {11.1}Causes of foodborne diseases}{21}{}%
-\contentsline {section}{\numberline {12}Solid and Liquid Wastes}{22}{}%
-\contentsline {section}{\numberline {13}Occupational Health}{22}{}%
-\contentsline {subsection}{\numberline {13.1}Occupational Diseases}{22}{}%
-\contentsline {subsection}{\numberline {13.2}Causes of Occupational Diseases}{22}{}%
-\contentsline {section}{\numberline {14}Injuries With a Focus on Uninterntional Injuries and Deaths}{23}{}%
+\contentsline {section}{\numberline {1}Introduction: The Environment At Risk}{1}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Environment Health}{1}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Environment for human health}{1}{subsection.1.2}%
+\contentsline {section}{\numberline {2}Environment Epidemiology}{2}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Brief History of Environmenal Epdimiology}{3}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Causality in Epidemiologica Studies}{3}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Limitations of Environmental Epidemiology}{4}{subsection.2.3}%
+\contentsline {section}{\numberline {3}Environment Toxicology}{4}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Why toxicology is important?}{4}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Terminology used in the Field of Toxicology}{5}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Links Between Toxicology and Risk Assessment}{6}{subsection.3.3}%
+\contentsline {section}{\numberline {4}Environmental Policy and Regulation}{7}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Background of Environmental Policy Development}{7}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Principles of Environmental Policy Development}{7}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}The Policy Cycle}{8}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Risk Assessment and Policy Development}{9}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}Federal Agencies in Environmental Health}{9}{subsection.4.5}%
+\contentsline {section}{\numberline {5}Zoonotic and Vector-Borne Diseases}{10}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Key Terms in Vector-Borne and Zoonotic Diseases}{10}{subsection.5.1}%
+\contentsline {section}{\numberline {6}Toxic Metals and Elements}{10}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Environmental Sources and Routes of Exposure}{11}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Toxic Heavy Metals}{12}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Essential Metals with Potential for Toxicity}{12}{subsection.6.3}%
+\contentsline {section}{\numberline {7}Pesticides and Other Organic Chemicals}{13}{section.7}%
+\contentsline {section}{\numberline {8}Ionizing and Nonionizing Radiation}{13}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Health Effects of Exposure to Ionizing Radiation}{14}{subsection.8.1}%
+\contentsline {section}{\numberline {9}Water Quality}{15}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Terms used in Water}{15}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}Waterborne and Water-Based Diseases}{16}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}What makes a good indicator}{17}{subsection.9.3}%
+\contentsline {subsection}{\numberline {9.4}in-vitro Testing}{17}{subsection.9.4}%
+\contentsline {subsection}{\numberline {9.5}\textit {In Vivo} Testing}{18}{subsection.9.5}%
+\contentsline {section}{\numberline {10}Air Quality}{19}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Brief History of Air Pollution}{20}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}Causes of Air Pollution}{20}{subsection.10.2}%
+\contentsline {subsection}{\numberline {10.3}Temperature Inversion}{20}{subsection.10.3}%
+\contentsline {subsection}{\numberline {10.4}Health Effects of Air Pollution}{21}{subsection.10.4}%
+\contentsline {subsection}{\numberline {10.5}Indoor Air Quality}{21}{subsection.10.5}%
+\contentsline {subsection}{\numberline {10.6}Climate Change and Global Warming}{21}{subsection.10.6}%
+\contentsline {subsection}{\numberline {10.7}Air Sampling}{22}{subsection.10.7}%
+\contentsline {subsection}{\numberline {10.8}Total Dust and Respiratory Dust}{23}{subsection.10.8}%
+\contentsline {section}{\numberline {11}Food Quality}{26}{section.11}%
+\contentsline {subsection}{\numberline {11.1}Causes of foodborne diseases}{26}{subsection.11.1}%
+\contentsline {section}{\numberline {12}Solid and Liquid Wastes}{27}{section.12}%
+\contentsline {section}{\numberline {13}Occupational Health}{27}{section.13}%
+\contentsline {subsection}{\numberline {13.1}Occupational Diseases}{27}{subsection.13.1}%
+\contentsline {subsection}{\numberline {13.2}Occupational Hyginene}{28}{subsection.13.2}%
+\contentsline {subsection}{\numberline {13.3}Causes of Occupational Diseases}{28}{subsection.13.3}%
+\contentsline {subsection}{\numberline {13.4}Safety Data Sheets (SDS)}{29}{subsection.13.4}%
+\contentsline {subsection}{\numberline {13.5}Biological Monitoring in Occupational Health}{30}{subsection.13.5}%
+\contentsline {subsection}{\numberline {13.6}Regulation and Standards}{30}{subsection.13.6}%
+\contentsline {section}{\numberline {14}Injuries With a Focus on Uninterntional Injuries and Deaths}{31}{section.14}%
+\contentsline {section}{\numberline {15}Regulation and Standards}{31}{section.15}%
+\contentsline {section}{\numberline {16}Monitoring Environmental Health}{31}{section.16}%
