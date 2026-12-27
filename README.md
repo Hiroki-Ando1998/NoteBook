@@ -1,3 +1,3 @@
 # NoteBook
 
-- [Infectious Disease Modeling](https://hiroki-ando1998.github.io/Notebook/<athematica-Modeling/00_Main.pdf)
+- [Infectious Disease Modeling](https://hiroki-ando1998.github.io/Notebook/Infectious%20Disease/Mathematical%20Modeling/00_Main.pdf)
