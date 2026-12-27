@@ -191,11 +191,10 @@ Let $\mathbf{K} = (K_{ij})$ be the next-generation matrix with entries $K_{ij} =
     \end{pmatrix}.
 \end{equation*}
 %-------------------------
-Note that $\mathbf{M}$ is related to $\mathbf{K}$ by a similarity transformation (with $\mathbf{N} = \mathrm{diag}(N_1, \dots, N_k)$), and hence shares the same spectral radius $R_0 = \rho(\mathbf{K})$. In terms of the final proportion infected in each group, $z_i := 1 - S_{i,\infty} / N_i$ (for $S_{i,0} \approx N_i$), the final size system becomes
+Note that $\mathbf{M}$ is related to $\mathbf{K}$ by a similarity transformation, and hence shares the same spectral radius $R_0 = \rho(\mathbf{K})$. In terms of the final proportion infected in each group, $z_i := 1 - S_{i,\infty} / N_i$ (for $S_{i,0} \approx N_i$), the final size system becomes
 \begin{equation*}
     z_i = 1 - \exp\!\left(-\sum_{j=1}^k M_{ij} z_j\right),
     \qquad i = 1, \dots, k.
 \end{equation*}
-In particular, if $\mathbf{K}$ is written directly in terms of infected \emph{proportions} rather than counts (as is common in epidemic final-size literature), then $M_{ij}$ is simply the $(i, j)$ entry of that next-generation matrix, and the system is independent of the latent progression rates $\sigma_i$.
 
 
