@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+
+% --- パッケージの読み込みと余白設定 ---
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage[normalem]{ulem}
+
+\usepackage{titlesec} % 見出し（Section）の書式を制御するために使用
+\usepackage{lipsum}   % サンプルの文章を生成するために使用（不要なら削除可）
+\usepackage[margin=20mm]{geometry} % 上下左右の余白を20mmに設定
+\usepackage{indentfirst} % ★ 追加：全ての段落の先頭にインデントを入れる
+\usepackage[normalem]{ulem}
+
+
+% --- 見出しデザイン統一 ---
+\titleformat{\section}
+{\Large\bfseries}
+{\thesection}{1em}{}
+
+\titleformat{\subsection}
+{\large\bfseries}
+{\thesubsection}{1em}{}
+
+% --- 余白調整 ---
+\titlespacing*{\section}
+{0pt}{20pt}{10pt}
+
+\titlespacing*{\subsection}
+{0pt}{14pt}{6pt}
+
+
+\begin{document}
+
+
+% ==================================================
+\begin{center}
+    {\Large\bfseries EHS 375: Introduction to Environmental and Occupational Health}
+\end{center}
+
+\begin{flushright}
+    {\LARGE\bfseries Hiroki Ando}
+\end{flushright}
+
+\tableofcontents
+
+% ==================================================
+% Import
+% ==================================================
+\newpage
+\section*{\Huge Part 1: Background of the Field}
+\input{NB_Chapter_1.tex}
+\input{NB_Chapter_2.tex}
+\input{NB_Chapter_3.tex}
+\input{NB_Chapter_4.tex}
+% ==================================================
+\newpage
+\section*{\Huge Part 2: Agents of Envionmental Disease}
+\input{NB_Chapter_5.tex}
+\input{NB_Chapter_6.tex}
+\input{NB_Chapter_7.tex}
+\input{NB_Chapter_8.tex}
+% ==================================================
+\newpage
+\section*{\Huge Part 3: Applications of Environmental Health}
+\input{NB_Chapter_9.tex}
+\input{NB_Chapter_10.tex}
+\input{NB_Chapter_11.tex}
+\input{NB_Chapter_12.tex}
+\input{NB_Chapter_13.tex}
+\input{NB_Chapter_14.tex}
+
+\end{document}
