@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  26 DEC 2026 16:20
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  26 DEC 2026 18:16
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -906,17 +906,28 @@ LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 
 [31]
 
-[32])
+[32]) (./02_5_FinalSize.tex
 
-[33] (./03_1_Infection_History.tex) (./03_2_Incubation_time.tex
+[33]
 
-[34]) (./03_3_generation_interval.tex
+[34]
 
 [35]
 
 [36]
+LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
+(Font)              No change on input line 199.
+)
 
-[37]) (./03_4_Infectivity_Severity.tex
+[37] (./03_1_Infection_History.tex) (./03_2_Incubation_time.tex
+
+[38]) (./03_3_generation_interval.tex
+
+[39]
+
+[40]
+
+[41]) (./03_4_Infectivity_Severity.tex
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 21.
@@ -933,12 +944,12 @@ LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 39.
 
 
-[38]) (./03_5_Contact_rate.tex
+[42]) (./03_5_Contact_rate.tex
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 5.
 
 
-[39]
+[43]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 12.
@@ -953,12 +964,12 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 
 
 
-[40]
+[44]
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 59.
 
 
-[41]
+[45]
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 84.
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
@@ -967,34 +978,34 @@ LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 86.
 )
 
-[42] (./04_1_Branching_Model.tex
+[46] (./04_1_Branching_Model.tex
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 32.
 
 
-[43]
+[47]
 
-[44]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 127.
-
+[48]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 127.
 
 
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 127.
 
-[45]) (./04_2_Stochastic_SEIR.tex)
 
-[46] (./05_1_Outbreak_Detection.tex
+
+[49]) (./04_2_Stochastic_SEIR.tex)
+
+[50] (./05_1_Outbreak_Detection.tex
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 22.
 
 
-[47])
+[51])
 
-[48] (./05_2_Estimation_R0.tex
+[52] (./05_2_Estimation_R0.tex
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <12> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9> not available
@@ -1016,9 +1027,9 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 
 
 
-[49])
+[53])
 
-[50] (./06_1_Rt.tex
+[54] (./06_1_Rt.tex
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 34.
 LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
@@ -1031,15 +1042,15 @@ LaTeX Font Info:    Kanji font shape `JY2/gt/m/it' undefined
 (Font)              No change on input line 35.
 )
 
-[51]
+[55]
 
-[52] (./08_1_basic.tex)
+[56] (./08_1_basic.tex)
 
-[53]
+[57]
 
-[54]
+[58]
 
-[55] (./00_Main_Modeling.aux)
+[59] (./00_Main_Modeling.aux)
  ***********
 pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2025-06-01> patch level 1
@@ -1050,15 +1061,15 @@ L3 programming layer <2025-06-09>
 LaTeX Warning: There were undefined references.
 
 Package rerunfilecheck Info: File `00_Main_Modeling.out' has not changed.
-(rerunfilecheck)             Checksum: AB979671D2FE6DB00A37CA4AC97D9AB6;18242.
+(rerunfilecheck)             Checksum: 267C431D3FB5A9ABB8FE34AA47192F56;19147.
  ) 
 Here is how much of TeX's memory you used:
- 25570 strings out of 468532
- 488910 string characters out of 5452771
- 980125 words of memory out of 5000000
- 53676 multiletter control sequences out of 15000+600000
+ 25580 strings out of 468532
+ 489105 string characters out of 5452771
+ 981048 words of memory out of 5000000
+ 53683 multiletter control sequences out of 15000+600000
  712051 words of font info for 140 fonts, out of 8000000 for 9000
  929 hyphenation exceptions out of 8191
- 99i,17n,105p,874b,609s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,17n,105p,874b,607s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 00_Main_Modeling.dvi (57 pages, 390484 bytes).
+Output written on 00_Main_Modeling.dvi (61 pages, 422276 bytes).

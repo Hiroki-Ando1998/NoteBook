@@ -1,0 +1,201 @@
+
+\subsection{Final Size Equation}
+The final size equation relates the final susceptible population $S_\infty := \lim_{t \to \infty} S(t)$ 
+to the basic reproduction number $R_0$ in a closed population without demographic turnover:
+
+\begin{equation*}
+    \ln\!\left(\frac{S_\infty}{S_0}\right) = -R_0\left(1 - \frac{S_\infty}{N}\right),
+    \qquad \text{or} \qquad
+    z = 1 - e^{-R_0 z} \quad (S_0 \approx N).
+\end{equation*}
+It is used to quantify the total burden of an epidemic (including overshoot beyond the herd-immunity threshold) without solving the full ODE system numerically, 
+to evaluate the impact of interventions that reduce $R_0$, and to estimate $R_0$ from post-epidemic seroprevalence data.
+A key feature of the final size equation is its \textbf{structural robustness}: 
+provided that the population is closed and homogeneously mixing with a constant infection inflow distribution $\mathbf{f}$, 
+its functional form remains identical to that of the basic SIR model regardless of the number or structure (serial, branching, or cyclic) of post-infection compartments. 
+Although intermediate stages alter the transient epidemic dynamics, 
+all details of post-infection transitions are absorbed into the single scalar $R_0$.
+
+
+\subsubsection{Standard SEIR Model}
+\begin{align*}
+    \frac{dS}{dt} &= -\beta S I, \\
+    \frac{dE}{dt} &= \beta S I - \sigma E, \\
+    \frac{dI}{dt} &= \sigma E - \gamma I, \\
+    \frac{dR}{dt} &= \gamma I,
+\end{align*}
+with constant total population $N = S + E + I + R$ and initial conditions $S(0) = S_0$, $E(0) = E_0$, $I(0) = I_0$, $R(0) = 0$.
+%-----------------------
+Dividing the first equation by $S(t)$ and integrating from $t = 0$ to $\infty$ yields
+\begin{equation*}
+    \ln\!\left(\frac{S_\infty}{S_0}\right) = -\beta \int_0^\infty I(t)\, dt,
+\end{equation*}
+where $S_\infty := \lim_{t \to \infty} S(t)$. Adding the equations for $S$, $E$, and $I$ gives
+\begin{equation*}
+    \frac{d}{dt}(S + E + I) = -\gamma I.
+\end{equation*}
+%-----------------
+Integrating from $0$ to $\infty$ and using $E(\infty) = I(\infty) = 0$ along with $S_0 + E_0 + I_0 = N$, we obtain
+\begin{align*}
+(S_\infty + E_\infty + I_\infty) - (S_0 + E_0 + I_0) &= -\gamma \int_0^\infty I(t)\, dt \\
+S_\infty - N &= -\gamma \int_0^\infty I(t)\, dt
+\end{align*}
+%------------------------
+Substituting this back into the first integral gives the final size equation:
+\begin{equation*}
+    \ln\!\left(\frac{S_\infty}{S_0}\right) = -\frac{\beta}{\gamma}(N - S_\infty) = -R_0\left(1 - \frac{S_\infty}{N}\right).
+\end{equation*}
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Final Size Equation for SEIR Model}]
+In the limit $S_0 \approx N$, setting $z := 1 - S_\infty / N$ (the final proportion infected) yields the classic form
+\begin{equation*}
+    z = 1 - e^{-R_0 z}.
+\end{equation*}
+\end{tcolorbox}
+
+
+\subsubsection{Standard SEAIR Model}
+Consider a closed-population SEAIR model in which all newly infected individuals progress sequentially through the exposed ($E$), asymptomatic ($A$), and symptomatic ($I$) stages before recovering ($R$):
+\begin{align*}
+    \frac{dS}{dt} &= -S(\beta_A A + \beta_I I), \\
+    \frac{dE}{dt} &= S(\beta_A A + \beta_I I) - \sigma E, \\
+    \frac{dA}{dt} &= \sigma E - \epsilon A, \\
+    \frac{dI}{dt} &= \epsilon A - \gamma_I I, \\
+    \frac{dR}{dt} &= \gamma_I I,
+\end{align*}
+with constant total population $N = S + E + A + I + R$.
+Dividing the equation for $S$ by $S(t)$ and integrating from $t = 0$ to $\infty$ yields
+\begin{equation*}
+    \ln\!\left(\frac{S_\infty}{S_0}\right) = -\beta_A \int_0^\infty A(t)\, dt - \beta_I \int_0^\infty I(t)\, dt,
+\end{equation*}
+%------------------------------
+Adding the equations for $S$, $E$, $A$, and $I$ gives
+\begin{equation*}
+    \frac{d}{dt}(S + E + A + I) = -\gamma_I I.
+\end{equation*}
+Integrating from $0$ to $\infty$ and using $E(\infty) = A(\infty) = I(\infty) = 0$ along with $S_0 + E_0 + A_0 + I_0 = N$, we obtain
+\begin{equation*}
+    \int_0^\infty I(t)\, dt = \frac{N - S_\infty}{\gamma_I}.
+\end{equation*}
+From the differential equation for $I(t)$, we have
+\begin{equation*}
+    \int_0^\infty \frac{dI}{dt}\, dt = \epsilon \int_0^\infty A(t)\, dt - \gamma_I \int_0^\infty I(t)\, dt.
+\end{equation*}
+%--------------------------------
+Assuming initial conditions $A(0) = I(0) \approx 0$ (e.g., $E_0 > 0$, $S_0 + E_0 = N$), integrating the equations for $I$ and $A$ from $0$ to $\infty$ yields
+\begin{align*}
+    0 = \epsilon \int_0^\infty A(t)\, dt - \gamma_I \int_0^\infty I(t)\, dt
+    &\implies \int_0^\infty A(t)\, dt = \frac{\gamma_I}{\epsilon}\int_0^\infty I(t)\, dt = \frac{N - S_\infty}{\epsilon}, \\[6pt]
+    0 = \sigma \int_0^\infty E(t)\, dt - \epsilon \int_0^\infty A(t)\, dt
+    &\implies \int_0^\infty E(t)\, dt = \frac{\epsilon}{\sigma}\int_0^\infty A(t)\, dt = \frac{N - S_\infty}{\sigma}.
+\end{align*}
+%--------------------------------
+Substituting the integrals of $A(t)$ and $I(t)$ into the first equation gives the final size equation:
+\begin{equation*}
+    \ln\!\left(\frac{S_\infty}{S_0}\right)
+    = -\left(\frac{\beta_A N}{\epsilon} + \frac{\beta_I N}{\gamma_I}\right)\left(1 - \frac{S_\infty}{N}\right)
+    = -R_0\left(1 - \frac{S_\infty}{N}\right),
+\end{equation*}
+where $R_0 = \dfrac{\beta_A N}{\epsilon} + \dfrac{\beta_I N}{\gamma_I}$ is the basic reproduction number of the serial SEAIR model. 
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Final Size Equation for SEAIR Model}]
+In the limit $S_0 \approx N$, setting $z := 1 - S_\infty / N$ (the final proportion infected) yields
+    \begin{equation*}
+    z = 1 - e^{-R_0 z}.
+\end{equation*}
+Under the assumption of a closed population with a homogeneous susceptible class ($S$), 
+the functional form of the final size equation remains identical to that of the basic SIR model, 
+independent of the number of post-infection compartments incorporated into the system.
+\end{tcolorbox}
+
+\subsubsection{The Branching SEIAR Model}
+Consider a closed-population SEAIR model in which all newly infected individuals first enter a common exposed class ($E$) and subsequently progress at rate $\sigma$ to either the asymptomatic class ($A$, with probability $p \in [0, 1]$) or the symptomatic class ($I$, with probability $1 - p$):
+\begin{align*}
+    \frac{dS}{dt} &= -S(\beta_A A + \beta_I I), \\
+    \frac{dE}{dt} &= S(\beta_A A + \beta_I I) - \sigma E, \\
+    \frac{dA}{dt} &= p\sigma E - \gamma_A A, \\
+    \frac{dI}{dt} &= (1 - p)\sigma E - \gamma_I I, \\
+    \frac{dR}{dt} &= \gamma_A A + \gamma_I I,
+\end{align*}
+with constant total population $N = S + E + A + I + R$.
+%--------------------------------------------------------
+
+\noindent
+Dividing the first equation by $S(t)$ and integrating from $t = 0$ to $\infty$ yields
+\begin{equation*}
+    \ln\!\left(\frac{S_\infty}{S_0}\right) = -\beta_A \int_0^\infty A(t)\, dt - \beta_I \int_0^\infty I(t)\, dt.
+\end{equation*}
+Substituting $S(\beta_A A + \beta_I I) = -\frac{dS}{dt}$ into the equation for $E$ gives $\frac{dE}{dt} = -\frac{dS}{dt} - \sigma E$. Integrating from $0$ to $\infty$ with $E(\infty) = 0$ and negligible initial infected populations ($E_0, A_0, I_0 \approx 0$, so $S_0 \approx N$), we obtain
+\begin{equation*}
+    \sigma \int_0^\infty E(t)\, dt = S_0 - S_\infty.
+\end{equation*}
+Next, integrating the equations for $A$ and $I$ from $0$ to $\infty$ with $A(0) = I(0) = 0$ and $A(\infty) = I(\infty) = 0$ gives
+\begin{equation*}
+    \int_0^\infty A(t)\, dt = \frac{p}{\gamma_A}(S_0 - S_\infty),
+    \qquad
+    \int_0^\infty I(t)\, dt = \frac{1 - p}{\gamma_I}(S_0 - S_\infty).
+\end{equation*}
+Substituting these integrals into the first equation yields the final size equation:
+\begin{equation*}
+    \ln\!\left(\frac{S_\infty}{S_0}\right)
+    = -\left[p\,\frac{\beta_A N}{\gamma_A} + (1 - p)\,\frac{\beta_I N}{\gamma_I}\right]\left(\frac{S_0 - S_\infty}{N}\right)
+    = -R_0\left(1 - \frac{S_\infty}{N}\right),
+\end{equation*}
+where $R_0 = p\,\dfrac{\beta_A N}{\gamma_A} + (1 - p)\,\dfrac{\beta_I N}{\gamma_I}$ is the basic reproduction number of the model. 
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Final Size Equation for the branchingSEAIR Model}]
+In the limit $S_0 \approx N$, setting $z := 1 - S_\infty / N$ (the final proportion infected) yields
+    \begin{equation*}
+    z = 1 - e^{-R_0 z}.
+\end{equation*}
+\end{tcolorbox}
+
+
+\subsubsection{Heterogeneous tranmmission}
+Consider a closed-population SEIR model stratified into $k$ heterogeneous groups ($i = 1, \dots, k$), each with constant population size $N_i = S_i + E_i + I_i + R_i$:
+\begin{align*}
+    \frac{dS_i}{dt} &= -S_i \sum_{j=1}^k \beta_{ij} I_j, \\
+    \frac{dE_i}{dt} &= S_i \sum_{j=1}^k \beta_{ij} I_j - \sigma_i E_i, \\
+    \frac{dI_i}{dt} &= \sigma_i E_i - \gamma_i I_i, \\
+    \frac{dR_i}{dt} &= \gamma_i I_i.
+\end{align*}
+Dividing the first equation by $S_i(t)$ and integrating from $t = 0$ to $\infty$ yields
+\begin{equation*}
+    \ln\!\left(\frac{S_{i,\infty}}{S_{i,0}}\right) = -\sum_{j=1}^k \beta_{ij} \int_0^\infty I_j(t)\, dt.
+\end{equation*}
+Adding the equations for $S_j$, $E_j$, and $I_j$ gives $\frac{d}{dt}(S_j + E_j + I_j) = -\gamma_j I_j$. Integrating from $0$ to $\infty$ and using $E_{j,\infty} = I_{j,\infty} = 0$ along with $S_{j,0} + E_{j,0} + I_{j,0} = N_j$, we obtain
+\begin{equation*}
+    \int_0^\infty I_j(t)\, dt = \frac{N_j - S_{j,\infty}}{\gamma_j}.
+\end{equation*}
+Substituting this back into the first integral gives the system of final size equations:
+\begin{equation*}
+    \ln\!\left(\frac{S_{i,\infty}}{S_{i,0}}\right)
+    = -\sum_{j=1}^k \frac{\beta_{ij} N_j}{\gamma_j}\left(1 - \frac{S_{j,\infty}}{N_j}\right),
+    \qquad i = 1, \dots, k.
+\end{equation*}
+%---------------------
+Let $\mathbf{K} = (K_{ij})$ be the next-generation matrix with entries $K_{ij} = \dfrac{\beta_{ij} N_i}{\gamma_j}$ (the expected number of secondary infections in group $i$ caused by one infected individual in group $j$). 
+\begin{equation*}
+    \mathbf{K} =
+    \begin{pmatrix}
+        \dfrac{\beta_{11} N_1}{\gamma_1} & \dfrac{\beta_{12} N_1}{\gamma_2} & \cdots & \dfrac{\beta_{1k} N_1}{\gamma_k} \\[12pt]
+        \dfrac{\beta_{21} N_2}{\gamma_1} & \dfrac{\beta_{22} N_2}{\gamma_2} & \cdots & \dfrac{\beta_{2k} N_2}{\gamma_k} \\[10pt]
+        \vdots & \vdots & \ddots & \vdots \\[10pt]
+        \dfrac{\beta_{k1} N_k}{\gamma_1} & \dfrac{\beta_{k2} N_k}{\gamma_2} & \cdots & \dfrac{\beta_{kk} N_k}{\gamma_k}
+    \end{pmatrix},
+    \qquad
+    \mathbf{M} =
+    \begin{pmatrix}
+        \dfrac{\beta_{11} N_1}{\gamma_1} & \dfrac{\beta_{12} N_2}{\gamma_2} & \cdots & \dfrac{\beta_{1k} N_k}{\gamma_k} \\[12pt]
+        \dfrac{\beta_{21} N_1}{\gamma_1} & \dfrac{\beta_{22} N_2}{\gamma_2} & \cdots & \dfrac{\beta_{2k} N_k}{\gamma_k} \\[10pt]
+        \vdots & \vdots & \ddots & \vdots \\[10pt]
+        \dfrac{\beta_{k1} N_1}{\gamma_1} & \dfrac{\beta_{k2} N_2}{\gamma_2} & \cdots & \dfrac{\beta_{kk} N_k}{\gamma_k}
+    \end{pmatrix}.
+\end{equation*}
+%-------------------------
+Note that $\mathbf{M}$ is related to $\mathbf{K}$ by a similarity transformation (with $\mathbf{N} = \mathrm{diag}(N_1, \dots, N_k)$), and hence shares the same spectral radius $R_0 = \rho(\mathbf{K})$. In terms of the final proportion infected in each group, $z_i := 1 - S_{i,\infty} / N_i$ (for $S_{i,0} \approx N_i$), the final size system becomes
+\begin{equation*}
+    z_i = 1 - \exp\!\left(-\sum_{j=1}^k M_{ij} z_j\right),
+    \qquad i = 1, \dots, k.
+\end{equation*}
+In particular, if $\mathbf{K}$ is written directly in terms of infected \emph{proportions} rather than counts (as is common in epidemic final-size literature), then $M_{ij}$ is simply the $(i, j)$ entry of that next-generation matrix, and the system is independent of the latent progression rates $\sigma_i$.
+
+
