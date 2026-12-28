@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  27 DEC 2026 21:10
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  27 DEC 2026 21:15
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -617,34 +617,34 @@ Package pxjahyper Info: The setup for hyperref 'unicode' is NOT applied!
 Package: xurl 2022/01/09 v 0.10 modify URL breaks
 )
 \c@theorem=\count351
-LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 54.
+LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 55.
  (c:/texlive/2025/texmf-dist/tex/latex/psnfss/ot1ptm.fd
 File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
 ) (./Notebook.aux)
 \openout1 = `Notebook.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 54.
-LaTeX Font Info:    ... okay on input line 54.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 54.
-LaTeX Font Info:    ... okay on input line 54.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 54.
-LaTeX Font Info:    ... okay on input line 54.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 54.
-LaTeX Font Info:    ... okay on input line 54.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 54.
-LaTeX Font Info:    ... okay on input line 54.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 54.
-LaTeX Font Info:    ... okay on input line 54.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 54.
-LaTeX Font Info:    ... okay on input line 54.
-LaTeX Font Info:    Checking defaults for JY2/mc/m/n on input line 54.
-LaTeX Font Info:    ... okay on input line 54.
-LaTeX Font Info:    Checking defaults for JT2/mc/m/n on input line 54.
-LaTeX Font Info:    ... okay on input line 54.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 54.
-LaTeX Font Info:    ... okay on input line 54.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 54.
-LaTeX Font Info:    ... okay on input line 54.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 55.
+LaTeX Font Info:    ... okay on input line 55.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 55.
+LaTeX Font Info:    ... okay on input line 55.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 55.
+LaTeX Font Info:    ... okay on input line 55.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 55.
+LaTeX Font Info:    ... okay on input line 55.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 55.
+LaTeX Font Info:    ... okay on input line 55.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 55.
+LaTeX Font Info:    ... okay on input line 55.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 55.
+LaTeX Font Info:    ... okay on input line 55.
+LaTeX Font Info:    Checking defaults for JY2/mc/m/n on input line 55.
+LaTeX Font Info:    ... okay on input line 55.
+LaTeX Font Info:    Checking defaults for JT2/mc/m/n on input line 55.
+LaTeX Font Info:    ... okay on input line 55.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 55.
+LaTeX Font Info:    ... okay on input line 55.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 55.
+LaTeX Font Info:    ... okay on input line 55.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: dvips
@@ -684,47 +684,47 @@ Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: float package is loaded.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring OFF on input line 54.
+Package hyperref Info: Link coloring OFF on input line 55.
 (./Notebook.out) (./Notebook.out)
 \@outlinefile=\write4
 \openout4 = `Notebook.out'.
 
-LaTeX Font Info:    Trying to load font information for OT1+phv on input line 61.
+LaTeX Font Info:    Trying to load font information for OT1+phv on input line 62.
  (c:/texlive/2025/texmf-dist/tex/latex/psnfss/ot1phv.fd
 File: ot1phv.fd 2020/03/25 scalable font definitions for OT1/phv.
 )
 LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
-(Font)              scaled to size 16.62714pt on input line 61.
+(Font)              scaled to size 16.62714pt on input line 62.
 LaTeX Font Info:    Font shape `JY2/mc/m/n' will be
-(Font)              scaled to size 16.62714pt on input line 61.
+(Font)              scaled to size 16.62714pt on input line 62.
 LaTeX Font Info:    Font shape `JT2/mc/b/n' in size <17.28> not available
-(Font)              Font shape `JT2/mc/bx/n' tried instead on input line 61.
+(Font)              Font shape `JT2/mc/bx/n' tried instead on input line 62.
 LaTeX Font Info:    Font shape `JT2/mc/bx/n' in size <17.28> not available
-(Font)              Font shape `JT2/gt/m/n' tried instead on input line 61.
+(Font)              Font shape `JT2/gt/m/n' tried instead on input line 62.
 LaTeX Font Info:    Font shape `JT2/gt/m/n' will be
-(Font)              scaled to size 16.62714pt on input line 61.
+(Font)              scaled to size 16.62714pt on input line 62.
 LaTeX Font Info:    Font shape `JY2/mc/b/n' in size <17.28> not available
-(Font)              Font shape `JY2/mc/bx/n' tried instead on input line 61.
+(Font)              Font shape `JY2/mc/bx/n' tried instead on input line 62.
 LaTeX Font Info:    Font shape `JY2/mc/bx/n' in size <17.28> not available
-(Font)              Font shape `JY2/gt/m/n' tried instead on input line 61.
+(Font)              Font shape `JY2/gt/m/n' tried instead on input line 62.
 LaTeX Font Info:    Font shape `JY2/gt/m/n' will be
-(Font)              scaled to size 16.62714pt on input line 61.
+(Font)              scaled to size 16.62714pt on input line 62.
 LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
-(Font)              scaled to size 13.85594pt on input line 67.
+(Font)              scaled to size 13.85594pt on input line 68.
 LaTeX Font Info:    Font shape `JY2/mc/m/n' will be
-(Font)              scaled to size 13.85594pt on input line 67.
+(Font)              scaled to size 13.85594pt on input line 68.
 LaTeX Font Info:    Font shape `JT2/mc/b/n' in size <14.4> not available
-(Font)              Font shape `JT2/mc/bx/n' tried instead on input line 67.
+(Font)              Font shape `JT2/mc/bx/n' tried instead on input line 68.
 LaTeX Font Info:    Font shape `JT2/mc/bx/n' in size <14.4> not available
-(Font)              Font shape `JT2/gt/m/n' tried instead on input line 67.
+(Font)              Font shape `JT2/gt/m/n' tried instead on input line 68.
 LaTeX Font Info:    Font shape `JT2/gt/m/n' will be
-(Font)              scaled to size 13.85594pt on input line 67.
+(Font)              scaled to size 13.85594pt on input line 68.
 LaTeX Font Info:    Font shape `JY2/mc/b/n' in size <14.4> not available
-(Font)              Font shape `JY2/mc/bx/n' tried instead on input line 67.
+(Font)              Font shape `JY2/mc/bx/n' tried instead on input line 68.
 LaTeX Font Info:    Font shape `JY2/mc/bx/n' in size <14.4> not available
-(Font)              Font shape `JY2/gt/m/n' tried instead on input line 67.
+(Font)              Font shape `JY2/gt/m/n' tried instead on input line 68.
 LaTeX Font Info:    Font shape `JY2/gt/m/n' will be
-(Font)              scaled to size 13.85594pt on input line 67.
+(Font)              scaled to size 13.85594pt on input line 68.
  (./Notebook.toc
 LaTeX Font Info:    Font shape `JT2/mc/b/n' in size <10.95> not available
 (Font)              Font shape `JT2/mc/bx/n' tried instead on input line 1.
@@ -776,17 +776,17 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 
 [3]
 LaTeX Font Info:    Font shape `JT2/mc/b/n' in size <24.88> not available
-(Font)              Font shape `JT2/mc/bx/n' tried instead on input line 90.
+(Font)              Font shape `JT2/mc/bx/n' tried instead on input line 91.
 LaTeX Font Info:    Font shape `JT2/mc/bx/n' in size <24.88> not available
-(Font)              Font shape `JT2/gt/m/n' tried instead on input line 90.
+(Font)              Font shape `JT2/gt/m/n' tried instead on input line 91.
 LaTeX Font Info:    Font shape `JT2/gt/m/n' will be
-(Font)              scaled to size 23.94002pt on input line 90.
+(Font)              scaled to size 23.94002pt on input line 91.
 LaTeX Font Info:    Font shape `JY2/mc/b/n' in size <24.88> not available
-(Font)              Font shape `JY2/mc/bx/n' tried instead on input line 90.
+(Font)              Font shape `JY2/mc/bx/n' tried instead on input line 91.
 LaTeX Font Info:    Font shape `JY2/mc/bx/n' in size <24.88> not available
-(Font)              Font shape `JY2/gt/m/n' tried instead on input line 90.
+(Font)              Font shape `JY2/gt/m/n' tried instead on input line 91.
 LaTeX Font Info:    Font shape `JY2/gt/m/n' will be
-(Font)              scaled to size 23.94002pt on input line 90.
+(Font)              scaled to size 23.94002pt on input line 91.
  (./NB_Chapter_1.tex
 LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
 (Font)              scaled to size 11.54663pt on input line 3.
@@ -844,7 +844,7 @@ Overfull \hbox (9.10472pt too wide) in paragraph at lines 53--54
 [13])
 
 [14]
-Overfull \hbox (20.57793pt too wide) in paragraph at lines 104--104
+Overfull \hbox (20.57793pt too wide) in paragraph at lines 105--105
 |\OT1/phv/b/n/24.88 Part 3: Ap-pli-ca-tions of En-vi-ron-men-tal Health| 
  []
 
@@ -1054,14 +1054,18 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 426.
 
 
-[43]) (./NB_Monitoring_02.tex
+[43]
+File: Picture_A_Strategy_for_assessing_exposure.png Graphic file (type bmp)
+ <Picture_A_Strategy_for_assessing_exposure.png>) (./NB_Monitoring_02.tex
+
+[44]
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 8.
 
 
-[44])
+[45])
 
-[45] (./Notebook.aux)
+[46] (./Notebook.aux)
  ***********
 pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2025-06-01> patch level 1
@@ -1071,12 +1075,12 @@ Package rerunfilecheck Info: File `Notebook.out' has not changed.
 (rerunfilecheck)             Checksum: 64BD3AC9364985322C31FB968986567E;18662.
  ) 
 Here is how much of TeX's memory you used:
- 25608 strings out of 468532
- 488392 string characters out of 5452771
- 977619 words of memory out of 5000000
- 53715 multiletter control sequences out of 15000+600000
+ 25621 strings out of 468532
+ 488863 string characters out of 5452771
+ 977742 words of memory out of 5000000
+ 53724 multiletter control sequences out of 15000+600000
  705171 words of font info for 122 fonts, out of 8000000 for 9000
  929 hyphenation exceptions out of 8191
- 99i,14n,105p,1162b,660s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,14n,105p,1162b,658s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Notebook.dvi (48 pages, 289464 bytes).
+Output written on Notebook.dvi (49 pages, 290000 bytes).
