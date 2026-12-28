@@ -1,0 +1,117 @@
+
+\section{Introduction}
+
+\subsection{Background of QMRA}
+The virulence of human pathogens is continuously shaped and favored by evolutionary interactions between pathogens and host populations. 
+Because pathogens constantly adapt to maximize their transmission and survival within hosts, virulence will always remain a critical and enduring public health concern.
+In the United States, the burden of foodborne and waterborne diseases is substantial. 
+Early estimates suggest that approximately 38 million cases of foodborne infectious disease occur annually due to unidentified agents alone. 
+Broader assessments place the total burden at roughly 46 million cases of foodborne illness every year, with other foundational estimates citing around 40 million cases from food and roughly 19 million cases originating from drinking water. 
+These figures highlight the pervasive nature of microbial exposure through everyday ingestion pathways, 
+as documented in public health surveillance reports (\url{https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6022a5.htm} and \url{https://pubmed.ncbi.nlm.nih.gov/18020305/}).
+
+Notably, these estimated figures typically show a substantial discrepancy from reported outbreak sizes 
+due to underreporting, incomplete surveillance, and the fact that many affected individuals do not seek medical attention. 
+For instance, a study conducted in the United Kingdom indicated that 
+for every reported outbreak case, the total number of cases seeking medical attention can be 10 to 500 times greater (ranging from a ratio of 10:1 to as high as 500:1), 
+depending heavily on the specific microbial agent involved. 
+For both waterborne and foodborne illnesses, 
+there is a high likelihood that the true level of endemic illness is substantially greater than the number of cases recorded during recognized outbreaks. 
+To achieve a more accurate evaluation of disease burden and inform effective public health interventions,
+it is essential to incorporate exposure assessment of microbials in sources (e.g., water) and dose--response modeling---the core components of QMRA.
+
+\subsection{Microbial Agents,Transmission, and Diseases}
+
+Microbial agents of concern in QMRA span several distinct biological classifications. 
+Structural differences of the agens is key infomration for understanding 
+how these agents behave in the host, 
+how they persist in the environment, and 
+how they resist to water treatment and disinfection processes.
+Understanding how pathogens enter and persist in the aquatic environment is central to transmission modeling. 
+\begin{itemize}
+  \item \textbf{Waterborne pathogens} are those that are excreted or secreted by humans or animals and subsequently enter water supplies via fecal contamination or other bodily discharges. 
+In the United States, approximately half of all reported waterborne disease outbreaks are associated with untreated groundwater, 
+frequently resulting from subsurface contamination such as leakage from septic tanks and landfills. 
+ \item \textbf{Water-based pathogens} are microorganisms whose natural habitat is the aquatic environment itself, or which are capable of multiplying and growing within water systems (such as biofilms or premise plumbing) without requiring a mammalian host for their primary lifecycle.
+ \item \textbf{Prokaryotes} comprise Bacteria and Archaea, which are unicellular organisms lacking a membrane-bound nucleus (e.g., \textit{Escherichia coli} and \textit{Vibrio cholerae}). 
+ \item \textbf{Eukaryotes} belong to the domain Eukarya and possess an organized, membrane-bound cell nucleus along with complex internal organelles; important eukaryotic pathogens include protozoan parasites such as \textit{Giardia} and \textit{Cryptosporidium}. 
+ \item \textbf{Protists} generally refer to eukaryotic microbes other than algae and fungi. Beyond cellular organisms, QMRA also addresses acellular infectious agents. 
+ \item \textbf{Viruses} are obligate intracellular parasites consisting of genetic material (DNA or RNA) encased in a protein coat (and sometimes a lipid envelope), requiring a host cell's machinery to replicate. 
+ \item \textbf{Prions} represent an even simpler structural class, consisting solely of misfolded infectious proteins without any nucleic acid genome.
+\end{itemize}
+
+In describing the outcomes of exposure to these agents, several clinical terms require precise distinction. 
+\textbf{Infection} refers to the invasion, colonization, and multiplication of a pathogen within a host organism, which may or may not result in observable symptoms. 
+\textbf{Disease} denotes a pathological condition in which the infection disrupts normal physiological functioning, producing detectable clinical signs or physiological damage. 
+\textbf{Illness} is often used to describe the subjective or clinically manifested state of experiencing symptoms associated with the disease (such as diarrhea, vomiting, or fever). 
+\textbf{Virulence} is defined as the degree of intensity or severity of the disease produced by a particular pathogen.
+
+Microorganisms have two biological and toxicological features that makes  
+applying traditional chemical risk assessment frameworks directly to microbial pathogens inappropriate.
+Microbial risk assessment is primarily concerned with \textbf{\uline{acute effects}}. 
+A single exposure event to a pathogen can rapidly lead to infection and illness within hours or days, depending on the agent's incubation period.
+In contrast, chemical risk assessment frequently focuses on chronic exposure—where cumulative, low-level doses over a lifetime gradually increase the risk of outcomes such as cancer or organ toxicity.
+Furthermore, the dose-response relationships differ conceptually regarding the existence of a threshold. 
+Microbial risk assessment generally adopts \textbf{\uline{a non-threshold (or single-hit) assumption}}.
+In classical non-cancer chemical toxicology, it is often assumed that a threshold dose exists below which no adverse effect occurs due to the body's metabolic detoxification and repair mechanisms. 
+Additionally, unlike static chemical concentrations, microorganisms can replicate in the environment or within food matrices, can be transmitted secondarily from person to person, and are subject to host immunity that varies over time.
+
+
+\subsection{Overview of Risk Analysis and Assessment}
+A foundational goal in environmental health is to 
+(1) recognize and classify the major types of chemical and biological agents capable of inducing disease in the public, 
+(2) evaluate exposure levels, and 
+(3) understand the basic mechanisms by which these agents cause adverse health effects. 
+(4) identify effective control methods to reduce public exposures to acceptable levels. 
+Within this broader discipline, it is critical to distinguish between a hazard and a risk. 
+A \textbf{hazard} is defined as the intrinsic capability of a substance or agent to cause an adverse effect, 
+whereas \textbf{risk} refers to the probability that this hazard will actually manifest under specific exposure conditions.
+
+To systematically address these threats, 
+\textbf{\uline{risk analysis}} aims to identify and estimate risk in order to minimize its impact on society and public health. 
+It consists of three interconnected branches: \textbf{\uline{risk assessment, risk communication, and risk management}}. 
+Of these, risk assessment serves as the analytical core. 
+It is the qualitative or quantitative estimation of the probability and potential magnitude of adverse health effects associated with the exposure of individuals or populations to hazards. Fundamentally, risk assessment seeks to answer three core questions: 
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Essential Questions of Risk Assessment}]
+\begin{itemize}
+    \item What can happen (possibility)?
+    \item How likely these outcomes are (probability)?
+    \item If they occur, What the consequences will be (impact)?
+\end{itemize}
+\end{tcolorbox}
+Beyond characterizing threats, 
+risk assessment enables decision makers to evaluate existing and new technologies for hazard prevention and mitigation, perform cost-benefit analyses 
+for contaminated site cleanups or treatment options, construct ``what-if'' scenarios to compare remedial alternatives, and establish appropriate regulatory standards. 
+Ultimately, this information provides an effective framework for determining the relative urgency of public health problems and allocating resources efficiently by weighing the magnitude of risks against the costs and benefits of corrective actions.
+
+
+\subsection{The Four Components of Risk Assessment}
+The standard risk assessment framework comprises four sequential components: hazard identification, exposure assessment, dose--response assessment, and risk characterization. 
+\uline{Hazard identification} involves defining the hazard and the nature of the harm it causes—for instance, identifying a specific contaminant and documenting its adverse effects on humans through literature reviews and epidemiological studies. For infectious diseases, this step is often complicated by the presence of asymptomatic carriers, who can transmit pathogens without exhibiting clinical illness.
+
+\uline{Exposure assessment} estimates the concentrations of chemical hazards or pathogens in the environment and determines their rate of intake by characterizing exposure intensity, frequency, and duration. 
+Two concepts are central to this stage: the exposure pathway, which describes the course a hazardous agent takes from a source to a receptor (such as a human or animal) via environmental media (air, soil, or water); and the exposure route (or intake pathway), which refers to the physiological mechanism of transfer, typically inhalation, ingestion, or dermal contact.
+
+\uline{Dose--response assessment} quantifies the adverse effects arising from exposure to a hazardous agent as a function of the degree of exposure. 
+The overarching objective is to establish a mathematical relationship linking the amount of a toxicant or microorganism to which a human is exposed to the probability or severity of an adverse health outcome.
+
+\uline{Risk characterization} integrates the preceding steps to estimate the potential impact—such as human illness or death—based on both the severity of the agent's effects and the magnitude of exposure,
+thereby predicting the frequency and severity of outcomes in exposed populations. 
+Because every stage introduces uncertainty, risk characterization must explicitly incorporate these uncertainties using tools such as sensitivity analyses and Monte Carlo simulations. 
+Major sources of uncertainty commonly include extrapolation from high to low doses, extrapolation from animal models to human responses, extrapolation across different routes of exposure, limitations of analytical detection methods, and imperfections in exposure estimates.
+
+\subsection{Comparative Risk Assessment}
+
+Risk assessment is not an absolute procedure carried out in a vacuum; rather, it is an evaluative, multifaceted, and comparative process. Generally, comparing risks along a single quantitative dimension is unhelpful when those risks are widely perceived as qualitatively different. Meaningful insights emerge from analyses that address the shape, variability, and context of the risk distribution. Consequently, qualitative factors affecting how risks are perceived and evaluated must be accounted for when selecting risks for comparison. Closely related to this prioritization is the \textit{de minimis} principle, which holds that certain levels of risk are so trivial that they are not worth regulating or expending resources to address.
+
+\subsection{Risk Communication and Risk Perception}
+
+Risk communication is an interactive process of information and opinion exchange among individuals, groups, and institutions, encompassing the transfer of risk information from expert to non-expert audiences. Rather than dismissing public concerns as ``irrational'' simply because they are not solely fact-based, effective risk communication acknowledges and respects the affective motivators underlying those perceptions, thereby helping individuals make more informed and ultimately healthier choices. Informed by insights from risk perception, risk communication remains a powerful yet frequently neglected tool in public health.
+
+Understanding public perception requires examining ``outrage'' factors—the qualitative attributes that explain why the public may react far more strongly to a minor, unfamiliar chemical hazard (often illustrated by the classic contrast between ``dimethyl meatloaf'' and peanut butter) than to a familiar dietary risk. For instance, voluntary risks are generally much more acceptable than coerced risks because they generate less outrage, and individuals perceive risks as smaller when they feel they have personal control over prevention and mitigation, or when they make a conscious choice (such as using a mobile phone while driving). Familiarity and origin also shape perception: exotic, high-technology facilities and human-made hazards (such as nuclear power) provoke far greater outrage than familiar environments (like the home) or natural hazards (such as ultraviolet radiation). Furthermore, risks characterized by high dread—such as cancer compared to heart disease—illustrate the affect heuristic, where intuitive feelings strongly govern risk judgment. Other influential factors include fairness, procedural transparency (process), morality, diffusion of the risk in time and space, heightened vulnerability of children, novelty of the risk, personal relevance (``can it happen to me?''), and general awareness, as more mentally accessible risks evoke greater concern. Conversely, risk concern diminishes when people perceive a clear risk-benefit tradeoff or when they maintain high trust in the institutions managing the hazard.
+
+\subsection{Risk Management}
+
+Risk management addresses the central policy question of ``what is safe?'' by evaluating various regulatory, technological, and policy options in light of risk assessment findings and societal values. Guidelines from agencies such as the USEPA and USDA emphasize several key domains where Quantitative Microbial Risk Assessment (QMRA) directly supports risk management: screening potential hazards, risk ranking, product pathway analyses, evaluating risk-risk trade-offs, assessing geographic risks, integrating sustainability assessment components, and conducting threat and vulnerability assessments for bioterrorism. Rather than pursuing an unattainable goal of zero risk or simply labeling hazards as ``acceptable,'' modern risk management frames decisions around tolerable risk—defined as the level of risk that society can accept given prevailing economic costs, social expectations, and scientific constraints.
+
