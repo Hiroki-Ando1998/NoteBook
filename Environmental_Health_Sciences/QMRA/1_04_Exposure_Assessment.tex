@@ -1,0 +1,68 @@
+\section{Exposure Assessment}
+A foundational principle in toxicology and risk assessment is that \textbf{no exposure equals no risk}. 
+Exposure assessment therefore seeks to 
+(1) characterize the point of exposure, setting, and scenario
+(2) identify the relevant exposure pathways
+(3) estimate the amount and statistical distribution of the agent; and ultimately 
+(4) quantify the magnitude, frequency, and duration of contact between a hazardous agent and a receptor population. 
+
+In everyday life, humans encounter potential hazards from a wide array of sources, 
+including consumer products, clothing, residential and recreational water, indoor and outdoor air, food and food packaging, beverages, toys, furniture, carpeting, paint and building materials, tobacco smoke, household dust containing chemicals shed from consumer products, and outdoor soil (including soil tracked indoors).
+A complete exposure pathway links \uline{five essential elements}: 
+a source of exposure; 
+an environmental medium and transport mechanism (such as movement through groundwater); 
+a point of exposure (such as a private well); 
+a route of exposure (ingestion, inhalation, or dermal contact); and 
+a receptor population (an individual or group potentially or actually exposed).
+
+
+\subsection{Mathematical Expression of Microbial Exposure}
+The key characteristic differentiating microorganisms from chemical agents in exposure assessment is that pathogens exist as discrete particles, often at sufficiently low densities that uniform concentration assumptions break down. 
+Statistical distributions are explicitly used to model microbial exposure. 
+When organisms are randomly and uniformly distributed in a medium, 
+the number of organisms $N$ observed in a sample of volume $V$ with average concentration $\mu$ follows a Poisson distribution. 
+The probability that the organism count lies between a lower limit $N_L$ and an upper limit $N_U$ is given by:
+\begin{equation}
+P(N_L \le x \le N_U) = \sum_{N=N_L}^{N_U} \frac{(\mu V)^N}{N!} \exp(-\mu V),
+\end{equation}
+where the expected number of organisms is $N = \mu V$. 
+In the special case where the upper limit extends to infinity, $P(N_L \le x < \infty)$, this cumulative tail probability can be evaluated using the incomplete gamma function.
+%-----------------------------
+Parameters such as the average concentration $\mu$ are estimated from collected datasets 
+using Baysian approach or maximum likelihood estimation (MLE). 
+For direct count assays that include upper censoring limits—such as plates classified as ``too numerous to count'' (TNTC)—the likelihood function incorporates the cumulative probability of observing a count at or above the upper reporting limit.
+
+When microbial densities are estimated via quantal assays (such as the most probable number, or MPN, method), 
+a known volume $V_i$ of sample is examined \uline{solely for the presence or absence} of organisms. Assuming the method is capable of detecting a single viable microorganism, the probability $\pi_i$ of a positive detection in dilution set $i$ is:
+\begin{equation}
+\pi_i = 1 - \exp(-\mu V_i).
+\end{equation}
+For any given dilution set $i$ consisting of $n_i$ trials, the probability of observing $P_i$ positive replicates follows the binomial distribution:
+\begin{equation}
+P(P_i) = \frac{n_i!}{P_i!(n_i - P_i)!} \pi_i^{P_i} (1 - \pi_i)^{n_i - P_i}.
+\end{equation}
+In routine analytical practice, where the same set of dilutions and tube counts are applied repeatedly, bias-correction analyses indicate that estimation bias for typical dilution series can be reduced by approximately 90\%.
+
+
+\subsection{Goodness of Fit and Confidence Intervals}
+Assessing whether collected microbial data conform to a Poisson distribution depends on the structure of the dataset. When only a single sample (with replicates) is available, homogeneity is commonly evaluated using the index of dispersion ($D^2$ test), which approximates a $\chi^2$ distribution. For multiple samples without replicates, a likelihood ratio (LR) test is used to evaluate the null hypothesis that all samples originate from a Poisson distribution with a constant mean density $\mu_{\mathrm{ML}}$ (model $L_0$, where $N_i \sim \mathrm{Poisson}(\mu_{\mathrm{ML}} V_i)$) against the alternative hypothesis that each sample has its own distinct mean density $\mu_{\mathrm{ML}, i}$ (model $L_1$).
+
+When multiple samples are analyzed with multiple replicates per sample, testing proceeds sequentially using an extended $D^2$ (or Kolmogorov--Smirnov) test alongside an LR test. First, within-sample replication is tested to verify whether counts follow a Poisson distribution—thereby evaluating within-sample heterogeneity (noting that in some analytical contexts, measurement error may instead follow a normal distribution). If within-sample replication is consistent with a Poisson process, a subsequent LR test determines whether significant differences exist between samples, enabling separate modeling of within- and between-sample variation. Similar LR or $\chi^2$ goodness-of-fit procedures are applied directly to MPN datasets. Once parameters are estimated, exact confidence intervals can be computed directly from the Poisson distribution; although approximate intervals derived from LR tests were historically used, exact computation is now preferred given modern computing power.
+
+\subsection{Alternative Distributions for Variability and Heterogeneity}
+
+Environmental microbial data frequently exhibit overdispersion—greater variance than predicted by a simple Poisson model—reflecting true heterogeneity. In quantitative risk assessment, it is essential to distinguish between variability, which represents an irreducible level of spread in a population or environment (such as place-to-place variation), and uncertainty, which stems from a lack of accurate information and can be reduced by collecting additional samples.
+
+Many alternatives to the Poisson distribution are formulated as compound (mixture) distributions:
+\begin{equation}
+P(x) = \int_0^\infty P_P(x \mid \mu)\, h(\mu)\, d\mu,
+\end{equation}
+where $P_P(x \mid \mu)$ is the Poisson probability mass function and $h(\mu)$ is a mixing distribution describing the variability of the mean density across samples. Different choices for $h(\mu)$ yield distinct flexible models:
+The negative binomial (NB) distribution, the Poisson-lognormal (PLN) distribution,
+the Poisson-inverse Gaussian (PIG) distribution, and the three-parameter Poisson-generalized inverse Gaussian (P-GIG) distribution 
+When comparing candidate distributions, likelihood ratio tests are appropriate for nested models, testing the null hypothesis that the simpler distribution fits the data as adequately as the more complex model. For comparing non-nested or structurally diverse models, information criteria such as the Akaike Information Criterion (AIC), Bayesian Information Criterion (BIC), and their Bayesian counterparts (WAIC or WBIC) are employed.
+
+\subsection{Consumption Distributions}
+To translate environmental concentrations into actual ingested or inhaled doses, 
+each exposure route is characterized by a contact rate and an exposure frequency. 
+The U.S. EPA compiles extensive reference data across exposure routes in its \textit{Exposure Factors Handbook} (\url{https://www.epa.gov/sites/default/files/2019-02/documents/efh_-_chapter_3_update.pdf}, e.g., Tables 3-40 and 3-62). Consumption of finished drinking water, fish from all sources, and self-caught fish, as well as adherence of soil to skin, are conventionally modeled using lognormal distributions, though alternative parametric forms such as uniform and triangular distributions are also used when data are sparse.
