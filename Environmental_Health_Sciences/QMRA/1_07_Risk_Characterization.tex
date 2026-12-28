@@ -1,0 +1,62 @@
+\section{Risk Characterization}
+
+Risk characterization serves as the culminating stage of QMRA framework. 
+It integrates the findings of both exposure assessment and dose--response assessment into a cohesive risk statement comprising one or more quantitative estimates of risk alongside both qualitative and quantitative characterizations of uncertainty. 
+Selecting the appropriate risk metric depends on the needs of decision makers and stakeholders. 
+Common endpoints include the expected risk of infection for a typical individual, the expected number of illnesses within a community, upper confidence limits for either of these population-level or individual metrics, the upper confidence limit for illness in a highly exposed individual, and the maximum number of illnesses occurring simultaneously in a community at any one time. 
+In regulatory contexts, benchmark risk thresholds are frequently set 
+at an \uline{annual risk of $10^{-4}$ for microbial pathogens and a lifetime exposure risk of $10^{-6}$ for chemical carcinogens} .
+%-----------------------------
+As emphasized in risk analysis literature, 
+``a decision made without taking uncertainty into account is barely worth calling a decision.'' 
+Accordingly, quantitative risk estimates must always be accompanied by confidence intervals or probability bounds that reflect both uncertainty and variability.
+
+
+\subsection{Uncertainty and Variability}
+Whenever one or more model inputs are not known with absolute precision, 
+it is essential to quantify the resulting uncertainty in the final risk estimate. 
+Although both variability and uncertainty are mathematically represented using probability distributions, they address fundamentally distinct phenomena. 
+\textbf{Uncertainty} arises from a lack of precise knowledge and can, in principle, be reduced by collecting additional data or improving models. 
+Sources of parameter uncertainty include measurement error, sampling error, and systematic errors, while sources of model uncertainty encompass the use of surrogate variables, excluded variables, abnormal operating conditions, and incorrect model forms. 
+\textbf{Variability} represents true, irreducible heterogeneity within a population or environment. 
+Typical sources of variability include differential dose--response characteristics (i.e., heterogeneity in host sensitivity), systematic differences in food consumption patterns across individuals, and seasonal fluctuations in pathogen concentrations.
+
+Several statistical and computational methods are employed to propagate and quantify uncertainty and variability in risk characterization. 
+In \textbf{bootstrapping} the original dataset is resampled with replacement to construct numerous bootstrap samples of size $X$ (allowing individual observations to appear multiple times within a given sample), and 
+the target statistic is recomputed for each resample to estimate its sampling distribution. 
+A \textbf{Bayesian approach} derives the posterior distribution of model parameters to characterize parametric uncertainty; this posterior can be visualized graphically to inspect uncertainty spread and sampled randomly to propagate parameter uncertainty directly into downstream risk calculations.
+
+\textbf{Monte Carlo analyses} provide a flexible framework for propagating multiple input distributions simultaneously. For each iteration $k$ of $K$ total simulations, input values are drawn from their respective distributions and evaluated through the risk model:
+\begin{equation}
+Z_k = f(X_{ik}, Y_{ik}),
+\end{equation}
+yielding $K$ realizations of the output $Z$ from which summary statistics such as 95\% simulation intervals are derived. 
+Examining the rank correlation between each input and the output further enables sensitivity analysis, 
+identifying the relative importance of individual model components. 
+While basic Monte Carlo implementations often assume statistical independence among inputs, this assumption may fail in practice; for example, pathogen removal achieved during cooking may be directly correlated with the initial microbial density. Accounting for such dependencies is crucial, and the copula framework (such as the \texttt{copula} package in R) offers an attractive and flexible mathematical approach for modeling complex joint dependencies among variables within Monte Carlo simulations.
+
+To systematically address model uncertainty and select appropriate input distributions, 
+risk assessors can follow a hierarchical decision process. 
+First, one determines whether a given variable exerts an important influence on the output; 
+if not, it requires no detailed probabilistic characterization. 
+Second, one asks whether the distribution of the variable is already known. 
+If not, one evaluates whether sound theoretical reasons justify assigning a specific distribution; 
+failing that, one checks whether existing empirical data are adequate for statistical fitting. 
+If direct data are lacking, the analyst searches for appropriate surrogates and repeats the evaluation (checking theoretical justification and data adequacy). 
+If no suitable surrogates exist, the analyst examines whether data are available for the underlying components of the variable and repeats the process. 
+Only when all preceding empirical and theoretical avenues are exhausted should the analyst solicit formal expert opinion.
+
+
+\subsection{Valuing Residual Outcomes: Economic and Health Metrics}
+
+Because risk management rarely achieves zero risk, evaluating the residual health and economic burden of disease is essential for comparing mitigation options. Cost--benefit analysis (CBA) quantifies the economic impact of illness by accounting for direct medical costs, lost work and lost wages, and broader productivity or leisure losses.
+
+To compare health outcomes across diverse diseases without solely relying on monetary valuation, public health assessments widely employ summary measures of population health, notably disability-adjusted life years (DALYs) and quality-adjusted life years (QALYs). DALYs combine mortality and morbidity into a single metric summing years of life lost (YLL)—the difference between age at death and healthy life expectancy—and years lived with a disability (YLD), weighted by the severity of the impairment:
+\begin{equation}
+\mathrm{DALY} = \sum_{i=1}^{N} \left[ (d_h - d_i) + \int_{0}^{d_i} w_i(t)\, dt \right],
+\end{equation}
+where $N$ is the number of persons at risk, $d_i$ is the age at death of the $i$-th person, $d_h$ is the life expectancy of an otherwise healthy individual, and $w_i(t)$ is the disability weight at time $t$. When making cross-national comparisons, researchers have argued that disability weights should be interpreted within the local social milieu, reflecting disparities in medical care and rehabilitation resources. QALYs differ from DALYs primarily in the nature of the weights applied: rather than disability weights, QALYs use quality weights derived from survey or preference data to reflect the perceived quality of life associated with specific health states.
+
+\subsection{Decision Making and Regulatory Principles}
+
+Ultimately, quantitative risk characterization informs public policy and regulatory decision making. Sound regulatory governance follows several core principles: regulations should be proposed or adopted only upon a reasoned determination that their expected benefits justify their costs (such as when establishing reference levels); rules should be tailored to impose the least burden on society consistent with achieving regulatory objectives, taking into account cumulative regulatory costs where practicable; when selecting among alternative regulatory approaches, decision makers should favor options that maximize net benefits across economic, environmental, public health, and safety dimensions; and, to the extent feasible, regulations should specify performance objectives rather than dictating the exact behavior or technical manner of compliance that regulated entities must adopt.

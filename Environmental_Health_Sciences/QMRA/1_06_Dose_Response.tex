@@ -1,0 +1,81 @@
+\section{Dose-Response Models}
+The objective of dose--response assessment is to establish a mathematical relationship between the level of microbial exposure and 
+the likelihood of an adverse consequence. 
+Because it is practically impossible to empirically measure doses that correspond to relatively low risks of disease, 
+mathematical extrapolation from high experimental doses to low environmental doses is routinely required. 
+Consequently, it is highly desirable that the chosen dose--response model be biologically plausible. 
+Two core biological considerations underpin plausible microbial models: 
+(1) particularly at low exposure levels, the discrete statistics of microbial distribution dictate that a population exposed to infectious agents inevitably receives a distribution of actual individual doses; 
+(2) infection depends on the pathogen's ability to survive and propagate within a susceptible host at an appropriate anatomical site, reflecting dynamic host--pathogen interactions.
+
+
+\subsection{Mechanistic Framework for Dose--Response Relationships}
+Within a mechanistic framework, 
+the infection process is conceptualized as two sequential subprocesses. 
+First, the human host must ingest one or more organisms capable of causing disease. 
+Second, these ingested organisms undergo decay or immune clearance by host responses, so that only a fraction survive to reach a target site where infection can commence. 
+
+Formally, let $P_1(j \mid d)$ denote the probability of ingesting precisely $j$ organisms from an exposure with mean dose $d$, and 
+let $P_2(k \mid j)$ denote the probability that $k$ organisms ($k \le j$) survive to initiate an infectious process. 
+If $K_{\min}$ represents the minimum number of surviving organisms required to initiate infection or develop disease (which may itself follow a probability distribution), 
+the overall probability of infection $P_I(d)$ is expressed as:
+\begin{equation}
+P_I(d) = \sum_{k=K_{\min}}^{\infty} \sum_{j=k}^{\infty} P_1(j \mid d)\, P_2(k \mid j).
+\end{equation}
+Different specifications for the exposure distribution $P_1$, the survival probability $P_2$, and the threshold $K_{\min}$ give rise to 
+the major mechanistic dose--response models used in QMRA. 
+Variations across models therefore stem from three primary sources: 
+variation in the exposure distribution ($P_1$), variation in organism survivability ($r$), and variation in host sensitivity ($K_{\min}$).
+
+\subsection{Exponential and Beta--Poisson Models}
+
+The simplest single-hit model is the exponential dose--response model, 
+which assumes that $P_1(j \mid d)$ follows a Poisson distribution, $P_2(k \mid j)$ follows a binomial distribution with constant single-organism survival probability $r$, and $K_{\min} = 1$ (a single viable organism is sufficient to initiate infection). Under these assumptions, the probability of infection simplifies to:
+\begin{equation}
+P_I(d) = 1 - \exp(-rd),
+\end{equation}
+where the parameter $r$ describes the probability that a single ingested particle reaches a host cell and initiates infection. At the theoretical limit where $r = 1$, the model yields the maximum possible infection risk allowed by Poisson exposure alone (since at low doses, some hosts still ingest zero organisms). The median infectious dose ($N_{50}$), at which $P_I(N_{50}) = 0.5$, is given by $N_{50} = \ln(2)/r$.
+
+Because the probability of successful infection varies across hosts and pathogens, the Beta--Poisson dose--response model extends the exponential model by allowing $r$ to vary according to a beta distribution with parameters $\alpha$ and $\beta$. Integrating the exponential model over this beta mixture yields the exact confluent hypergeometric form (\url{https://en.wikipedia.org/wiki/Confluent_hypergeometric_function}):
+\begin{equation}
+P_I(d) = 1 - {}_1F_1(\alpha, \alpha + \beta, -d).
+\end{equation}
+In practice, this exact solution is frequently replaced by the more tractable approximation:
+\begin{equation}
+P_I(d) \approx 1 - \left(1 + \frac{d}{\beta}\right)^{-\alpha},
+\end{equation}
+for which the median infectious dose is approximated by $N_{50} \approx \beta(2^{1/\alpha} - 1)$. Although this approximation becomes poorer at small values of $\beta$ or large values of $d$, the magnitude of discrepancy between the exact and approximate solutions when fitting typical dose--response datasets is generally not substantial.
+
+
+
+\subsection{Threshold and Alternative Mechanistic Models}
+Rather than retaining $K_{\min} = 1$, 
+the simple threshold model modifies the exponential framework by stipulating that some minimum number of surviving organisms greater than one ($K_{\min} > 1$) is required to initiate infection. 
+However, threshold models have not been widely adopted in microbial risk assessment because virtually all experimental datasets exhibit slopes at the median infectious dose that are equal to or less than that of the simple exponential model. 
+Similarly, threshold models with variable host sensitivity integrate the threshold condition $K_{\min}$ over a beta distribution of $r$ values, and variable threshold models treat $K_{\min}$ itself as a discrete random variable (such as a binomial distribution).
+
+Another structural variant replaces the Poisson exposure distribution with a negative binomial distribution to account for systematic variability or clumping in the delivered dose. 
+Notably, when $r$ is constant and exposure follows an NB distribution, 
+the resulting infection risk takes the exact same mathematical form as the Beta--Poisson model, 
+because the gamma mixing distribution can be mathematically separated from the Poisson process. 
+While one can simultaneously incorporate both NB exposure variability and variable host sensitivity, 
+adding NB variation across dose aliquots generally exerts little influence on the shape of the dose--response curve and is therefore rarely used.
+
+
+\subsection{Biological Arguments for the One-Hit Model and Empirical Alternatives}
+Choosing between single-hit and threshold models carries major regulatory implications: 
+when comparing a one-hit model with a two-hit simple threshold model, 
+the dose corresponding to a \uline{benchmark risk of $10^{-4}$} differs by more than one and a half orders of magnitude. 
+Over 60 years of evidence supports the single-organism (one-hit) hypothesis as consistent with observed infection dose--response data. In particular, classic low-dose challenge studies exposing susceptible animal hosts to mixed populations of multiple pathogen variants provide compelling mechanistic support. At large doses, the composition of pathogen variants recovered from infected hosts closely mirrors the composition of the original challenge dose. At smaller doses, the recovered variant composition varies widely among animals due to probabilistic sampling. At very low doses (mean dose $\le 1$), only a single variant is typically observed in an infected host, directly supporting the single-hit paradigm (though it is noted that for certain pathogens, cooperative action among multiple organisms may be required to overcome host defenses).
+
+When biological plausibility criteria cannot be satisfied or mechanistic data are lacking, 
+empirical models are sometimes employed as curve-fitting alternatives. 
+Common empirical formulations include the log-logistic, log-probit, and Weibull models.
+
+\subsection{Data Sources, Secondary Endpoints, and Dose--Response--Time Models}
+
+Dose--response models are typically parameterized using three categories of data: controlled human feeding studies involving replicates at known mean doses, epidemiological outbreak investigations (linking attack rates to estimated average ingested doses), and animal bioassay data (with appropriate consideration of extrapolation to humans). Pooling datasets across studies or strains is frequently advantageous for two principal reasons: first, when multiple strains exhibit statistically indistinguishable dose--response relationships, pooling strengthens confidence in inferring the behavior of untested strains; second, increasing the total number of data points reduces the size of the parameter confidence region.
+
+Beyond infection itself, risk assessments often distinguish between infection and subsequent morbidity or mortality. Depending on the pathogen, the conditional morbidity ratio (illness given infection) and mortality ratio (death given illness) may vary as a function of the ingested dose, whereas for other pathogens these conditional probabilities appear independent of dose.
+
+Finally, advanced dose--response--time models extend static probability frameworks to incorporate the incubation period, which is typically described using a log-normal distribution. Theoretical developments by Williams lead to a general principle that, at moderate doses, an inverse logarithmic relationship exists between the administered dose and the mean (or median) incubation time—meaning that as the exposure dose decreases, the incubation period lengthens.
