@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  27 DEC 2026 16:51
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  27 DEC 2026 17:52
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -936,49 +936,49 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 99.
 
 
-[18]) (./NB_Chapter_10.tex
+[18])
 
-[19]
+[19] (./NB_Chapter_10.tex
 
 [20]
 
 [21]
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 108.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 109.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 110.
-
 
 [22]
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 133.
+(Font)              No change on input line 110.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 161.
+(Font)              No change on input line 111.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 161.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 161.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 161.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 161.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 161.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 161.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 161.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 172.
+(Font)              No change on input line 112.
 
 
 [23]
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 135.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 163.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 163.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 163.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 163.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 163.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 163.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 163.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 163.
 
-[24])
 
-[25] (./NB_Chapter_11.tex
+[24]
+
+[25])
+
+[26] (./NB_Chapter_11.tex
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 13.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
@@ -990,42 +990,41 @@ Overfull \hbox (1.92188pt too wide) in paragraph at lines 14--15
 []\OT1/ptm/b/n/10.95 Viral pathogens\OT1/ptm/m/n/10.95 : \OT1/ptm/b/n/10.95 Norovirus \OT1/ptm/m/n/10.95 and \OT1/ptm/b/n/10.95 hep-ati-tis A virus \OT1/ptm/m/n/10.95 can be trans-mit-ted through con-tam-i-nated food. Norovirus
  []
 
-
-
-[26]
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 15.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 15.
-) (./NB_Chapter_12.tex) (./NB_Chapter_13.tex
+) (./NB_Chapter_12.tex)
 
-[27]
+[27] (./NB_Chapter_13.tex
 
 [28]
 
 [29]
+
+[30]
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 101.
+) (./NB_Chapter_14.tex
 
+[31]) (./NB_Monitoring_01.tex)
 
-[30]) (./NB_Chapter_14.tex) (./NB_Monitoring_01.tex)
-
-[31] (./Notebook.aux)
+[32] (./Notebook.aux)
  ***********
 pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-06-09>
  ***********
 Package rerunfilecheck Info: File `Notebook.out' has not changed.
-(rerunfilecheck)             Checksum: CF41C6EBFCFE805E16FE60FBC3F6C55D;11538.
+(rerunfilecheck)             Checksum: 1B60B005877450EB728E6125A7A1F5C0;11284.
  ) 
 Here is how much of TeX's memory you used:
  25537 strings out of 468532
  486660 string characters out of 5452771
- 971095 words of memory out of 5000000
+ 969826 words of memory out of 5000000
  53647 multiletter control sequences out of 15000+600000
  704635 words of font info for 121 fonts, out of 8000000 for 9000
  929 hyphenation exceptions out of 8191
- 99i,14n,105p,1162b,649s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,14n,105p,1162b,597s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Notebook.dvi (33 pages, 202096 bytes).
+Output written on Notebook.dvi (34 pages, 197220 bytes).
