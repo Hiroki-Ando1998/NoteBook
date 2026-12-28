@@ -50,3 +50,26 @@
 \contentsline {subsection}{\numberline {13.6}Regulation and Standards}{31}{subsection.13.6}%
 \contentsline {section}{\numberline {14}Injuries With a Focus on Uninterntional Injuries and Deaths}{32}{section.14}%
 \contentsline {section}{\numberline {15}Practical Exposure Assessment of Environmental Health}{33}{section.15}%
+\contentsline {subsection}{\numberline {15.1}Major Steps in the Exposure Assessment Strategy}{33}{subsection.15.1}%
+\contentsline {subsection}{\numberline {15.2}Establshing the Exposure Assessment Strategy and Goal}{34}{subsection.15.2}%
+\contentsline {subsection}{\numberline {15.3}Basic Characterization and Information Gathering}{35}{subsection.15.3}%
+\contentsline {subsection}{\numberline {15.4}Establishing Similar Exposure Groups (SEGs)}{36}{subsection.15.4}%
+\contentsline {subsubsection}{\numberline {15.4.1}Comprehensive Exposure Assessment Strategy}{37}{subsubsection.15.4.1}%
+\contentsline {subsubsection}{\numberline {15.4.2}Observational (Qualitative) Approach}{37}{subsubsection.15.4.2}%
+\contentsline {subsubsection}{\numberline {15.4.3}Quantitative Sampling Approach}{37}{subsubsection.15.4.3}%
+\contentsline {subsection}{\numberline {15.5}Defining and Judging Exposure Profiles}{38}{subsection.15.5}%
+\contentsline {subsubsection}{\numberline {15.5.1}Information Sources for Exposure Rating}{38}{subsubsection.15.5.1}%
+\contentsline {subsubsection}{\numberline {15.5.2}Working OELs and Uncertainty Management}{39}{subsubsection.15.5.2}%
+\contentsline {subsubsection}{\numberline {15.5.3}Threshold for Exposure Monitoring}{39}{subsubsection.15.5.3}%
+\contentsline {subsection}{\numberline {15.6}Approaches to Improving Professional Judgment Accuracy}{40}{subsection.15.6}%
+\contentsline {subsubsection}{\numberline {15.6.1}Limitations of Subjective Judgment and Cognitive Biases}{40}{subsubsection.15.6.1}%
+\contentsline {subsubsection}{\numberline {15.6.2}Use of Algorithms and Structured Tools}{40}{subsubsection.15.6.2}%
+\contentsline {subsubsection}{\numberline {15.6.3}Data-Based Aids and Feedback Loops}{40}{subsubsection.15.6.3}%
+\contentsline {subsection}{\numberline {15.7}Further Information Gathering}{41}{subsection.15.7}%
+\contentsline {subsubsection}{\numberline {15.7.1}Prioritizing SEGs for Information Gathering}{41}{subsubsection.15.7.1}%
+\contentsline {subsubsection}{\numberline {15.7.2}Prioritization Variables and Formula}{41}{subsubsection.15.7.2}%
+\contentsline {subsubsection}{\numberline {15.7.3}Health Effects Information and Exposure Modeling}{42}{subsubsection.15.7.3}%
+\contentsline {subsubsection}{\numberline {15.7.4}Monitoring Objectives and Exposure Pathways}{43}{subsubsection.15.7.4}%
+\contentsline {subsection}{\numberline {15.8}Quantitative Exposure Data: Interpretation, Decision Making, and Statistical Tools}{43}{subsection.15.8}%
+\contentsline {subsubsection}{\numberline {15.8.1}Components of an Exposure Profile}{43}{subsubsection.15.8.1}%
+\contentsline {subsubsection}{\numberline {15.8.2}Systematic Bias and Tools for Supporting Exposure Judgments}{44}{subsubsection.15.8.2}%

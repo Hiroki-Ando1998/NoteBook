@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  27 DEC 2026 18:10
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  27 DEC 2026 21:02
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -766,13 +766,15 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 
 [1
 
-])
+]
+
+[2])
 \tf@toc=\write5
 \openout5 = `Notebook.toc'.
 
 
 
-[2]
+[3]
 LaTeX Font Info:    Font shape `JT2/mc/b/n' in size <24.88> not available
 (Font)              Font shape `JT2/mc/bx/n' tried instead on input line 90.
 LaTeX Font Info:    Font shape `JT2/mc/bx/n' in size <24.88> not available
@@ -1009,24 +1011,67 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 
 [31])
 
-[32] (./NB_Monitoring_01.tex)
+[32] (./NB_Monitoring_01.tex
 
-[33] (./Notebook.aux)
+[33]
+
+[34]
+
+[35]
+Overfull \hbox (3.02783pt too wide) in paragraph at lines 107--108
+[]\OT1/ptm/b/n/10.95 Workplace Mod-i-fiers: \OT1/ptm/m/n/10.95 Whether the OEL re-quires ad-just-ment for non-tra-di-tional work sched-ules, and whether
+ []
+
+
+
+[36]
+
+[37]
+
+[38]
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 217.
+
+
+[39]
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 252.
+
+
+[40]
+
+[41]
+LaTeX Font Info:    Kanji font shape `JY2/mc/b/it' undefined
+(Font)              No change on input line 367.
+LaTeX Font Info:    Kanji font shape `JY2/mc/b/it' undefined
+(Font)              No change on input line 367.
+LaTeX Font Info:    Kanji font shape `JY2/mc/b/it' undefined
+(Font)              No change on input line 367.
+
+
+[42]
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 426.
+
+
+[43])
+
+[44] (./Notebook.aux)
  ***********
 pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-06-09>
  ***********
 Package rerunfilecheck Info: File `Notebook.out' has not changed.
-(rerunfilecheck)             Checksum: 2EB1A3C133081099E55B78771FEE8874;11232.
+(rerunfilecheck)             Checksum: D38D397751CFD9C1ECE9E03F686326A1;18081.
  ) 
 Here is how much of TeX's memory you used:
- 25537 strings out of 468532
- 486660 string characters out of 5452771
- 970758 words of memory out of 5000000
- 53647 multiletter control sequences out of 15000+600000
- 704635 words of font info for 121 fonts, out of 8000000 for 9000
+ 25601 strings out of 468532
+ 488237 string characters out of 5452771
+ 978012 words of memory out of 5000000
+ 53711 multiletter control sequences out of 15000+600000
+ 705171 words of font info for 122 fonts, out of 8000000 for 9000
  929 hyphenation exceptions out of 8191
- 99i,14n,105p,1162b,597s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,14n,105p,1162b,658s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Notebook.dvi (35 pages, 197220 bytes).
+Output written on Notebook.dvi (47 pages, 280868 bytes).
