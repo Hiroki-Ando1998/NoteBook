@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  28 DEC 2026 17:07
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  28 DEC 2026 17:13
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -914,21 +914,23 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 59.
 
 
-[8]) (./1_03_Hazard_Identification.tex
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 2.
-
+[8]
+File: Picture_Dose_Response.png Graphic file (type bmp)
+<Picture_Dose_Response.png>
+) (./1_03_Hazard_Identification.tex
 
 [9]
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 2.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 4.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 25.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 25.
 
 
 [10]
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 25.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 25.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 29.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
@@ -954,11 +956,13 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 
 [18]) (./1_08_RiskAssessment_Chemical.tex
 
-[19])
+[19]
 
-[20]
+[20])
 
-[21] (./00_Main.aux)
+[21]
+
+[22] (./00_Main.aux)
  ***********
 pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2025-06-01> patch level 1
@@ -968,12 +972,12 @@ Package rerunfilecheck Info: File `00_Main.out' has not changed.
 (rerunfilecheck)             Checksum: 65E17BEBEEA5BD4C9C53C2E7B3B71663;10115.
  ) 
 Here is how much of TeX's memory you used:
- 25729 strings out of 468532
- 490731 string characters out of 5452771
- 979994 words of memory out of 5000000
- 53847 multiletter control sequences out of 15000+600000
+ 25744 strings out of 468532
+ 491098 string characters out of 5452771
+ 980090 words of memory out of 5000000
+ 53858 multiletter control sequences out of 15000+600000
  703671 words of font info for 120 fonts, out of 8000000 for 9000
  929 hyphenation exceptions out of 8191
  98i,12n,107p,1660b,734s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 00_Main.dvi (23 pages, 144492 bytes).
+Output written on 00_Main.dvi (24 pages, 145116 bytes).
