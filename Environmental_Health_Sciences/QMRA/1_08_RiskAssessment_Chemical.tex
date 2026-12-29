@@ -1,0 +1,45 @@
+\section{Risk Assessment for Chemical Hazards}
+
+Chemical risk assessment relies on continuous concentration and dose metrics, 
+frequently guided by established international frameworks such as the World Health Organization guidelines (\url{https://www.who.int/publications/i/item/9789241548076}). 
+A standard quantitative chemical risk assessment integrates three core analytical stages: 
+exposure assessment, toxicity assessment, and risk characterization.
+
+\subsection{Exposure Assessment}
+
+To quantify chronic daily chemical exposure via drinking water ingestion, the average daily intake (in $\mathrm{mg/kg\text{-}day}$) is calculated as:
+\begin{equation}
+\mathrm{Intake} = \frac{C_w \times IR \times EF \times ED}{BW \times AT},
+\end{equation}
+where $C_w$ is the concentration of the chemical of concern in water ($\mathrm{mg/L}$), $IR$ is the ingestion rate ($\mathrm{L/day}$), $EF$ is the exposure frequency ($\mathrm{days/year}$), $ED$ is the exposure duration ($\mathrm{years}$), $BW$ is the body weight ($\mathrm{kg}$), and $AT$ is the averaging time over which exposure is averaged ($\mathrm{days}$). In standard regulatory assessments, default exposure assumptions are commonly applied: $ED$ is typically assumed to be $30\,\mathrm{years}$, $EF$ is assumed to be $350\,\mathrm{days/year}$, and $BW$ is set to $70\,\mathrm{kg}$ for adults and $15\,\mathrm{kg}$ for children.
+
+\subsection{Toxicity Assessment}
+
+Toxicity assessment distinguishes fundamentally between non-carcinogenic and carcinogenic chemicals based on whether a biological threshold is assumed to exist. For non-carcinogens, a toxicity threshold represents the dose below which adverse health effects are not expected to occur. Oral and dermal exposures are evaluated using the reference dose ($\mathrm{RfD}$, in $\mathrm{mg/kg\text{-}day}$), derived by dividing a point of departure such as the no-observed-adverse-effect level ($\mathrm{NOAEL}$) by applicable uncertainty factors:
+\begin{equation}
+\mathrm{RfD} = \frac{\mathrm{NOAEL}}{UF_1 \times UF_2}.
+\end{equation}
+For inhalation exposures, the analogous metric is the reference concentration ($\mathrm{RfC}$, expressed in $\mathrm{mg/m^3}$).
+
+For carcinogens, a non-threshold assumption is generally adopted, meaning any non-zero exposure carries some finite probability of inducing cancer. Oral and dermal carcinogenic potency is quantified by the cancer slope factor ($\mathrm{SF}$, in $(\mathrm{mg/kg\text{-}day})^{-1}$), whereas inhalation (and occasionally oral) potency is expressed as a unit risk (in $(\mathrm{mg/m^3})^{-1}$). Under this linear low-dose framework, incremental lifetime cancer risk is estimated as the product of intake (or exposure) and the cancer slope factor ($\mathrm{Risk} = \mathrm{Intake} \times \mathrm{SF}$). Authoritative toxicity values such as $\mathrm{RfD}$, $\mathrm{RfC}$, and $\mathrm{SF}$ are compiled in major public health databases, including the U.S. EPA Integrated Risk Information System (IRIS, \url{https://www.epa.gov/iris}), historical U.S. EPA Water Quality Criteria documents (\url{https://www.epa.gov/wqc/historical-water-quality-criteria-documents}), EPA risk assessment archives (\url{https://assessments.epa.gov/risk/document/&deid%3D2877}), and the Agency for Toxic Substances and Disease Registry (ATSDR, \url{https://www.atsdr.cdc.gov/index.html}).
+
+\subsection{Risk Characterization}
+
+Chemical risk characterization translates exposure and toxicity metrics into quantitative indices of concern. For a single non-carcinogenic chemical, the hazard quotient ($\mathrm{HQ}$) compares the estimated daily intake to the reference dose:
+\begin{equation}
+\mathrm{HQ} = \frac{\mathrm{Intake}}{\mathrm{RfD}}.
+\end{equation}
+When evaluating simultaneous exposure to multiple non-carcinogenic chemicals, individual hazard quotients are summed to obtain the hazard index ($\mathrm{HI}$):
+\begin{equation}
+\mathrm{HI} = \mathrm{HQ}_1 + \mathrm{HQ}_2 + \mathrm{HQ}_3 + \cdots.
+\end{equation}
+This additive $\mathrm{HI}$ approach applies exclusively to non-carcinogens.
+
+To support regulatory decision making and site remediation, exposure equations can be rearranged to solve for the maximum allowable environmental concentration corresponding to an acceptable risk level—commonly defined as a risk-based screening level ($\mathrm{RBSL}$) or risk-based exposure level ($\mathrm{RBEL}$). For carcinogenic chemicals in drinking water, the $\mathrm{RBSL}$ (in $\mathrm{mg/L}$) is computed from a target cancer risk as:
+\begin{equation}
+\mathrm{RBSL}_{\text{carc}} = \frac{\text{Target Risk} \times BW \times AT}{IR \times EF \times ED \times \mathrm{SF}}.
+\end{equation}
+For non-carcinogenic chemicals, the corresponding $\mathrm{RBSL}$ (in $\mathrm{mg/L}$) is derived from a target hazard quotient (typically $\mathrm{HQ} = 1$) as:
+\begin{equation}
+\mathrm{RBSL}_{\text{non-carc}} = \frac{\mathrm{HQ} \times \mathrm{RfD} \times BW \times AT}{IR \times EF \times ED}.
+\end{equation}
