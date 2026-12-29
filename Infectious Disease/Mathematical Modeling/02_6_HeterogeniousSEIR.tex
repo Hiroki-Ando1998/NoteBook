@@ -1,0 +1,175 @@
+\subsection{Heterogeneous SEIR Model}
+Classical SEIR models assume a homogeneous population with random mixing, 
+where all individuals share identical susceptibility and contact rates. 
+However, these homogeneous models tend to overpredict transmission potential and overestimate both epidemic final sizes and herd immunity thresholds, because they fail to capture individual-level heterogeneity. 
+When variation exists in susceptibility or exposure, individuals with higher risk are infected and removed from the susceptible pool earlier in the epidemic (a selection effect). 
+Consequently, epidemic growth is suppressed at a lower proportion of immune individuals than in homogeneous populations.
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC9246817/}{Montalb\'an et al (2022)}
+developed an infinite-dimensional SEIR framework that 
+incorporates continuous individual variation in either \textbf{biological susceptibility} or \textbf{connectivity} (exposure/contact rate). 
+By assuming that the initial trait distribution follows a gamma distribution, 
+they derived exact moment-closure relations and reduced the infinite system of 
+ODEs into tractable, closed four-dimensional ODE systems, as well as explicit formulas for the herd immunity threshold.
+
+\subsubsection{Model Formulation}
+Each individual is assigned a trait value $x \in \mathbb{R}^{+}$ representing their relative propensity to acquire infection 
+(and, in the connectivity case, to transmit it). 
+The dynamics for each trait level $x$ are governed by:
+\begin{align*}
+    \frac{dS(x,t)}{dt} &= -\lambda x S(x,t), \\
+    \frac{dE(x,t)}{dt} &= \lambda x S(x,t) - \delta E(x,t), \\
+    \frac{dI(x,t)}{dt} &= \delta E(x,t) - \gamma I(x,t), \\
+    \frac{dR(x,t)}{dt} &= \gamma I(x,t),
+\end{align*}
+where the total population is scaled to $1$. The initial conditions are $S(x,0) = (1-\epsilon)q(x)$, $E(x,0) = \epsilon q(x)$, and $I(x,0) = R(x,0) = 0$ ($0 < \epsilon \ll 1$), where $q(x)$ is a probability density function with mean $1$ and coefficient of variation $\nu$:
+\begin{equation*}
+    \int_0^\infty x q(x)\,dx = 1, \qquad \sqrt{\int_0^\infty (x-1)^2 q(x)\,dx} = \nu.
+\end{equation*}
+
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{The force of infection $\lambda(t)$}]
+\noindent \textbf{Variable susceptibility} (infectivity is uniform):
+\begin{equation*}
+\lambda(t) = \beta \int I(x,t)\,dx = \beta I(t)
+\end{equation*}
+
+\noindent \textbf{Variable connectivity} (both acquisition and infectivity are proportional to $x$):
+\begin{equation*}
+\lambda(t) = \beta \int x I(x,t)\,dx = \beta \overline{I}(t)
+\end{equation*}
+\end{tcolorbox}
+%------------------------
+%------------------------
+\noindent
+The first three moments of $S(x,t)$ are defined as:
+\begin{equation*}
+    S(t) = \int S(x,t)\,dx, \qquad \overline{S}(t) = \int x S(x,t)\,dx, \qquad \overline{\overline{S}}(t) = \int x^2 S(x,t)\,dx,
+\end{equation*}
+and similarly for $E, I,$ and $R$. In the absence of infection ($\epsilon = 0$), $S(0) = 1$, $\overline{S}(0) = 1$, and $\overline{\overline{S}}(0) = 1 + \nu^2$.
+
+
+\subsubsection*{A. Moment Closure under a Gamma Distribution}
+\noindent Starting from the ODE governing the susceptible compartment:
+\begin{align*}
+    \frac{dS(x,t)}{dt} &= -\lambda(t) x S(x,t), \\
+    S(x,t) &= S(x, 0) e^{-x k_t} = q(x) e^{-x k_t}, \qquad k_t = \int_0^t \lambda(u)\,du
+\end{align*}
+%---------------------------
+Assuming $q(x) = \mathrm{Gamma}_{\alpha, \alpha}(x)$ (\uline{mean $1$}, variance $1/\alpha = \nu^2$), the susceptible distribution retains a gamma shape with an updated rate parameter $\alpha + k_t$:
+\begin{align*}
+    S(x,t) &= \left( \frac{\alpha^\alpha}{\Gamma(\alpha)} x^{\alpha - 1} e^{-\alpha x} \right) e^{-x k_t}, \\
+    S(x,t) &= \frac{\alpha^\alpha}{\Gamma(\alpha)} x^{\alpha - 1} e^{-(\alpha + k_t)x}.
+\end{align*}
+%----------
+Note that the factor $x^{\alpha - 1} e^{-(\alpha + k_t)x}$ matches the kernel of a gamma distribution with shape parameter $\alpha$ and rate parameter $\alpha + k_t$. 
+To form the normalized probability density function $\mathrm{Gamma}_{\alpha, \alpha + k_t}(x)$, a leading factor of $(\alpha + k_t)^\alpha$ is required. We therefore multiply and divide by $(\alpha + k_t)^\alpha$:
+\begin{equation*}
+    S(x,t) = \frac{\alpha^\alpha}{(\alpha + k_t)^\alpha} \cdot \underbrace{\frac{(\alpha + k_t)^\alpha}{\Gamma(\alpha)} x^{\alpha - 1} e^{-(\alpha + k_t)x}}_{\mathrm{Gamma}_{\alpha, \alpha + k_t}(x)}.
+\end{equation*}
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Susceptible Distribution under Gamma Assumption}]
+\begin{equation*}
+    S(x,t) = \left(\frac{\alpha}{\alpha + k_t}\right)^\alpha \mathrm{Gamma}_{\alpha, \alpha + k_t}(x).
+\end{equation*}
+\end{tcolorbox}
+
+\noindent
+From the gamma moments (with $1/\alpha = \nu^2$), we obtain:
+\begin{align*}
+    S(t) &= \left(\frac{\alpha}{\alpha + k_t}\right)^\alpha, \\
+    \overline{S}(t) &= S(t)^{\frac{\alpha+1}{\alpha}} = S(t)^{1+\nu^2}, \\
+    \overline{\overline{S}}(t) &= \frac{\alpha+1}{\alpha} S(t)^{\frac{\alpha+2}{\alpha}} = (1+\nu^2) S(t)^{1+2\nu^2}.
+\end{align*}
+
+
+\subsubsection*{B.1. Reduced ODE Systems: Variable Susceptibility}
+In the variable susceptibility case, 
+the force of infection is $\lambda(t) = \beta \int_0^\infty I(x,t)\,dx = \beta I(t)$, which is independent of $x$. Integrating each of the original ODEs with respect to $x$ over $(0, \infty)$ gives:
+\begin{align*}
+    \int_0^\infty \frac{dS(x,t)}{dt}\,dx &= -\int_0^\infty \lambda(t) x S(x,t)\,dx = -\beta I(t) \int_0^\infty x S(x,t)\,dx = -\beta I \overline{S}(t), \\
+    \int_0^\infty \frac{dE(x,t)}{dt}\,dx &= \int_0^\infty \lambda(t) x S(x,t)\,dx - \delta \int_0^\infty E(x,t)\,dx = \beta I \overline{S}(t) - \delta E(t), \\
+    \int_0^\infty \frac{dI(x,t)}{dt}\,dx &= \delta \int_0^\infty E(x,t)\,dx - \gamma \int_0^\infty I(x,t)\,dx, \\
+    \int_0^\infty \frac{dR(x,t)}{dt}\,dx &= \gamma \int_0^\infty I(x,t)\,dx.
+\end{align*}
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{ODE System for Variable Susceptibility}]
+Substituting the gamma-distributed moment closure relation $\overline{S}(t) = S(t)^{1+\nu^2}$ yields the exact closed system:
+\begin{align*}
+    \frac{dS(t)}{dt} &= -\beta I(t) S(t)^{1+\nu^2}, \\
+    \frac{dE(t)}{dt} &= \beta I(t) S(t)^{1+\nu^2} - \delta E(t), \\
+    \frac{dI(t)}{dt} &= \delta E(t) - \gamma I(t), \\
+    \frac{dR(t)}{dt} &= \gamma I(t).
+\end{align*}
+\end{tcolorbox}
+
+
+\subsubsection*{B.2. Reduced ODE Systems: Variable Connectivity}
+In the variable connectivity case, the force of infection is $\lambda(t) = \beta \int_0^\infty x I(x,t)\,dx = \beta \overline{I}(t)$. 
+To obtain an exact closed system, 
+we first \uline{multiply each of the original ODEs by $x$} and then integrate with respect to $x$ over $(0, \infty)$:
+\begin{align*}
+    \int_0^\infty x \frac{dS(x,t)}{dt}\,dx &= -\int_0^\infty \lambda(t) x^2 S(x,t)\,dx = -\beta \overline{I}(t) \int_0^\infty x^2 S(x,t)\,dx = -\beta \overline{I}(t) \overline{\overline{S}}(t), \\
+    \int_0^\infty x \frac{dE(x,t)}{dt}\,dx &= \int_0^\infty \lambda(t) x^2 S(x,t)\,dx - \delta \int_0^\infty x E(x,t)\,dx = \beta \overline{I}(t) \overline{\overline{S}}(t) - \delta \overline{E}(t), \\
+    \int_0^\infty x \frac{dI(x,t)}{dt}\,dx &= \delta \int_0^\infty x E(x,t)\,dx - \gamma \int_0^\infty x I(x,t)\,dx = \delta \overline{E}(t) - \gamma \overline{I}(t), \\
+    \int_0^\infty x \frac{dR(x,t)}{dt}\,dx &= \gamma \int_0^\infty x I(x,t)\,dx = \gamma \overline{I}(t).
+\end{align*}
+%---------------------------
+From the gamma-distributed moment closure relations 
+
+\begin{align*}
+    \overline{S}(t) &= S(t)^{1+\nu^2}, \\
+    \qquad \overline{\overline{S}}(t) &= (1+\nu^2)S(t)^{1+2\nu^2}, \\
+    \overline{\overline{S}}(t) &= (1+\nu^2)\overline{S}(t)^{\frac{1+2\nu^2}{1+\nu^2}}
+\end{align*}
+%----------------------
+Substituting this yields the exact closed system in the weighted variables $\overline{S}, \overline{E}, \overline{I}, \overline{R}$:
+\begin{align*}
+    \frac{d\overline{S}(t)}{dt} &= -(1+\nu^2)\beta \overline{I}(t) \overline{S}(t)^{\frac{1+2\nu^2}{1+\nu^2}}, \\
+    \frac{d\overline{E}(t)}{dt} &= (1+\nu^2)\beta \overline{I}(t) \overline{S}(t)^{\frac{1+2\nu^2}{1+\nu^2}} - \delta \overline{E}(t), \\
+    \frac{d\overline{I}(t)}{dt} &= \delta \overline{E}(t) - \gamma \overline{I}(t), \\
+    \frac{d\overline{R}(t)}{dt} &= \gamma \overline{I}(t).
+\end{align*}
+%--------------------------
+Although this system is mathematically exact and closed, 
+the connectivity-weighted variables ($\overline{S}, \overline{I}$, etc.) cannot be directly observed in real-world surveillance data. 
+Therefore, an approximate model expressed in standard $S, E, I, R$ variables has been proposed.
+
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{ODE System for Variable Connectivity (Exact)}]
+For acute infections (where the infectious period $1/\gamma$ is short relative to the epidemic duration), the average connectivity of newly infected individuals ($\overline{\overline{S}}/\overline{S}$) approximates that of currently infectious individuals ($\overline{I}/I$). Using $\overline{I}\overline{S} \approx I\overline{\overline{S}}$ yields the approximate system in standard $S, E, I, R$ variables:
+\begin{align*}
+    \frac{dS}{dt} &\approx -(1+\nu^2)\beta I S^{1+2\nu^2}, \\
+    \frac{dE}{dt} &\approx (1+\nu^2)\beta I S^{1+2\nu^2} - \delta E, \\
+    \frac{dI}{dt} &= \delta E - \gamma I, \\
+    \frac{dR}{dt} &= \gamma I.
+\end{align*}
+\end{tcolorbox}
+
+\subsubsection*{Note: Variable Susceptibility vs. Variable Connectivity}
+Mathematically, the variable connectivity model represents a scenario in which 
+both an individual's susceptibility (propensity to acquire infection) and infectivity (propensity to transmit infection) vary 
+in perfect tandem through the same trait variable $x$ (i.e., a correlation coefficient of $1$).
+However, distinguishing between variable susceptibility and variable connectivity is important for interpreting the model's assumptions and implications:
+
+\begin{enumerate}
+    \item \textbf{Difference in causal interpretation:}
+    \begin{itemize}
+        \item \textbf{Variable susceptibility:} All individuals are assumed to have identical contact rates, while variation in $x$ reflects biological differences. Consequently, \uline{only acquisition risk varies} as $x$, and infectivity remains uniform (proportional to $1$) across all infected individuals.
+        \item \textbf{Variable connectivity:} All individuals are assumed to have identical biological susceptibility, while variation in $x$ reflects behavioral differences in contact frequency (exposure). 
+        As a result, individuals with $x$-fold higher contact rates are both $x$ times \uline{more likely to acquire infection and $x$ times more likely to transmit} it once infected.
+    \end{itemize}
+
+    \item \textbf{Non-independent variation (one-dimensional trait):}
+    Modeling biological susceptibility ($x_1$) and social connectivity ($x_2$) as two separate, independent sources of heterogeneity would require a two-dimensional trait space, with compartments written as $S(x_1, x_2)$. Because this framework uses only a single one-dimensional trait $x$, the connectivity model captures the special case of perfect positive correlation, where individuals who are more prone to infection are equally more prone to transmitting the pathogen.
+\end{enumerate}
+%-------------------
+Because the same trait $x$ enters the transmission process twice in the variable connectivity model (once for acquisition and once for transmission), its selection effect is compounded. This explains why the exponent in the reduced transmission term and herd immunity threshold increases from $1 + \nu^2$ (variable susceptibility) to $1 + 2\nu^2$ (variable connectivity).
+
+
+
+
+\subsubsection{Basic and Effective Reproduction Numbers}
+
+
+
+\subsubsection{Final Size Equations}
