@@ -22,11 +22,12 @@ The dynamics for each trait level $x$ are governed by:
     \frac{dI(x,t)}{dt} &= \delta E(x,t) - \gamma I(x,t), \\
     \frac{dR(x,t)}{dt} &= \gamma I(x,t),
 \end{align*}
-where the total population is scaled to $1$. The initial conditions are $S(x,0) = (1-\epsilon)q(x)$, $E(x,0) = \epsilon q(x)$, and $I(x,0) = R(x,0) = 0$ ($0 < \epsilon \ll 1$), where $q(x)$ is a probability density function with mean $1$ and coefficient of variation $\nu$:
+where the total population is scaled to $1$. The initial conditions are $S(x,0) = (1-\epsilon)q(x)$, $E(x,0) = \epsilon q(x)$, and $I(x,0) = R(x,0) = 0$ ($0 < \epsilon \ll 1$), 
+where $q(x)$ is a probability density function with mean $1$ and coefficient of variation $\nu$:
 \begin{equation*}
     \int_0^\infty x q(x)\,dx = 1, \qquad \sqrt{\int_0^\infty (x-1)^2 q(x)\,dx} = \nu.
 \end{equation*}
-
+Note that $q(x)$ represents the indiviual variation in the trait $x$ across the population (e.g., biological susceptability).
 
 \begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{The force of infection $\lambda(t)$}]
 \noindent \textbf{Variable susceptibility} (infectivity is uniform):
@@ -75,7 +76,7 @@ To form the normalized probability density function $\mathrm{Gamma}_{\alpha, \al
 \end{tcolorbox}
 
 \noindent
-From the gamma moments (with $1/\alpha = \nu^2$), we obtain:
+From the gamma moments (with \textbf{\uline{$1/\alpha = \nu^2$}}), we obtain:
 \begin{align*}
     S(t) &= \left(\frac{\alpha}{\alpha + k_t}\right)^\alpha, \\
     \overline{S}(t) &= S(t)^{\frac{\alpha+1}{\alpha}} = S(t)^{1+\nu^2}, \\
@@ -171,6 +172,216 @@ Because the same trait $x$ enters the transmission process twice in the variable
 
 \subsubsection{Basic and Effective Reproduction Numbers}
 
+\subsubsection*{Variable Susceptibility Model}
+To derive the effective reproduction number ${R}_{\mathrm{eff}}(t)$, 
+the basic reproduction number ${R}_0$, and the herd immunity threshold $\mathcal{H}$ for the reduced variable susceptibility system:
+\begin{align*}
+    \frac{dS(t)}{dt} &= -\beta I(t) S(t)^{1+\nu^2}, \\
+    \frac{dE(t)}{dt} &= \beta I(t) S(t)^{1+\nu^2} - \delta E(t), \\
+    \frac{dI(t)}{dt} &= \delta E(t) - \gamma I(t), \\
+    \frac{dR(t)}{dt} &= \gamma I(t),
+\end{align*}
+we analyze the disease-free equilibrium $(S, E, I, R) = (S^*, 0, 0, 1 - S^*)$ using the next-generation matrix (NGM) method.
+
+Focusing on the infected compartments $\mathbf{x} = (E, I)^\top$, we decompose the dynamics into the rate of appearance of new infections ($\mathcal{F}$) and the rate of transition out of compartments ($\mathcal{V}$):
+\begin{equation*}
+    \mathcal{F} = \begin{pmatrix} \beta I S^{1+\nu^2} \\ 0 \end{pmatrix}, \qquad
+    \mathcal{V} = \begin{pmatrix} \delta E \\ -\delta E + \gamma I \end{pmatrix}.
+\end{equation*}
+Computing the Jacobian matrices $F$ and $V$ evaluated at a disease-free state with susceptible fraction $S$:
+\begin{equation*}
+    F = \begin{pmatrix} 0 & \beta S^{1+\nu^2} \\ 0 & 0 \end{pmatrix}, \qquad
+    V = \begin{pmatrix} \delta & 0 \\ -\delta & \gamma \end{pmatrix}.
+\end{equation*}
+The inverse of $V$ is:
+\begin{equation*}
+    V^{-1} = \frac{1}{\delta \gamma} \begin{pmatrix} \gamma & 0 \\ \delta & \delta \end{pmatrix} = \begin{pmatrix} \frac{1}{\delta} & 0 \\ \frac{1}{\gamma} & \frac{1}{\gamma} \end{pmatrix}.
+\end{equation*}
+The next-generation matrix $K = FV^{-1}$ is therefore:
+\begin{equation*}
+    K = FV^{-1} = \begin{pmatrix} 0 & \beta S^{1+\nu^2} \\ 0 & 0 \end{pmatrix} \begin{pmatrix} \frac{1}{\delta} & 0 \\ \frac{1}{\gamma} & \frac{1}{\gamma} \end{pmatrix} = \begin{pmatrix} \frac{\beta}{\gamma} S^{1+\nu^2} & \frac{\beta}{\gamma} S^{1+\nu^2} \\ 0 & 0 \end{pmatrix}.
+\end{equation*}
+The effective reproduction number ${R}_{\mathrm{eff}}(t)$ is the spectral radius (dominant eigenvalue) of $K$:
+\begin{equation*}
+    {R}_{\mathrm{eff}}(t) = \rho(FV^{-1}) = \frac{\beta}{\gamma} S(t)^{1+\nu^2}.
+\end{equation*}
+At the beginning of the epidemic (a fully susceptible population, $S(0) = 1$), 
+${R}_{\mathrm{eff}}(0)$ equals ${R}_0$:
+\begin{equation*}
+    {R}_0 = \frac{\beta}{\gamma}.
+\end{equation*}
+Thus, the effective reproduction number can be written compactly as:
+\begin{equation}
+    {R}_{\mathrm{eff}}(t) = {R}_0 S(t)^{1+\nu^2}.
+\end{equation}
+
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Herd Immunity Threshold for Variable Susceptibility}]
+The herd immunity threshold $\mathcal{H} = 1 - S_{\mathrm{HIT}}$ is defined as the proportion of the population that must be immune (infected and recovered) 
+such that ${R}_{\mathrm{eff}} = 1$, preventing further epidemic growth. 
+Setting ${R}_{\mathrm{eff}} = 1$:
+\begin{align*}
+    {R}_0 S_{\mathrm{HIT}}^{1+\nu^2} &= 1 \\
+    S_{\mathrm{HIT}}^{1+\nu^2} &= {R}_0^{-1} \\
+    S_{\mathrm{HIT}} &= {R}_0^{-\frac{1}{1+\nu^2}}.
+\end{align*}
+Therefore, the herd immunity threshold is:
+\begin{equation*}
+    \mathcal{H} = 1 - S_{\mathrm{HIT}} = 1 - {R}_0^{-\frac{1}{1+\nu^2}}.
+\end{equation*}
+\end{tcolorbox}
+
+
+\subsubsection*{Variable Contact Model}
+To derive the effective reproduction number ${R}_{\mathrm{eff}}(t)$, 
+the basic reproduction number ${R}_0$, and the herd immunity threshold $\mathcal{H}$ for the reduced variable contact (connectivity) system:
+\begin{align*}
+    \frac{dS(t)}{dt} &= -(1+\nu^2)\beta I(t) S(t)^{1+2\nu^2}, \\
+    \frac{dE(t)}{dt} &= (1+\nu^2)\beta I(t) S(t)^{1+2\nu^2} - \delta E(t), \\
+    \frac{dI(t)}{dt} &= \delta E(t) - \gamma I(t), \\
+    \frac{dR(t)}{dt} &= \gamma I(t),
+\end{align*}
+%-----------------------
+Focusing on the infected compartments $\mathbf{x} = (E, I)^\top$, we decompose the dynamics into the rate of appearance of new infections ($\mathcal{F}$) and the rate of transition out of compartments ($\mathcal{V}$):
+\begin{equation*}
+    \mathcal{F} = \begin{pmatrix} (1+\nu^2)\beta I S^{1+2\nu^2} \\ 0 \end{pmatrix}, \qquad
+    \mathcal{V} = \begin{pmatrix} \delta E \\ -\delta E + \gamma I \end{pmatrix}.
+\end{equation*}
+Computing the Jacobian matrices $F$ and $V$ evaluated at a disease-free state with susceptible fraction $S$:
+\begin{equation*}
+    F = \begin{pmatrix} 0 & (1+\nu^2)\beta S^{1+2\nu^2} \\ 0 & 0 \end{pmatrix}, \qquad
+    V = \begin{pmatrix} \delta & 0 \\ -\delta & \gamma \end{pmatrix}.
+\end{equation*}
+The inverse of $V$ is:
+\begin{equation*}
+    V^{-1} = \frac{1}{\delta \gamma} \begin{pmatrix} \gamma & 0 \\ \delta & \delta \end{pmatrix} = \begin{pmatrix} \frac{1}{\delta} & 0 \\ \frac{1}{\gamma} & \frac{1}{\gamma} \end{pmatrix}.
+\end{equation*}
+The next-generation matrix $K = FV^{-1}$ is therefore:
+\begin{equation*}
+    K = FV^{-1} = \begin{pmatrix} 0 & (1+\nu^2)\beta S^{1+2\nu^2} \\ 0 & 0 \end{pmatrix} \begin{pmatrix} \frac{1}{\delta} & 0 \\ \frac{1}{\gamma} & \frac{1}{\gamma} \end{pmatrix} = \begin{pmatrix} (1+\nu^2)\frac{\beta}{\gamma} S^{1+2\nu^2} & (1+\nu^2)\frac{\beta}{\gamma} S^{1+2\nu^2} \\ 0 & 0 \end{pmatrix}.
+\end{equation*}
+The effective reproduction number ${R}_{\mathrm{eff}}(t)$ is the spectral radius (dominant eigenvalue) of $K$:
+\begin{equation*}
+    {R}_{\mathrm{eff}}(t) = \rho(FV^{-1}) = (1+\nu^2)\frac{\beta}{\gamma} S(t)^{1+2\nu^2}.
+\end{equation*}
+At the beginning of the epidemic (a fully susceptible population, $S(0) = 1$), 
+${R}_{\mathrm{eff}}(0)$ equals ${R}_0$:
+\begin{equation*}
+    {R}_0 = (1+\nu^2)\frac{\beta}{\gamma}.
+\end{equation*}
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Herd Immunity Threshold for Variable Contact}]
+\begin{align*}
+    R_{\mathrm{eff}}(t) &= R_0 S(t)^{1+2\nu^2}, \\
+    \mathcal{H} &= 1 - S_{\mathrm{HIT}} = 1 - R_0^{-\frac{1}{1+2\nu^2}}.
+\end{align*}
+\end{tcolorbox}
 
 
 \subsubsection{Final Size Equations}
+
+\subsubsection*{Variable Susceptibility Model}
+\noindent
+For the variable susceptibility model,
+\begin{align*}
+    \frac{dS(t)}{dt} &= -\beta I(t) S(t)^{1+\nu^2}, \\
+    \frac{dE(t)}{dt} &= \beta I(t) S(t)^{1+\nu^2} - \delta E(t), \\
+    \frac{dI(t)}{dt} &= \delta E(t) - \gamma I(t), \\
+    \frac{dR(t)}{dt} &= \gamma I(t),
+\end{align*}
+we recall that \uline{${R}_0 = \frac{\beta}{\gamma}$}, 
+so $\beta = \gamma {R}_0$. Dividing $\frac{dS}{dt}$ by $\frac{dR}{dt}$ eliminates $I(t)$ and yields:
+\begin{equation}
+    \frac{dS}{dR} = -\frac{\beta I S^{1+\nu^2}}{\gamma I} = -{R}_0 S^{1+\nu^2}.
+\end{equation}
+Separating variables gives:
+\begin{equation*}
+    S^{-(1+\nu^2)}\,dS = -{R}_0\,dR.
+\end{equation*}
+Integrating both sides from $t = 0$ to $t = \infty$:
+\begin{equation*}
+    \int_{S(0)}^{S(\infty)} S^{-(1+\nu^2)}\,dS = -{R}_0 \int_{R(0)}^{R(\infty)} dR.
+\end{equation*}
+For $\nu > 0$, using the antiderivative $\int S^{-(1+\nu^2)}\,dS = -\frac{1}{\nu^2 S^{\nu^2}}$, we obtain:
+\begin{equation*}
+    \frac{1}{\nu^2}\left( S(\infty)^{-\nu^2} - S(0)^{-\nu^2} \right) = {R}_0 \big(R(\infty) - R(0)\big)
+\end{equation*}
+%--------------------------------------
+Assuming initial immunity $R(0) = a$ and a negligible initial number of infected individuals ($E(0), I(0) \ll 1$), 
+we have $S(0) \approx 1 - a$. 
+At the end of the epidemic ($t \to \infty$), $E(\infty) = I(\infty) = 0$, so $S(\infty) + R(\infty) = 1$, i.e., $S(\infty) = 1 - R(\infty)$.
+\begin{equation}
+    \frac{1}{\nu^2}\left( S(\infty)^{-\nu^2} - S(0)^{-\nu^2} \right) = {R}_0 \big(S(0) - S(\infty)\big)
+\end{equation}
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Final Size Equation (Variable Susceptibility, $R(0) = a$)}]
+Substituting $z = S(\infty)/S(0)$ yields
+\begin{equation*}
+    \frac{1}{\nu^2}\left( z^{-\nu^2} - 1 \right) = {R}_0 S(0)^{1+\nu^2} (1 - z)
+\end{equation*}
+\end{tcolorbox}
+
+\paragraph{Homogeneous limit ($\nu \to 0$):}
+Using the limit $\lim_{p \to 0} \frac{x^p - y^p}{p} = \ln(x/y)$ with $p = -\nu^2$, the left-hand side converges to:
+\begin{equation*}
+    \lim_{\nu \to 0} \frac{S(\infty)^{-\nu^2} - S(0)^{-\nu^2}}{\nu^2} = -\ln\left(\frac{S(\infty)}{S(0)}\right) = \ln\left(\frac{S(0)}{S(\infty)}\right).
+\end{equation*}
+Thus, the equation reduces to the classical homogeneous final size equation with initial immunity:
+\begin{equation*}
+    \ln\left(\frac{S(0)}{S(\infty)}\right) = {R}_0 \big(S(0) - S(\infty)\big) \iff z = \exp\!\Big(-{R}_0 S(0) (1 - z)\Big)
+\end{equation*}
+
+
+
+\subsubsection*{Variable Contact Model}
+\noindent
+For the approximate variable connectivity model,
+\begin{align*}
+    \frac{dS(t)}{dt} &= -(1+\nu^2)\beta I(t) S(t)^{1+2\nu^2}, \\
+    \frac{dE(t)}{dt} &= (1+\nu^2)\beta I(t) S(t)^{1+2\nu^2} - \delta E(t), \\
+    \frac{dI(t)}{dt} &= \delta E(t) - \gamma I(t), \\
+    \frac{dR(t)}{dt} &= \gamma I(t),
+\end{align*}
+we recall that \uline{${R}_0 = (1+\nu^2)\frac{\beta}{\gamma}$}, 
+so $(1+\nu^2)\beta = \gamma {R}_0$. Dividing $\frac{dS}{dt}$ by $\frac{dR}{dt}$ eliminates $I(t)$ and yields:
+\begin{equation}
+    \frac{dS}{dR} = -\frac{(1+\nu^2)\beta I S^{1+2\nu^2}}{\gamma I} = -{R}_0 S^{1+2\nu^2}.
+\end{equation}
+Separating variables gives:
+\begin{equation*}
+    S^{-(1+2\nu^2)}\,dS = -{R}_0\,dR.
+\end{equation*}
+Integrating both sides from $t = 0$ to $t = \infty$:
+\begin{equation*}
+    \int_{S(0)}^{S(\infty)} S^{-(1+2\nu^2)}\,dS = {R}_0 \int_{R(0)}^{R(\infty)} dR.
+\end{equation*}
+For $\nu > 0$, using the antiderivative $\int S^{-(1+2\nu^2)}\,dS = -\frac{1}{2\nu^2 S^{2\nu^2}}$, we obtain:
+\begin{equation*}
+    \frac{1}{2\nu^2}\left( S(\infty)^{-2\nu^2} - S(0)^{-2\nu^2} \right) = {R}_0 \big(R(\infty) - R(0)\big)
+\end{equation*}
+%--------------------------------------
+Assuming initial immunity $R(0) = a$ and a negligible initial number of infected individuals ($E(0), I(0) \ll 1$), 
+we have $S(0) \approx 1 - a$. 
+At the end of the epidemic ($t \to \infty$), $E(\infty) = I(\infty) = 0$, so $S(\infty) + R(\infty) = 1$, i.e., $S(\infty) = 1 - R(\infty)$.
+\begin{equation}
+    \frac{1}{2\nu^2}\left( S(\infty)^{-2\nu^2} - S(0)^{-2\nu^2} \right) = {R}_0 \big(S(0) - S(\infty)\big)
+\end{equation}
+
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Final Size Equation (Variable Connectivity, $R(0) = a$)}]
+Substituting $z = S(\infty)/S(0)$ yields
+\begin{equation*}
+    \frac{1}{2\nu^2}\left( z^{-2\nu^2} - 1 \right) = {R}_0 S(0)^{1+2\nu^2} (1 - z)
+\end{equation*}
+
+
+\end{tcolorbox}
+
+\paragraph{Homogeneous limit ($\nu \to 0$):}
+Using the limit $\lim_{p \to 0} \frac{x^p - y^p}{p} = \ln(x/y)$ with $p = -2\nu^2$, the left-hand side converges to:
+\begin{equation*}
+    \lim_{\nu \to 0} \frac{S(\infty)^{-2\nu^2} - S(0)^{-2\nu^2}}{2\nu^2} = -\ln\left(\frac{S(\infty)}{S(0)}\right) = \ln\left(\frac{S(0)}{S(\infty)}\right).
+\end{equation*}
+Thus, the equation reduces to the classical homogeneous final size equation with initial immunity:
+\begin{equation*}
+    \ln\left(\frac{S(0)}{S(\infty)}\right) = {R}_0 \big(S(0) - S(\infty)\big) \iff z = \exp\!\Big(-{R}_0 S(0) (1 - z)\Big)
+\end{equation*}
