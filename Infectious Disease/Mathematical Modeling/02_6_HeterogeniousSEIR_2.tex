@@ -1,0 +1,128 @@
+
+\subsubsection{Heterogeneous multiple compartments Model}
+The models can be a generalized by ncorporating 
+both population heterogeneity in susceptibility/contact rates and multi-stage presymptomatic (or weakly infectious) progression. 
+Individuals move from the susceptible state ($S$) to a strictly non-infectious latent state ($E$), pass through $m$ sequential intermediate stages ($P_1, \dots, P_m$) with stage-specific relative infectiousness ($\rho_j$) and 
+transition rates ($\sigma_j$), enter the primary infectious state ($I$), and finally recover ($R$). 
+Transmission heterogeneity is captured via a power-law scaling of the susceptible population, $(1+\nu^2)\beta S(t)^{1+2\nu^2}$, 
+where $\nu^2$ represents the variance (dispersion parameter inverse) of the underlying gamma-distributed susceptibility or contact heterogeneity.
+The system of differential equations for each compartment is given by:
+\begin{align*}
+    \frac{dS(t)}{dt} &= -(1 + \nu^2)\beta \left( \sum_{j=1}^{m} \rho_j P_j(t) + I(t) \right) S(t)^{1+2\nu^2}, \\
+    \frac{dE(t)}{dt} &= (1 + \nu^2)\beta \left( \sum_{j=1}^{m} \rho_j P_j(t) + I(t) \right) S(t)^{1+2\nu^2} - \delta E(t), \\
+    \frac{dP_1(t)}{dt} &= \delta E(t) - \sigma_1 P_1(t), \\
+    \frac{dP_j(t)}{dt} &= \sigma_{j-1} P_{j-1}(t) - \sigma_j P_j(t) \quad (j = 2, \dots, m), \\
+    \frac{dI(t)}{dt} &= \sigma_m P_m(t) - \gamma I(t), \\
+    \frac{dR(t)}{dt} &= \gamma I(t).
+\end{align*}
+Where, the force of infection $\lambda(t)$ is defined as follows:
+\begin{equation*}
+    \lambda(t) = (1 + \nu^2)\beta \left( \sum_{j=1}^{m} \rho_j P_j(t) + I(t) \right) S(t)^{1+2\nu^2}.
+\end{equation*}
+
+\noindent
+Assuming  that the transition rates of all intermediate compartments $P_j$ are identical ($\sigma_1 = \sigma_2 = \dots = \sigma_m = \sigma$), 
+the vector of new infection inflows $\mathcal{F}$ and the vector of all other transitions and outflows $\mathcal{V}$ are given by:
+\begin{equation*}
+    \mathcal{F} = \begin{pmatrix}
+        (1+\nu^2)\beta \left( \sum_{j=1}^{m} \rho_j P_j + I \right) S^{1+2\nu^2} \\
+        0 \\
+        \vdots \\
+        0 \\
+        0
+    \end{pmatrix},
+    \qquad
+    \mathcal{V} = \begin{pmatrix}
+        \delta E \\
+        -\delta E + \sigma P_1 \\
+        -\sigma P_1 + \sigma P_2 \\
+        \vdots \\
+        -\sigma P_{m-1} + \sigma P_m \\
+        -\sigma P_m + \gamma I
+    \end{pmatrix}.
+\end{equation*}
+%-----------------------
+Evaluating the Jacobian matrices $F$ and $V$ at the disease-free equilibrium (DFE) where $S = S_0$:
+\begin{equation*}
+    F = (1+\nu^2)\beta S_0^{1+2\nu^2} \begin{pmatrix}
+        0 & \rho_1 & \rho_2 & \cdots & \rho_m & 1 \\
+        0 & 0 & 0 & \cdots & 0 & 0 \\
+        \vdots & \vdots & \vdots & \ddots & \vdots & \vdots \\
+        0 & 0 & 0 & \cdots & 0 & 0
+    \end{pmatrix}.
+\end{equation*}
+%------------------------
+Because only the $(1,1)$-entry of the next-generation matrix $K = FV^{-1}$ yields 
+a non-zero eigenvalue (spectral radius), the basic reproduction number ${R}_0$ is:
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Basic Reproduction Number}]
+\begin{align*}
+    {R}_0 = \rho(FV^{-1}) &= (1+\nu^2)\beta \left( \frac{1}{\sigma} \sum_{j=1}^{m} \rho_j + \frac{1}{\gamma} \right). \\
+    {R}^{'}_{0} = {R}_0 S_0^{1+2\nu^2}.
+\end{align*}
+\end{tcolorbox}
+
+
+%----------------------------------------Final Size Equation Derivation
+
+
+\noindent
+Dividing the differential equation for $S(t)$ by $S(t)^{1+2\nu^2}$ to separate variables gives:
+\begin{equation*}
+    \frac{1}{S(t)^{1+2\nu^2}} \frac{dS(t)}{dt} = -(1+\nu^2)\beta \left( \sum_{j=1}^{m} \rho_j P_j(t) + I(t) \right).
+\end{equation*}
+%-----------------------
+Integrating both sides from $t = 0$ to $t = \infty$, the left-hand side for $\nu^2 > 0$ evaluates to:
+\begin{equation*}
+    \int_{S_0}^{S_\infty} S^{-(1+2\nu^2)} \, dS = \left[ -\frac{1}{2\nu^2} S^{-2\nu^2} \right]_{S_0}^{S_\infty} = -\frac{1}{2\nu^2} \left( S_\infty^{-2\nu^2} - S_0^{-2\nu^2} \right).
+\end{equation*}
+%-----------------------
+Hence,
+\begin{equation}
+    \frac{1}{2\nu^2} \left( S_\infty^{-2\nu^2} - S_0^{-2\nu^2} \right) = (1+\nu^2)\beta \left( \sum_{j=1}^{m} \rho_j \int_0^\infty P_j(t) \, dt + \int_0^\infty I(t) \, dt \right).
+\end{equation}
+%-----------------------
+Next, we compute the integrals on the right-hand side using the boundary conditions $E(\infty) = P_j(\infty) = I(\infty) = 0$ and initial conditions $E(0) = P_j(0) = 0$ (assuming $I(0)$ is negligible):
+\begin{enumerate}
+    \item Integrating $dE/dt$:
+    \begin{equation*}
+        0 = \int_0^\infty \left(-\frac{dS}{dt}\right) dt - \delta \int_0^\infty E(t) \, dt \implies \delta \int_0^\infty E(t) \, dt = S_0 - S_\infty.
+    \end{equation*}
+    \item Integrating $dP_1/dt$:
+    \begin{equation*}
+        0 = \delta \int_0^\infty E(t) \, dt - \sigma \int_0^\infty P_1(t) \, dt \implies \int_0^\infty P_1(t) \, dt = \frac{S_0 - S_\infty}{\sigma}.
+    \end{equation*}
+    \item By induction, integrating $dP_j/dt$ for all $j = 1, \dots, m$:
+    \begin{equation*}
+        \int_0^\infty P_j(t) \, dt = \frac{S_0 - S_\infty}{\sigma}.
+    \end{equation*}
+    \item Finally, integrating $dI/dt$:
+    \begin{equation*}
+        0 = \sigma \int_0^\infty P_m(t) \, dt - \gamma \int_0^\infty I(t) \, dt \implies \int_0^\infty I(t) \, dt = \frac{S_0 - S_\infty}{\gamma}.
+    \end{equation*}
+\end{enumerate}
+%-----------------------
+Substituting these results into the right-hand side of equation (1):
+\begin{equation*}
+    \frac{1}{2\nu^2} \left( S_\infty^{-2\nu^2} - S_0^{-2\nu^2} \right) = (1+\nu^2)\beta \left( \frac{1}{\sigma} \sum_{j=1}^{m} \rho_j + \frac{1}{\gamma} \right) (S_0 - S_\infty).
+\end{equation*}
+%-----------------------
+Multiplying both sides by $S_0^{2\nu^2}$ and substituting ${R}_0 = (1+\nu^2)\beta \left( \frac{1}{\sigma} \sum_{j=1}^{m} \rho_j + \frac{1}{\gamma} \right)$:
+\begin{equation*}
+    \frac{1}{2\nu^2} \left[ \left(\frac{S_0}{S_\infty}\right)^{2\nu^2} - 1 \right] = {R}_0 S_0^{1+2\nu^2} \left( 1 - \frac{S_\infty}{S_0} \right).
+\end{equation*}
+%-----------------------
+Defining the final epidemic size as $z = \dfrac{S_0 - S_\infty}{S_0}$ (so that $\dfrac{S_\infty}{S_0} = 1 - z$), we obtain:
+\begin{equation*}
+    \frac{1}{2\nu^2} \left[ (1 - z)^{-2\nu^2} - 1 \right] = {R}_0^{1+2\nu^2} z.
+\end{equation*}
+%-----------------------
+\begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Final Size Equation (Variable Contact Model)}]
+\begin{equation*}
+    \frac{1}{2\nu^2}\left((1 - z)^{-2\nu^2} - 1 \right) 
+    = {R}_0 S(0)^{1+2\nu^2} z = {R}^{'}_{0} z.
+\end{equation*}
+\end{tcolorbox}
+
+
+
+

@@ -272,7 +272,7 @@ ${R}_{\mathrm{eff}}(0)$ equals ${R}_0$:
 
 \begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Herd Immunity Threshold for Variable Contact}]
 \begin{align*}
-    R_{\mathrm{eff}}(t) &= R_0 S(t)^{1+2\nu^2}, \\
+    {R}_{\mathrm{eff}}(t) &= (1+\nu^2)\frac{\beta}{\gamma} S(t)^{1+2\nu^2}, \\
     \mathcal{H} &= 1 - S_{\mathrm{HIT}} = 1 - R_0^{-\frac{1}{1+2\nu^2}}.
 \end{align*}
 \end{tcolorbox}
@@ -315,9 +315,9 @@ At the end of the epidemic ($t \to \infty$), $E(\infty) = I(\infty) = 0$, so $S(
 \end{equation}
 
 \begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Final Size Equation (Variable Susceptibility, $R(0) = a$)}]
-Substituting $z = S(\infty)/S(0)$ yields
+Substituting $z = 1 - S(\infty)/S(0)$ yields
 \begin{equation*}
-    \frac{1}{\nu^2}\left( z^{-\nu^2} - 1 \right) = {R}_0 S(0)^{1+\nu^2} (1 - z)
+    \frac{1}{\nu^2}\left( (1 - z)^{-\nu^2} - 1 \right) = {R}_0 S(0)^{1+\nu^2} z
 \end{equation*}
 \end{tcolorbox}
 
@@ -328,7 +328,7 @@ Using the limit $\lim_{p \to 0} \frac{x^p - y^p}{p} = \ln(x/y)$ with $p = -\nu^2
 \end{equation*}
 Thus, the equation reduces to the classical homogeneous final size equation with initial immunity:
 \begin{equation*}
-    \ln\left(\frac{S(0)}{S(\infty)}\right) = {R}_0 \big(S(0) - S(\infty)\big) \iff z = \exp\!\Big(-{R}_0 S(0) (1 - z)\Big)
+    \ln\left(\frac{S(0)}{S(\infty)}\right) = {R}_0 \big(S(0) - S(\infty)\big) \iff 1 - z = \exp\!\Big(-{R}_0 S(0) z\Big)
 \end{equation*}
 
 
@@ -368,13 +368,12 @@ At the end of the epidemic ($t \to \infty$), $E(\infty) = I(\infty) = 0$, so $S(
 \end{equation}
 
 \begin{tcolorbox}[colback=gray!5, colframe=black!75, title=\textbf{Final Size Equation (Variable Connectivity, $R(0) = a$)}]
-Substituting $z = S(\infty)/S(0)$ yields
+Substituting $z = 1 - S(\infty)/S(0)$ yields
 \begin{equation*}
-    \frac{1}{2\nu^2}\left( z^{-2\nu^2} - 1 \right) = {R}_0 S(0)^{1+2\nu^2} (1 - z)
+    \frac{1}{2\nu^2}\left((1 - z)^{-2\nu^2} - 1 \right) = {R}_0 S(0)^{1+2\nu^2} z
 \end{equation*}
-
-
 \end{tcolorbox}
+
 
 \paragraph{Homogeneous limit ($\nu \to 0$):}
 Using the limit $\lim_{p \to 0} \frac{x^p - y^p}{p} = \ln(x/y)$ with $p = -2\nu^2$, the left-hand side converges to:
@@ -383,5 +382,5 @@ Using the limit $\lim_{p \to 0} \frac{x^p - y^p}{p} = \ln(x/y)$ with $p = -2\nu^
 \end{equation*}
 Thus, the equation reduces to the classical homogeneous final size equation with initial immunity:
 \begin{equation*}
-    \ln\left(\frac{S(0)}{S(\infty)}\right) = {R}_0 \big(S(0) - S(\infty)\big) \iff z = \exp\!\Big(-{R}_0 S(0) (1 - z)\Big)
+    \ln\left(\frac{S(0)}{S(\infty)}\right) = {R}_0 \big(S(0) - S(\infty)\big) \iff 1 - z = \exp\!\Big(-{R}_0 S(0) z\Big)
 \end{equation*}
