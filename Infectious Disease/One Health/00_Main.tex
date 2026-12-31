@@ -1,0 +1,111 @@
+\documentclass[11pt,dvipdfmx]{article}
+\usepackage{graphicx}
+
+% --- Package loading and page layout settings ---
+% --- Package loading and page layout settings ---
+\usepackage{amsmath, amssymb}
+\usepackage{lipsum}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{indentfirst}
+\usepackage[labelfont=bf]{caption}
+\usepackage[normalem]{ulem}
+\usepackage{tcolorbox}
+\usepackage{tabularx}
+\usepackage{xltabular}
+
+
+% --- フォント設定（dvipdfmx と互換性の高い Times パッケージ） ---
+\usepackage{mathptmx} % 本文・数式を Times New Roman 風に
+\usepackage{helvet}   % サンセリフ体
+
+% --- 見出しデザイン ---
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\Large\bfseries\sffamily}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries\sffamily}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\sffamily}{\thesubsubsection}{1em}{}
+
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage[dvipdfmx, hidelinks]{hyperref}
+\usepackage{pxjahyper}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}
+% ----------------------------------------------------Reference
+%\usepackage[backend=biber, 
+%style=nature, 
+%natbib = true, 
+%date=year %Pick up "year" for Nature format
+%]{biblatex}
+%\let\citep\autocite % natbibの \citep を強制的に右上上付き（\autocite）として機能させる設定
+
+%\DeclareSourcemap{
+ % \maps[datatype=bibtex]{
+  %  \map{
+   %   \step[fieldset=language, null] % 1. "en." の原因である language フィールドを完全に抹消
+    %  \step[fieldset=issue, null] % 2 issue フィールドを完全に抹消
+   % }
+  %}
+%} 
+
+%\addbibresource{20260522_ReferenceList.bib} %Reference list (BibLaTex file)
+% -------------------------------------------------Reference
+
+
+\linespread{1.10}
+\begin{document}
+\setlength{\parindent}{3em}
+
+% ---------- 1ページ目のヘッダー（手動配置）---
+{\setlength{\parindent}{0pt}
+
+\begin{center}
+{\sffamily\LARGE\bfseries
+One Health}
+\end{center}
+
+\vspace{0.5cm}
+\begin{flushright}
+{\Large \textbf{Hiroki Ando}}
+\end{flushright}
+
+
+% ============================================================== Contents and Reference
+\vspace{0.1cm}
+\tableofcontents
+
+\vspace{0.1cm}
+
+\noindent
+}
+\thispagestyle{empty} %remove page number
+
+% =============================================================================
+\newpage
+% ここからページ番号を開始
+\setcounter{page}{1}
+
+% ==================================================
+% Import
+% ==================================================
+\newpage
+\section*{\Huge Part 1: Fundamental Concepts of One Health}
+\input{1_00_Checklist.tex}
+\newpage
+\input{1_01_Introduction.tex}
+\input{1_EcologicalApproach.tex}
+\newpage
+
+% ==================================================
+\newpage
+\section*{\Huge Part 2: Scientific Advancements}
+
+% ==================================================
+
+
+
+
+
+
+
+\end{document}
