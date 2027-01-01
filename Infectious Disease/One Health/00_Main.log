@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  31 DEC 2026 16:57
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  31 DEC 2026 17:30
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -879,28 +879,30 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 123.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 124.
-)
+) (./1_Surveillance.tex
 
 [7]
 
-[8]
+[8])
 
-[9] (./00_Main.aux)
+[9]
+
+[10] (./00_Main.aux)
  ***********
 pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-06-09>
  ***********
 Package rerunfilecheck Info: File `00_Main.out' has not changed.
-(rerunfilecheck)             Checksum: 89295C766101AE11F7116A6E8DDB5A34;4953.
+(rerunfilecheck)             Checksum: 1EEDCA507B3F4E92328F323C55C5FAB0;6137.
  ) 
 Here is how much of TeX's memory you used:
- 25630 strings out of 468532
- 488082 string characters out of 5452771
- 955931 words of memory out of 5000000
- 53767 multiletter control sequences out of 15000+600000
+ 25637 strings out of 468532
+ 488224 string characters out of 5452771
+ 959706 words of memory out of 5000000
+ 53771 multiletter control sequences out of 15000+600000
  702451 words of font info for 114 fonts, out of 8000000 for 9000
  929 hyphenation exceptions out of 8191
  98i,6n,107p,1500b,578s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 00_Main.dvi (10 pages, 48076 bytes).
+Output written on 00_Main.dvi (11 pages, 59996 bytes).
