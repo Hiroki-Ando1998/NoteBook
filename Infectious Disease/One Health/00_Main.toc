@@ -58,3 +58,31 @@
 \contentsline {subsubsection}{\numberline {7.4.1}White-Nose Syndrome (WNS) in Bats}{22}{subsubsection.7.4.1}%
 \contentsline {subsubsection}{\numberline {7.4.2}Valley Fever (Coccidioidomycosis)}{23}{subsubsection.7.4.2}%
 \contentsline {subsubsection}{\numberline {7.4.3}Introduction to Antimicrobial Resistance (AMR)}{23}{subsubsection.7.4.3}%
+\contentsline {section}{\numberline {8}The One Health Paradigm in Food Safety}{24}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Globalization, Trade, and Drivers of Changing Epidemiology}{24}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}International Governance, Risk Analysis, and Surveillance}{25}{subsection.8.2}%
+\contentsline {subsubsection}{\numberline {8.2.1}International Trade Standards and Organizations}{25}{subsubsection.8.2.1}%
+\contentsline {subsubsection}{\numberline {8.2.2}HACCP and Microbiological Risk Assessment}{25}{subsubsection.8.2.2}%
+\contentsline {subsubsection}{\numberline {8.2.3}Molecular Surveillance Networks}{26}{subsubsection.8.2.3}%
+\contentsline {subsection}{\numberline {8.3}Antimicrobial Resistance (AMR): A One Health Crisis}{26}{subsection.8.3}%
+\contentsline {subsubsection}{\numberline {8.3.1}Global Consumption and Inappropriate Use}{26}{subsubsection.8.3.1}%
+\contentsline {subsection}{\numberline {8.4}Environmental Reservoirs and the Global Resistome}{27}{subsection.8.4}%
+\contentsline {subsection}{\numberline {8.5}Integrated Surveillance: WHO AGISAR Guidelines}{27}{subsection.8.5}%
+\contentsline {subsection}{\numberline {8.6}Preharvest Food Safety: \textit {Salmonella enterica} Ecology}{27}{subsection.8.6}%
+\contentsline {subsubsection}{\numberline {8.6.1}Human--Animal Domain Interface}{27}{subsubsection.8.6.1}%
+\contentsline {subsubsection}{\numberline {8.6.2}Environmental and Plant Domain Interface}{28}{subsubsection.8.6.2}%
+\contentsline {subsection}{\numberline {8.7}Case Study: The 2011 European \textit {E. coli} O104:H4 Outbreak}{28}{subsection.8.7}%
+\contentsline {section}{\numberline {9}West Nile Virus}{29}{section.9}%
+\contentsline {subsection}{\numberline {9.1}The 1999 North American Invasion and Wildlife Impacts}{29}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}Globalization, Propagule Pressure, and Zoonotic Emergence}{29}{subsection.9.2}%
+\contentsline {subsubsection}{\numberline {9.2.1}Drivers of Emergence and Introduction Pathways}{29}{subsubsection.9.2.1}%
+\contentsline {subsection}{\numberline {9.3}Ecology of Transmission: Vectors, Hosts, and Land Use}{30}{subsection.9.3}%
+\contentsline {subsubsection}{\numberline {9.3.1}Native vs. North American Vector Ecology}{30}{subsubsection.9.3.1}%
+\contentsline {subsubsection}{\numberline {9.3.2}Host Feeding Patterns and the ``American Robin'' Phenomenon}{30}{subsubsection.9.3.2}%
+\contentsline {subsubsection}{\numberline {9.3.3}Urbanization and Agricultural Gradients}{30}{subsubsection.9.3.3}%
+\contentsline {subsection}{\numberline {9.4}Viral Evolution and Coevolutionary Dynamics}{31}{subsection.9.4}%
+\contentsline {subsection}{\numberline {9.5}The ``One World, One Health'' Veterinary and Public Health Framework}{31}{subsection.9.5}%
+\contentsline {subsection}{\numberline {9.6}Case Study: Evaluating One Health Implementation in Northern Italy (2016)}{31}{subsection.9.6}%
+\contentsline {subsection}{\numberline {9.7}Architecture of the Integrated Surveillance System}{31}{subsection.9.7}%
+\contentsline {subsection}{\numberline {9.8}NEOH Quantitative Evaluation Scores (0 = None, 1 = Perfect)}{32}{subsection.9.8}%
+\contentsline {subsection}{\numberline {9.9}Unanswered Questions and Doctoral Research Agenda}{33}{subsection.9.9}%
