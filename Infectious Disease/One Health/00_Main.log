@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  1 JAN 2027 11:11
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  1 JAN 2027 12:02
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -787,11 +787,11 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <6> not available
 
 ]
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 54.
+(Font)              No change on input line 51.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 68.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 71.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 74.
 
 
 [2])
@@ -839,64 +839,45 @@ LaTeX Font Info:    Font shape `JY2/gt/m/n' will be
 (Font)              scaled to size 11.54663pt on input line 3.
 
 
-[2]
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 55.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 55.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 55.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 55.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 55.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 55.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 55.
+[2]) (./1_EcologicalApproach.tex
 
-
-[3]) (./1_EcologicalApproach.tex
-LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 13.
+[3]
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 17.
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 29.
  (c:/texlive/2025/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 13.
+(Font)              No change on input line 29.
+
+Overfull \hbox (2.03146pt too wide) in paragraph at lines 29--30
+[]\OT1/ptm/b/n/10.95 Ancestral heir-loom pathogens \OT1/ptm/m/n/10.95 were ver-ti-cally trans-mit-ted from an-ces-tral species to the \OT1/ptm/m/it/10.95 Homo \OT1/ptm/m/n/10.95 genus roughly
+ []
+
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 14.
+(Font)              No change on input line 30.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 14.
+(Font)              No change on input line 30.
 
 
 [4]
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 31.
+(Font)              No change on input line 44.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 34.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 45.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 45.
+(Font)              No change on input line 44.
 
 
 [5]
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 86.
+(Font)              No change on input line 99.
 
 
-[6]
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 123.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 124.
-) (./1_Surveillance.tex
+[6]) (./1_Surveillance.tex
 
 [7]
 
 [8]
-
-[9]
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 76.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
@@ -928,9 +909,9 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 111.
 ) (./1_InfectiousDisease.tex
 
-[10]
+[9]
 
-[11]
+[10]
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 46.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
@@ -951,6 +932,9 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 69.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 71.
+
+
+[11]
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 72.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
@@ -961,23 +945,19 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 73.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 74.
-
-
-[12]
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 81.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 82.
 ) (./1_AMR.tex
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 13.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 13.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 13.
 
-
-[13]
+[12]
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 13.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 13.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 13.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 17.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
@@ -1041,39 +1021,45 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 37.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 37.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 47.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 47.
 
+
+[13]
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 47.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 47.
+LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
+(Font)              scaled to size 7.69775pt on input line 60.
+LaTeX Font Info:    Font shape `JY2/mc/m/n' will be
+(Font)              scaled to size 7.69775pt on input line 60.
+LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
+(Font)              scaled to size 5.77332pt on input line 60.
+LaTeX Font Info:    Font shape `JY2/mc/m/n' will be
+(Font)              scaled to size 5.77332pt on input line 60.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 71.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 72.
+) (./1_Environment.tex
 
 [14]
-LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
-(Font)              scaled to size 7.69775pt on input line 60.
-LaTeX Font Info:    Font shape `JY2/mc/m/n' will be
-(Font)              scaled to size 7.69775pt on input line 60.
-LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
-(Font)              scaled to size 5.77332pt on input line 60.
-LaTeX Font Info:    Font shape `JY2/mc/m/n' will be
-(Font)              scaled to size 5.77332pt on input line 60.
-) (./1_Environment.tex
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 13.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 14.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 20.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 20.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 20.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 20.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 20.
 
 
 [15]
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 20.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 20.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 20.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 20.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 20.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 35.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
@@ -1093,9 +1079,6 @@ Overfull \hbox (6.27971pt too wide) in paragraph at lines 41--43
 []\OT1/ptm/m/n/10.95 Health out-comes arise from the in-ter-ac-tion of cli-mate drivers, ex-po-sure path-ways, en-vi-ron-men-tal/institutional
  []
 
-
-
-[16]
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 44.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
@@ -1108,14 +1091,14 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 64.
 
 
-[17])
+[16])
 
-[18] (./1_CaseStudy.tex
+[17] (./1_CaseStudy.tex
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 27.
 
 
-[19]
+[18]
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 43.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
@@ -1136,7 +1119,7 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 61.
 
 
-[20]
+[19]
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 62.
 ) (./1_CaseStudy_Vectorborne.tex
@@ -1174,7 +1157,7 @@ Overfull \hbox (0.80502pt too wide) in paragraph at lines 21--22
 
 
 
-[21]
+[20]
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 23.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
@@ -1194,7 +1177,7 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 10.
 
 
-[22]
+[21]
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 14.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
@@ -1211,7 +1194,7 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 33.
 )
 
-[23] (./1_Waterborne.tex
+[22] (./1_Waterborne.tex
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 4.
 
@@ -1252,7 +1235,7 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 35.
 
 
-[24]
+[23]
 Overfull \hbox (4.80241pt too wide) in paragraph at lines 47--48
 []\OT1/ptm/b/n/10.95 Tripartite Col-lab-o-ra-tion (FAO--OIE--WHO): \OT1/ptm/m/n/10.95 Co-or-di-nates global early warn-ing and re-sponse via the \OT1/ptm/b/n/10.95 Global
  []
@@ -1265,7 +1248,7 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 62.
 
 
-[25]
+[24]
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 69.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
@@ -1280,7 +1263,7 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 88.
 
 
-[26]
+[25]
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 94.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
@@ -1304,7 +1287,7 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 114.
 
 
-[27]
+[26]
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 121.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
@@ -1372,7 +1355,7 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/b/it' undefined
 (Font)              No change on input line 153.
 
 
-[28]) (./1_WestNile.tex
+[27]) (./1_WestNile.tex
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 3.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
@@ -1385,7 +1368,7 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 19.
 
 
-[29]
+[28]
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 28.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
@@ -1430,27 +1413,27 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 41.
 
 
+[29]
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 46.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 46.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 71.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 71.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 71.
+
+
 [30]
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 46.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 46.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 71.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 71.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 71.
-
-
-[31]
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 72.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 72.
 
 
-[32]) (./1_Ebola.tex
+[31]) (./1_Ebola.tex
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 4.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
@@ -1477,17 +1460,17 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 7.
 
 
-[33]
+[32]
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 29.
 
 
-[34]
+[33]
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 60.
 
 
-[35]
+[34]
 Underfull \hbox (badness 2809) in paragraph at lines 80--80
 []|\OT1/ptm/b/n/10.95 Engagement & Lead-er-
  []
@@ -1524,31 +1507,31 @@ Underfull \hbox (badness 2181) in paragraph at lines 82--82
 
 
 
-[36]
+[35]
 Overfull \hbox (9.78665pt too wide) in paragraph at lines 114--115
 \OT1/ptm/m/n/10.95 to-ward lo-cal own-er-ship, in-for-mal lead-er-ship in-te-gra-tion, and psy-choso-cial re-silience\JY2/mc/m/n/10.95 —\OT1/ptm/m/n/10.95 transforming the ``legacy
  []
 
 )
 
-[37]
+[36]
 
-[38] (./00_Main.aux)
+[37] (./00_Main.aux)
  ***********
 pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-06-09>
  ***********
 Package rerunfilecheck Info: File `00_Main.out' has not changed.
-(rerunfilecheck)             Checksum: 5DA4D0880AA226C7DE40BCCBFD1ED5A1;31649.
+(rerunfilecheck)             Checksum: 3D0FBEB9781C8111214DEDFEB024081C;30328.
  ) 
 Here is how much of TeX's memory you used:
  25749 strings out of 468532
  490368 string characters out of 5452771
- 995316 words of memory out of 5000000
+ 992987 words of memory out of 5000000
  53853 multiletter control sequences out of 15000+600000
  706081 words of font info for 124 fonts, out of 8000000 for 9000
  929 hyphenation exceptions out of 8191
- 98i,11n,107p,1500b,595s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 98i,11n,107p,1500b,640s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 00_Main.dvi (41 pages, 266468 bytes).
+Output written on 00_Main.dvi (40 pages, 260972 bytes).
