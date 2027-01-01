@@ -9,39 +9,36 @@
 \contentsline {subsection}{\numberline {2.3}Population Growth, Urbanization, and Globalized Agriculture}{5}{subsection.2.3}%
 \contentsline {subsection}{\numberline {2.4}Wildlife Conservation and Biodiversity in Disease Ecology}{6}{subsection.2.4}%
 \contentsline {subsection}{\numberline {2.5}Field and Theoretical Methods: Capture--Mark--Recapture and Biogeography}{6}{subsection.2.5}%
-\contentsline {section}{\numberline {3}One Health Surveillance Systems}{7}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Traditional versus One Health Surveillance}{7}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Structures, Modalities, and Evaluation Attributes}{7}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}Limitations of Traditional Systems and Web-Based Surveillance}{8}{subsection.3.3}%
-\contentsline {subsection}{\numberline {3.4}Laboratory Surveillance Tools and Global Detection Networks}{8}{subsection.3.4}%
-\contentsline {subsubsection}{\numberline {3.4.1}Polymerase Chain Reaction (PCR) and Nucleic Acid Amplification Tests (NAAT)}{8}{subsubsection.3.4.1}%
-\contentsline {subsubsection}{\numberline {3.4.2}Pulsed-Field Gel Electrophoresis (PFGE) and PulseNet}{9}{subsubsection.3.4.2}%
-\contentsline {subsubsection}{\numberline {3.4.3}Whole Genome Sequencing (WGS)}{9}{subsubsection.3.4.3}%
-\contentsline {subsection}{\numberline {3.5}Global Detection Partners and the PREDICT Program}{10}{subsection.3.5}%
-\contentsline {section}{\numberline {4}Infectious Disease}{10}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Viruses with Pandemic Potential and Realization in COVID-19}{10}{subsection.4.1}%
-\contentsline {subsubsection}{\numberline {4.1.1}Agent Characteristics and the Disproportionate Threat of RNA Viruses}{10}{subsubsection.4.1.1}%
-\contentsline {subsubsection}{\numberline {4.1.2}Levels of Human Host Interaction and Determinants of Pandemic Potential}{10}{subsubsection.4.1.2}%
-\contentsline {subsection}{\numberline {4.2}SARS-CoV-2: Origins, Variant Evolution, and Epidemiologic Dynamics}{11}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}Vectorborne Diseases}{11}{subsection.4.3}%
-\contentsline {subsubsection}{\numberline {4.3.1}Overview of Arthropod Vectors}{11}{subsubsection.4.3.1}%
-\contentsline {subsubsection}{\numberline {4.3.2}Vectorial Capacity vs.\ Vector Competence}{12}{subsubsection.4.3.2}%
-\contentsline {subsection}{\numberline {4.4}Immunology, Vaccines, and the Health Footprint of a Pandemic}{12}{subsection.4.4}%
-\contentsline {section}{\numberline {5}Antimicrobial Resistance (AMR) and the Global Food Supply}{12}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Origins and Mechanisms of Antimicrobial Resistance}{12}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}Human Health Burden, Empty R\&D Pipeline, and COVID-19 Impact}{13}{subsection.5.2}%
-\contentsline {subsection}{\numberline {5.3}One Health Dimensions: Environment and Animal Agriculture}{14}{subsection.5.3}%
-\contentsline {subsection}{\numberline {5.4}Policy, Regulation, and Veterinary Stewardship}{14}{subsection.5.4}%
-\contentsline {subsection}{\numberline {5.5}Global Food Production, Diet, and the Anthropocene}{14}{subsection.5.5}%
-\contentsline {subsubsection}{\numberline {5.5.1}Case Study: Leptospirosis and Wild Otters in Southern Chile}{14}{subsubsection.5.5.1}%
-\contentsline {section}{\numberline {6}Climate Change}{15}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Climate Change and Infectious Disease Consequences}{15}{subsection.6.1}%
-\contentsline {subsubsection}{\numberline {6.1.1}Emissions Scenarios and Socioeconomic Pathways}{15}{subsubsection.6.1.1}%
-\contentsline {subsubsection}{\numberline {6.1.2}Climate-Sensitive Infectious Diseases}{15}{subsubsection.6.1.2}%
-\contentsline {subsubsection}{\numberline {6.1.3}Vulnerability, Preparedness, and Early Warning Systems}{16}{subsubsection.6.1.3}%
-\contentsline {subsection}{\numberline {6.2}Conservation, Migration, and the IPCC AR6 Report}{16}{subsection.6.2}%
-\contentsline {subsubsection}{\numberline {6.2.1}Climate Change and Human Migration}{16}{subsubsection.6.2.1}%
-\contentsline {subsubsection}{\numberline {6.2.2}The Intergovernmental Panel on Climate Change (IPCC) and AR6}{17}{subsubsection.6.2.2}%
+\contentsline {section}{\numberline {3}Climate Change}{7}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Vulnerability, Preparedness, and Early Warning Systems}{8}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Emissions Scenarios and Socioeconomic Pathways}{8}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}IPCC AR6 Report}{8}{subsection.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.1}The Intergovernmental Panel on Climate Change (IPCC) and AR6}{8}{subsubsection.3.3.1}%
+\contentsline {section}{\numberline {4}One Health Surveillance Systems}{9}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Traditional versus One Health Surveillance}{9}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Structures, Modalities, and Evaluation Attributes}{9}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Limitations of Traditional Systems and Web-Based Surveillance}{10}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Laboratory Surveillance Tools and Global Detection Networks}{10}{subsection.4.4}%
+\contentsline {subsubsection}{\numberline {4.4.1}Polymerase Chain Reaction (PCR) and Nucleic Acid Amplification Tests (NAAT)}{10}{subsubsection.4.4.1}%
+\contentsline {subsubsection}{\numberline {4.4.2}Pulsed-Field Gel Electrophoresis (PFGE) and PulseNet}{11}{subsubsection.4.4.2}%
+\contentsline {subsubsection}{\numberline {4.4.3}Whole Genome Sequencing (WGS)}{11}{subsubsection.4.4.3}%
+\contentsline {subsection}{\numberline {4.5}Global Detection Partners and the PREDICT Program}{12}{subsection.4.5}%
+\contentsline {section}{\numberline {5}Infectious Disease}{12}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Viruses with Pandemic Potential and Realization in COVID-19}{12}{subsection.5.1}%
+\contentsline {subsubsection}{\numberline {5.1.1}Agent Characteristics and the Disproportionate Threat of RNA Viruses}{12}{subsubsection.5.1.1}%
+\contentsline {subsubsection}{\numberline {5.1.2}Levels of Human Host Interaction and Determinants of Pandemic Potential}{12}{subsubsection.5.1.2}%
+\contentsline {subsection}{\numberline {5.2}SARS-CoV-2: Origins, Variant Evolution, and Epidemiologic Dynamics}{13}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Vectorborne Diseases}{13}{subsection.5.3}%
+\contentsline {subsubsection}{\numberline {5.3.1}Overview of Arthropod Vectors}{13}{subsubsection.5.3.1}%
+\contentsline {subsubsection}{\numberline {5.3.2}Vectorial Capacity vs.\ Vector Competence}{14}{subsubsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.4}Immunology, Vaccines, and the Health Footprint of a Pandemic}{14}{subsection.5.4}%
+\contentsline {section}{\numberline {6}Antimicrobial Resistance (AMR) and the Global Food Supply}{14}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Origins and Mechanisms of Antimicrobial Resistance}{14}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Human Health Burden, Empty R\&D Pipeline, and COVID-19 Impact}{15}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}One Health Dimensions: Environment and Animal Agriculture}{16}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Policy, Regulation, and Veterinary Stewardship}{16}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}Global Food Production, Diet, and the Anthropocene}{16}{subsection.6.5}%
+\contentsline {subsubsection}{\numberline {6.5.1}Case Study: Leptospirosis and Wild Otters in Southern Chile}{16}{subsubsection.6.5.1}%
 \contentsline {section}{\numberline {7}Case Studies in Zoonotic Viruses}{18}{section.7}%
 \contentsline {subsection}{\numberline {7.1}Case Study 1: Zoonotic Influenza}{18}{subsection.7.1}%
 \contentsline {subsection}{\numberline {7.2}Case Study 2: Ebola Virus Disease (EVD)}{19}{subsection.7.2}%
