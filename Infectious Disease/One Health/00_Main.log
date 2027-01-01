@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  31 DEC 2026 17:30
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  31 DEC 2026 17:57
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -883,26 +883,69 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 
 [7]
 
-[8])
+[8]
 
 [9]
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 76.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 82.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 82.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 82.
 
-[10] (./00_Main.aux)
+Overfull \hbox (10.30862pt too wide) in paragraph at lines 76--84
+[]\OT1/ptm/m/n/10.95 The util-ity of PFGE in out-break in-ves-ti-ga-tions is il-lus-trated by a 2011 mul-ti-state clus-ter of \OT1/ptm/m/it/10.95 Ser-ra-tia marcescens
+ []
+
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 89.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 90.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 91.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 92.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 93.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 98.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 108.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 111.
+) (./1_InfectiousDisease.tex
+
+[10]
+
+[11]
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 46.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 46.
+LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
+(Font)              No change on input line 51.
+)
+
+[12]
+
+[13] (./00_Main.aux)
  ***********
 pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-06-09>
  ***********
 Package rerunfilecheck Info: File `00_Main.out' has not changed.
-(rerunfilecheck)             Checksum: 1EEDCA507B3F4E92328F323C55C5FAB0;6137.
+(rerunfilecheck)             Checksum: 3625C0A40CBB15379BE5EF90836C267E;10069.
  ) 
 Here is how much of TeX's memory you used:
- 25637 strings out of 468532
- 488224 string characters out of 5452771
- 959706 words of memory out of 5000000
- 53771 multiletter control sequences out of 15000+600000
+ 25648 strings out of 468532
+ 488490 string characters out of 5452771
+ 970709 words of memory out of 5000000
+ 53779 multiletter control sequences out of 15000+600000
  702451 words of font info for 114 fonts, out of 8000000 for 9000
  929 hyphenation exceptions out of 8191
  98i,6n,107p,1500b,578s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 00_Main.dvi (11 pages, 59996 bytes).
+Output written on 00_Main.dvi (14 pages, 87528 bytes).

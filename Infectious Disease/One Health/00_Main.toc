@@ -17,3 +17,14 @@
 \contentsline {subsection}{\numberline {3.1}Traditional versus One Health Surveillance}{8}{subsection.3.1}%
 \contentsline {subsection}{\numberline {3.2}Structures, Modalities, and Evaluation Attributes}{8}{subsection.3.2}%
 \contentsline {subsection}{\numberline {3.3}Limitations of Traditional Systems and Web-Based Surveillance}{9}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Laboratory Surveillance Tools and Global Detection Networks}{9}{subsection.3.4}%
+\contentsline {subsubsection}{\numberline {3.4.1}Polymerase Chain Reaction (PCR) and Nucleic Acid Amplification Tests (NAAT)}{9}{subsubsection.3.4.1}%
+\contentsline {subsubsection}{\numberline {3.4.2}Pulsed-Field Gel Electrophoresis (PFGE) and PulseNet}{9}{subsubsection.3.4.2}%
+\contentsline {subsubsection}{\numberline {3.4.3}Whole Genome Sequencing (WGS)}{10}{subsubsection.3.4.3}%
+\contentsline {subsection}{\numberline {3.5}Global Detection Partners and the PREDICT Program}{10}{subsection.3.5}%
+\contentsline {section}{\numberline {4}Infectious Disease}{11}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Viruses with Pandemic Potential and Realization in COVID-19}{11}{subsection.4.1}%
+\contentsline {subsubsection}{\numberline {4.1.1}Agent Characteristics and the Disproportionate Threat of RNA Viruses}{11}{subsubsection.4.1.1}%
+\contentsline {subsubsection}{\numberline {4.1.2}Levels of Human Host Interaction and Determinants of Pandemic Potential}{11}{subsubsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.2}SARS-CoV-2: Origins, Variant Evolution, and Epidemiologic Dynamics}{12}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Immunology, Vaccines, and the Health Footprint of a Pandemic}{12}{subsection.4.3}%

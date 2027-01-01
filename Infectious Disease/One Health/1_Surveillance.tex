@@ -54,3 +54,59 @@ whereas informal sources deliver markedly earlier reporting and capture non-noti
 Prominent web-based platforms spanning human, animal, and plant health include BioCaster, EpiSPIDER, GPHIN, HealthMap, MedISys, and ProMED-mail—alongside specialized systems such as EMPRES-i, WAHID, WDIN, GeoSentinel, and EPPO. 
 Established in 1994 and subsequently integrating resources such as HealthMap, ProMED exemplifies transparent event-based surveillance by scanning both formal and informal sources daily. 
 Emerging digital approaches further augment early warning capabilities through non-traditional data streams, including satellite imagery of hospitals, markets, and parking lots, illness-related web search queries, and crowdsourced observations aggregated from citizen scientists via mobile applications.
+
+
+
+\subsection{Laboratory Surveillance Tools and Global Detection Networks}
+\subsubsection{Polymerase Chain Reaction (PCR) and Nucleic Acid Amplification Tests (NAAT)}
+
+Polymerase chain reaction (PCR), a primary category of nucleic acid amplification tests (NAAT), 
+serves as a foundational diagnostic tool in infectious disease surveillance. 
+Following specimen collection (e.g., via saliva tube or nasal swab), viral RNA is first converted to complementary viral DNA through reverse transcription. 
+Reagents are then added to denature the genetic material into single strands, allowing target-specific primers to anneal and initiate the synthesis of new strands. 
+Repeating this thermal cycling process 20 to 30 times yields millions of copies of the target sequence. 
+While PCR/NAAT enables rapid and sensitive viral identification, it cannot perform subtyping or detailed strain characterization.
+
+\subsubsection{Pulsed-Field Gel Electrophoresis (PFGE) and PulseNet}
+
+Pulsed-field gel electrophoresis (PFGE) is a laboratory method used to generate a DNA ``fingerprint'' for bacterial isolates collected from symptomatic patients, colonized healthy individuals, animals, or environmental sources such as food, water, crops, soil, and surfaces. 
+Bacterial cells harvested from an agar plate are embedded in a mold and chemically lysed to release free DNA; 
+the resulting fragments are loaded into a gel and separated by size under an electric field before being stained and digitally imaged for cross-source comparison.
+
+The utility of PFGE in outbreak investigations is illustrated by a 2011 multistate cluster of \textit{Serratia marcescens} bloodstream infections involving 19 severely ill patients (9 fatal) across six hospitals, 
+all of whom received parenteral nutrition (PN) from a single compounding pharmacy. 
+PFGE demonstrated a match between patient isolates and environmental samples obtained from the pharmacy, 
+pinpointing multiple contamination sites—including a tap water faucet, mixing container, filter, and amino acid solution—and exposing poor compounding practices (Gupta, 2014). 
+At the national level, the CDC established PulseNet in 1996 as a formal surveillance network uniting 83 federal, regional, state, and local laboratories. 
+By sharing PFGE fingerprints for foodborne pathogens, PulseNet holds over 1 million DNA fingerprints (with a record 89,000 submitted in 2015), 
+identifies approximately 1,500 illness clusters annually (including 280 multistate clusters caused by \textit{Salmonella}, \textit{E. coli}, and \textit{Listeria}), tracks roughly 40 clusters weekly, 
+has prompted the recall of 1 billion pounds of contaminated food, and saves an estimated \$507 million each year in medical costs and lost productivity.
+
+\subsubsection{Whole Genome Sequencing (WGS)}
+
+Whole genome sequencing (WGS), or next-generation sequencing, determines the complete order of nucleotide bases (A, T, C, and G) across an organism's genome, offering far greater resolution, specificity, and completeness than either PCR/NAAT or PFGE[cite: 66, 67]. The workflow consists of five sequential steps:
+\begin{enumerate}
+    \item \textit{DNA extraction}: bacterial cells from an agar plate are chemically disrupted and purified to release DNA.
+    \item \textit{DNA shearing}: enzymatic or mechanical methods cut the DNA into short fragments of known length.
+    \item \textit{DNA library preparation}: fragments are amplified via PCR and tagged with molecular barcodes to identify the pathogen of interest.
+    \item \textit{DNA library sequencing}: the library is loaded onto a sequencer to determine the nucleotide sequence of millions of individual fragments (``DNA reads'').
+    \item \textit{DNA sequence analysis}: computational algorithms assemble the reads into a reconstructed genome, which is compared against reference sequence libraries and other outbreak specimens.
+\end{enumerate}
+
+By generating highly precise genomic fingerprints, WGS rapidly confirms whether human, animal, and environmental isolates are epidemiologically linked—even across disparate geographic regions—while excluding non-matched cases. 
+Moreover, WGS enables real-time tracking of pathogen evolution and the emergence of novel variants over the course of outbreaks and pandemics. 
+For example, during a 2020--2021 US \textit{Salmonella} Typhimurium outbreak, WGS linked isolates from 30 human cases across 12 states to an epidemic occurring in wild songbirds. 
+Subsequent targeted surveillance interviews identified direct handling of sick or dead birds and indirect contact with contaminated bird feeders as the source of exposure, 
+with secondary infections also documented in a companion dog and cat (Patel, 2024).
+
+\subsection{Global Detection Partners and the PREDICT Program}
+
+Beyond the CDC, global zoonotic surveillance relies on three major international organizations: 
+the Food and Agriculture Organization of the United Nations (FAO; working across over 130 countries to achieve food security), 
+the World Health Organization (WHO; 194 member countries dedicated to combating disease), and 
+the World Organisation for Animal Health (OIE; 182 member countries). 
+Complementing these institutional frameworks, the \textit{PREDICT} project—part of USAID's Emerging Pandemic Threats (EPT) program, 
+funded by the Global Health Security Agenda, and housed at the UC Davis One Health Institute—was established in 2009 to strengthen global capacity for detecting viruses with pandemic potential. 
+PREDICT enhanced biosecure zoonotic detection capabilities across more than 60 laboratory systems, trained a One Health workforce in over 30 countries, safely tested more than 164,000 animal and human specimens, and discovered 949 novel viruses, including ebolaviruses and coronaviruses. 
+Notably, Bayesian phylogenetic analyses of 630 novel bat coronavirus sequences in China under PREDICT identified key evolutionary hotspots, characterized host-switching dynamics within horseshoe bats (\textit{Rhinolophus} spp.), and 
+provided critical insights into the likely evolutionary origins of SARS-CoV-2 (Latinne et al., 2020).
