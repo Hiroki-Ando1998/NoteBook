@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  1 JAN 2027 16:14
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  1 JAN 2027 16:28
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -791,7 +791,7 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 40.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 62.
+(Font)              No change on input line 60.
 )
 \tf@toc=\write5
 \openout5 = `00_Main.toc'.
@@ -1264,42 +1264,12 @@ Underfull \hbox (badness 2181) in paragraph at lines 85--85
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 27.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 43.
+(Font)              No change on input line 46.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 44.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 44.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 44.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 44.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 45.
-
+(Font)              No change on input line 47.
+) (./1_CaseStudy_Vectorborne.tex
 
 [25]
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 59.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 61.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 61.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 62.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 70.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 70.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 75.
-
-
-[26]
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 90.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 91.
-) (./1_CaseStudy_Vectorborne.tex
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 5.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
@@ -1323,9 +1293,6 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 16.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 16.
-
-
-[27]
 LaTeX Font Info:    Kanji font shape `JY2/mc/b/it' undefined
 (Font)              No change on input line 20.
 LaTeX Font Info:    Font shape `OT1/phv/b/it' in size <10.95> not available
@@ -1335,6 +1302,9 @@ Overfull \hbox (0.80502pt too wide) in paragraph at lines 21--22
 \OT1/ptm/m/n/10.95 spreading mosquito-borne vi-ral dis-ease, ex-hibit-ing a 30-fold in-crease in global in-ci-dence over the past 50 years[cite:
  []
 
+
+
+[26]
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 23.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
@@ -1354,7 +1324,7 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 10.
 
 
-[28]
+[27]
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 14.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
@@ -1367,28 +1337,26 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 21.
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 22.
-LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
-(Font)              No change on input line 33.
 )
 
-[29]
+[28]
 
-[30] (./00_Main.aux)
+[29] (./00_Main.aux)
  ***********
 pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-06-09>
  ***********
 Package rerunfilecheck Info: File `00_Main.out' has not changed.
-(rerunfilecheck)             Checksum: 100C18AE38A7B29CC356389C0CBD4E14;19661.
+(rerunfilecheck)             Checksum: E76D3E5A28C33B64E94178C37145769C;18613.
  ) 
 Here is how much of TeX's memory you used:
- 25734 strings out of 468532
- 490471 string characters out of 5452771
- 982073 words of memory out of 5000000
- 53841 multiletter control sequences out of 15000+600000
+ 25733 strings out of 468532
+ 490455 string characters out of 5452771
+ 981011 words of memory out of 5000000
+ 53840 multiletter control sequences out of 15000+600000
  706081 words of font info for 124 fonts, out of 8000000 for 9000
  929 hyphenation exceptions out of 8191
  98i,11n,107p,1500b,594s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 00_Main.dvi (32 pages, 205860 bytes).
+Output written on 00_Main.dvi (31 pages, 195752 bytes).
