@@ -56,6 +56,38 @@ Transmission dynamics are summarized conceptually through the basic reproduction
 the effective reproduction number ($R_t$), which varies across time, space, and population immunity. 
 Outbreaks subside when $R_t < 1$ and expand when $R_t > 1$, though $R_0$ itself is not a purely biological constant but a function of biological, socio-behavioral, and environmental factors.
 
+
+\section{Vectorborne Diseases}
+
+\subsubsection{Overview of Arthropod Vectors}
+Vectors are arthropods—including insects (mosquitoes, fleas, flies) and arachnids (ticks, mites)—that transmit pathogens through bites. 
+Key vector-pathogen associations include:
+\begin{itemize}
+    \item \textit{Fleas}: Transmit plague (\textit{Yersinia pestis}).
+    \item \textit{Sand flies}: Transmit leishmaniasis (parasite).
+    \item \textit{Ticks}: Transmit Rocky Mountain Spotted Fever (\textit{Rickettsia rickettsii}).
+    \item \textit{Mosquitoes}: Of over 3,200 mosquito species, three genera carry major global disease burdens:
+    \begin{itemize}
+        \item \textit{Anopheles}: 430 known species, of which 70 transmit malaria (parasite).
+        \item \textit{Culex}: Transmit West Nile virus (WNV) and Japanese encephalitis.
+        \item \textit{Aedes} (\textit{Ae.\ aegypti} and \textit{Ae.\ albopictus}): Transmit dengue, Zika, chikungunya, and yellow fever. 
+        Notably, \textit{Ae.\ aegypti} can complete its life cycle in minimal standing water (e.g., a bottle cap), allowing it to flourish in urban environments.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Vectorial Capacity vs.\ Vector Competence}
+Transmission dynamics distinguish between a vector's intrinsic biological capability and ecological transmission potential[cite: 177]:
+\begin{itemize}
+    \item \textit{Vector Competence ($V$)}: A measure of the vector's mechanical or biological capability to acquire, maintain, and transmit a pathogen[cite: 177].
+    \item \textit{Vectorial Capacity ($C$)}: The overall capability for disease transmission from a vector to a host as influenced by behavioral, ecological, and environmental factors (defined as the number of infective bites received daily by a single host)[cite: 177]:
+    \[
+        C = \frac{m a^2 V P^n}{-\ln P}
+    \]
+    where $m$ is the density of vectors relative to hosts, $a$ is the proportion feeding on the host divided by the length of the feeding cycle (days), $V$ is vector competence, $P$ is daily vector survival probability, and $n$ is the extrinsic incubation period (days required for the vector to become infectious after an infected blood meal)[cite: 177].
+\end{itemize}
+
+
+
 \subsection{Immunology, Vaccines, and the Health Footprint of a Pandemic}
 
 Host defense relies on the interplay between 
@@ -70,3 +102,5 @@ the first wave of immediate COVID-19 morbidity, mortality, and post-ICU recovery
 the second wave resulting from resource restrictions on urgent non-COVID conditions; 
 the third wave driven by interrupted care for chronic diseases; and 
 the fourth wave encompassing psychic trauma, mental illness, economic injury, workforce burnout, and post-acute sequelae of COVID-19 (Long COVID/PASC).
+
+
