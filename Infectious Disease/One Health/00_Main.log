@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  1 JAN 2027 12:02
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.00-250202-2.6 (utf8.uptex) (TeX Live 2025) (preloaded format=uplatex 2025.7.3)  1 JAN 2027 12:09
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -839,7 +839,7 @@ LaTeX Font Info:    Font shape `JY2/gt/m/n' will be
 (Font)              scaled to size 11.54663pt on input line 3.
 
 
-[2]) (./1_EcologicalApproach.tex
+[2]) (./1_02_EcologicalApproach.tex
 
 [3]
 LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
@@ -873,7 +873,7 @@ LaTeX Font Info:    Kanji font shape `JY2/mc/m/it' undefined
 (Font)              No change on input line 99.
 
 
-[6]) (./1_Surveillance.tex
+[6]) (./1_03_Surveillance.tex
 
 [7]
 
@@ -1523,15 +1523,15 @@ LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-06-09>
  ***********
 Package rerunfilecheck Info: File `00_Main.out' has not changed.
-(rerunfilecheck)             Checksum: 3D0FBEB9781C8111214DEDFEB024081C;30328.
+(rerunfilecheck)             Checksum: 9B5E8D5C6A4AF36D5D1942D2B65B2A56;30348.
  ) 
 Here is how much of TeX's memory you used:
  25749 strings out of 468532
- 490368 string characters out of 5452771
- 992987 words of memory out of 5000000
+ 490404 string characters out of 5452771
+ 993007 words of memory out of 5000000
  53853 multiletter control sequences out of 15000+600000
  706081 words of font info for 124 fonts, out of 8000000 for 9000
  929 hyphenation exceptions out of 8191
  98i,11n,107p,1500b,640s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 00_Main.dvi (40 pages, 260972 bytes).
+Output written on 00_Main.dvi (40 pages, 261004 bytes).
