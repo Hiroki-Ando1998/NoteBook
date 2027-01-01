@@ -4,94 +4,65 @@
 \contentsline {subsection}{\numberline {1.3}Drivers of Disease Emergence and Re-Emergence}{3}{subsection.1.3}%
 \contentsline {subsection}{\numberline {1.4}Shifting the Paradigm Upstream}{3}{subsection.1.4}%
 \contentsline {section}{\numberline {2}Ecological Perspectives in One Health}{4}{section.2}%
-\contentsline {subsection}{\numberline {2.1}Evolutionary Pathways}{4}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.1}Evolutionary Pathways}{5}{subsection.2.1}%
 \contentsline {subsection}{\numberline {2.2}Commensal Species and Relay Hosts}{5}{subsection.2.2}%
-\contentsline {subsection}{\numberline {2.3}Population Growth, Urbanization, and Globalized Agriculture}{5}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.3}Population Growth, Urbanization, and Globalized Agriculture}{6}{subsection.2.3}%
 \contentsline {subsection}{\numberline {2.4}Wildlife Conservation and Biodiversity in Disease Ecology}{6}{subsection.2.4}%
-\contentsline {subsection}{\numberline {2.5}Field and Theoretical Methods: Capture--Mark--Recapture and Biogeography}{6}{subsection.2.5}%
+\contentsline {subsection}{\numberline {2.5}Field and Theoretical Methods: Capture--Mark--Recapture and Biogeography}{7}{subsection.2.5}%
 \contentsline {section}{\numberline {3}Climate Change}{7}{section.3}%
 \contentsline {subsection}{\numberline {3.1}Vulnerability, Preparedness, and Early Warning Systems}{8}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Emissions Scenarios and Socioeconomic Pathways}{8}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}IPCC AR6 Report}{8}{subsection.3.3}%
-\contentsline {subsubsection}{\numberline {3.3.1}The Intergovernmental Panel on Climate Change (IPCC) and AR6}{8}{subsubsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.2}Emissions Scenarios and Socioeconomic Pathways}{9}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}IPCC AR6 Report}{9}{subsection.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.1}The Intergovernmental Panel on Climate Change (IPCC) and AR6}{9}{subsubsection.3.3.1}%
 \contentsline {section}{\numberline {4}One Health Surveillance Systems}{9}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Traditional versus One Health Surveillance}{9}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Structures, Modalities, and Evaluation Attributes}{9}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.1}Traditional versus One Health Surveillance}{10}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Structures, Modalities, and Evaluation Attributes}{10}{subsection.4.2}%
 \contentsline {subsection}{\numberline {4.3}Limitations of Traditional Systems and Web-Based Surveillance}{10}{subsection.4.3}%
-\contentsline {subsection}{\numberline {4.4}Laboratory Surveillance Tools and Global Detection Networks}{10}{subsection.4.4}%
-\contentsline {subsubsection}{\numberline {4.4.1}Polymerase Chain Reaction (PCR) and Nucleic Acid Amplification Tests (NAAT)}{10}{subsubsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4}Laboratory Surveillance Tools and Global Detection Networks}{11}{subsection.4.4}%
+\contentsline {subsubsection}{\numberline {4.4.1}Polymerase Chain Reaction (PCR) and Nucleic Acid Amplification Tests (NAAT)}{11}{subsubsection.4.4.1}%
 \contentsline {subsubsection}{\numberline {4.4.2}Pulsed-Field Gel Electrophoresis (PFGE) and PulseNet}{11}{subsubsection.4.4.2}%
 \contentsline {subsubsection}{\numberline {4.4.3}Whole Genome Sequencing (WGS)}{11}{subsubsection.4.4.3}%
 \contentsline {subsection}{\numberline {4.5}Global Detection Partners and the PREDICT Program}{12}{subsection.4.5}%
-\contentsline {section}{\numberline {5}Infectious Disease}{12}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Viruses with Pandemic Potential and Realization in COVID-19}{12}{subsection.5.1}%
-\contentsline {subsubsection}{\numberline {5.1.1}Agent Characteristics and the Disproportionate Threat of RNA Viruses}{12}{subsubsection.5.1.1}%
-\contentsline {subsubsection}{\numberline {5.1.2}Levels of Human Host Interaction and Determinants of Pandemic Potential}{12}{subsubsection.5.1.2}%
-\contentsline {subsection}{\numberline {5.2}SARS-CoV-2: Origins, Variant Evolution, and Epidemiologic Dynamics}{13}{subsection.5.2}%
-\contentsline {subsection}{\numberline {5.3}Vectorborne Diseases}{13}{subsection.5.3}%
-\contentsline {subsubsection}{\numberline {5.3.1}Overview of Arthropod Vectors}{13}{subsubsection.5.3.1}%
-\contentsline {subsubsection}{\numberline {5.3.2}Vectorial Capacity vs.\ Vector Competence}{14}{subsubsection.5.3.2}%
-\contentsline {subsection}{\numberline {5.4}Immunology, Vaccines, and the Health Footprint of a Pandemic}{14}{subsection.5.4}%
-\contentsline {section}{\numberline {6}Antimicrobial Resistance (AMR) and the Global Food Supply}{14}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Origins and Mechanisms of Antimicrobial Resistance}{14}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Human Health Burden, Empty R\&D Pipeline, and COVID-19 Impact}{15}{subsection.6.2}%
-\contentsline {subsection}{\numberline {6.3}One Health Dimensions: Environment and Animal Agriculture}{16}{subsection.6.3}%
-\contentsline {subsection}{\numberline {6.4}Policy, Regulation, and Veterinary Stewardship}{16}{subsection.6.4}%
-\contentsline {subsection}{\numberline {6.5}Global Food Production, Diet, and the Anthropocene}{16}{subsection.6.5}%
-\contentsline {subsubsection}{\numberline {6.5.1}Case Study: Leptospirosis and Wild Otters in Southern Chile}{16}{subsubsection.6.5.1}%
-\contentsline {section}{\numberline {7}Case Studies in Zoonotic Viruses}{18}{section.7}%
-\contentsline {subsection}{\numberline {7.1}Case Study 1: Zoonotic Influenza}{18}{subsection.7.1}%
-\contentsline {subsection}{\numberline {7.2}Case Study 2: Ebola Virus Disease (EVD)}{19}{subsection.7.2}%
-\contentsline {subsection}{\numberline {7.3}Case Study 3: Vectorborne Diseases}{20}{subsection.7.3}%
-\contentsline {subsubsection}{\numberline {7.3.1}West Nile Virus (WNV): Catalyst for One Health}{20}{subsubsection.7.3.1}%
-\contentsline {subsubsection}{\numberline {7.3.2}Zika Virus}{20}{subsubsection.7.3.2}%
-\contentsline {subsubsection}{\numberline {7.3.3}Dengue Virus and \textit {Wolbachia} Biocontrol}{21}{subsubsection.7.3.3}%
-\contentsline {subsubsection}{\numberline {7.3.4}Rift Valley Fever (RVF)}{21}{subsubsection.7.3.4}%
-\contentsline {subsubsection}{\numberline {7.3.5}Integrated Vector Control Strategies}{21}{subsubsection.7.3.5}%
-\contentsline {subsection}{\numberline {7.4}Case Study 4: Environmental pathogens}{21}{subsection.7.4}%
-\contentsline {subsubsection}{\numberline {7.4.1}White-Nose Syndrome (WNS) in Bats}{21}{subsubsection.7.4.1}%
-\contentsline {subsubsection}{\numberline {7.4.2}Valley Fever (Coccidioidomycosis)}{22}{subsubsection.7.4.2}%
-\contentsline {subsubsection}{\numberline {7.4.3}Introduction to Antimicrobial Resistance (AMR)}{22}{subsubsection.7.4.3}%
-\contentsline {section}{\numberline {8}The One Health Paradigm in Food Safety}{23}{section.8}%
-\contentsline {subsection}{\numberline {8.1}Globalization, Trade, and Drivers of Changing Epidemiology}{23}{subsection.8.1}%
-\contentsline {subsection}{\numberline {8.2}International Governance, Risk Analysis, and Surveillance}{24}{subsection.8.2}%
-\contentsline {subsubsection}{\numberline {8.2.1}International Trade Standards and Organizations}{24}{subsubsection.8.2.1}%
-\contentsline {subsubsection}{\numberline {8.2.2}HACCP and Microbiological Risk Assessment}{24}{subsubsection.8.2.2}%
-\contentsline {subsubsection}{\numberline {8.2.3}Molecular Surveillance Networks}{25}{subsubsection.8.2.3}%
-\contentsline {subsection}{\numberline {8.3}Antimicrobial Resistance (AMR): A One Health Crisis}{25}{subsection.8.3}%
-\contentsline {subsubsection}{\numberline {8.3.1}Global Consumption and Inappropriate Use}{25}{subsubsection.8.3.1}%
-\contentsline {subsection}{\numberline {8.4}Environmental Reservoirs and the Global Resistome}{26}{subsection.8.4}%
-\contentsline {subsection}{\numberline {8.5}Integrated Surveillance: WHO AGISAR Guidelines}{26}{subsection.8.5}%
-\contentsline {subsection}{\numberline {8.6}Preharvest Food Safety: \textit {Salmonella enterica} Ecology}{26}{subsection.8.6}%
-\contentsline {subsubsection}{\numberline {8.6.1}Human--Animal Domain Interface}{26}{subsubsection.8.6.1}%
-\contentsline {subsubsection}{\numberline {8.6.2}Environmental and Plant Domain Interface}{27}{subsubsection.8.6.2}%
-\contentsline {subsection}{\numberline {8.7}Case Study: The 2011 European \textit {E. coli} O104:H4 Outbreak}{27}{subsection.8.7}%
-\contentsline {section}{\numberline {9}West Nile Virus}{28}{section.9}%
-\contentsline {subsection}{\numberline {9.1}The 1999 North American Invasion and Wildlife Impacts}{28}{subsection.9.1}%
-\contentsline {subsection}{\numberline {9.2}Globalization, Propagule Pressure, and Zoonotic Emergence}{28}{subsection.9.2}%
-\contentsline {subsubsection}{\numberline {9.2.1}Drivers of Emergence and Introduction Pathways}{28}{subsubsection.9.2.1}%
-\contentsline {subsection}{\numberline {9.3}Ecology of Transmission: Vectors, Hosts, and Land Use}{29}{subsection.9.3}%
-\contentsline {subsubsection}{\numberline {9.3.1}Native vs. North American Vector Ecology}{29}{subsubsection.9.3.1}%
-\contentsline {subsubsection}{\numberline {9.3.2}Host Feeding Patterns and the ``American Robin'' Phenomenon}{29}{subsubsection.9.3.2}%
-\contentsline {subsubsection}{\numberline {9.3.3}Urbanization and Agricultural Gradients}{29}{subsubsection.9.3.3}%
-\contentsline {subsection}{\numberline {9.4}Viral Evolution and Coevolutionary Dynamics}{30}{subsection.9.4}%
-\contentsline {subsection}{\numberline {9.5}The ``One World, One Health'' Veterinary and Public Health Framework}{30}{subsection.9.5}%
-\contentsline {subsection}{\numberline {9.6}Case Study: Evaluating One Health Implementation in Northern Italy (2016)}{30}{subsection.9.6}%
-\contentsline {subsection}{\numberline {9.7}Architecture of the Integrated Surveillance System}{30}{subsection.9.7}%
-\contentsline {subsection}{\numberline {9.8}NEOH Quantitative Evaluation Scores (0 = None, 1 = Perfect)}{31}{subsection.9.8}%
-\contentsline {subsection}{\numberline {9.9}Unanswered Questions and Doctoral Research Agenda}{32}{subsection.9.9}%
-\contentsline {section}{\numberline {10}Virology, Reservoirs, and Transmission Dynamics}{32}{section.10}%
-\contentsline {subsection}{\numberline {10.1}Zoonotic Spillover and Sylvatic Ecology}{32}{subsection.10.1}%
-\contentsline {subsection}{\numberline {10.2}Secondary Human-to-Human Transmission}{32}{subsection.10.2}%
-\contentsline {subsection}{\numberline {10.3}The Tenth EVD Outbreak in Eastern DRC (2018--2019)}{33}{subsection.10.3}%
-\contentsline {subsubsection}{\numberline {10.3.1}Epidemiological Metrics and Containment Package}{33}{subsubsection.10.3.1}%
-\contentsline {subsubsection}{\numberline {10.3.2}Structural Limitations in a Conflict Zone}{33}{subsubsection.10.3.2}%
-\contentsline {subsection}{\numberline {10.4}Operationalizing One Health in EVD Control}{34}{subsection.10.4}%
-\contentsline {subsubsection}{\numberline {10.4.1}Lessons from West Africa and Uganda}{34}{subsubsection.10.4.1}%
-\contentsline {subsection}{\numberline {10.5}The Kampala Manifesto: Community-Based One Health}{34}{subsection.10.5}%
-\contentsline {subsubsection}{\numberline {10.5.1}The Ebola: Intensified Preparedness Programme (IPP)}{34}{subsubsection.10.5.1}%
-\contentsline {subsubsection}{\numberline {10.5.2}Core Paradigm Shifts of the Kampala Manifesto}{35}{subsubsection.10.5.2}%
-\contentsline {subsection}{\numberline {10.6}Public Health Strategies for Optimal Community Participation}{35}{subsection.10.6}%
-\contentsline {subsubsection}{\numberline {10.6.1}Community-Level Risk Behaviors and Drivers}{35}{subsubsection.10.6.1}%
-\contentsline {subsubsection}{\numberline {10.6.2}Culturally Sensitive Interventions and Innovations}{36}{subsubsection.10.6.2}%
-\contentsline {subsection}{\numberline {10.7}Synthesis for Doctoral Research}{36}{subsection.10.7}%
+\contentsline {section}{\numberline {5}Infectious Disease}{13}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Agent Characteristics and the Disproportionate Threat of RNA Viruses}{13}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Levels of Human Host Interaction and Determinants of Pandemic Potential}{13}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Immunology, Vaccines, and the Health Footprint of a Pandemic}{13}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Vectorborne Diseases}{14}{subsection.5.4}%
+\contentsline {subsubsection}{\numberline {5.4.1}Overview of Arthropod Vectors}{14}{subsubsection.5.4.1}%
+\contentsline {section}{\numberline {6}Waterborne and Foodborne Diseases}{14}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Antimicrobial Resistance (AMR)}{15}{subsection.6.1}%
+\contentsline {subsubsection}{\numberline {6.1.1}Origins and Mechanisms of Antimicrobial Resistance}{15}{subsubsection.6.1.1}%
+\contentsline {subsubsection}{\numberline {6.1.2}Environmental Reservoirs and the Global Resistome}{16}{subsubsection.6.1.2}%
+\contentsline {subsubsection}{\numberline {6.1.3}COVID-19 Impact on Antimicrobial Resistance}{16}{subsubsection.6.1.3}%
+\contentsline {subsubsection}{\numberline {6.1.4}Policy, Regulation, and Veterinary Stewardship}{16}{subsubsection.6.1.4}%
+\contentsline {subsubsection}{\numberline {6.1.5}Global Food Production, Diet, and the Anthropocene}{17}{subsubsection.6.1.5}%
+\contentsline {subsection}{\numberline {6.2}\textit {Salmonella enterica}}{17}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}\textit {E. coli} O104:H4 Outbreak}{17}{subsection.6.3}%
+\contentsline {section}{\numberline {7}Vector-borne Diseases}{18}{section.7}%
+\contentsline {subsection}{\numberline {7.1}West Nile Virus}{18}{subsection.7.1}%
+\contentsline {subsubsection}{\numberline {7.1.1}Ecology of Transmission: Vectors, Hosts, and Land Use}{19}{subsubsection.7.1.1}%
+\contentsline {subsubsection}{\numberline {7.1.2}Host Feeding Patterns and the ``American Robin'' Phenomenon}{19}{subsubsection.7.1.2}%
+\contentsline {subsubsection}{\numberline {7.1.3}Viral Evolution and Coevolutionary Dynamics}{20}{subsubsection.7.1.3}%
+\contentsline {subsubsection}{\numberline {7.1.4}The ``One World, One Health'' Veterinary and Integrated Surveillance System}{20}{subsubsection.7.1.4}%
+\contentsline {subsubsection}{\numberline {7.1.5}NEOH Quantitative Evaluation Scores (0 = None, 1 = Perfect)}{21}{subsubsection.7.1.5}%
+\contentsline {section}{\numberline {8}Public Health Concerted Infectious Diseases}{21}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Ebola Virus Disease (EVD)}{21}{subsection.8.1}%
+\contentsline {subsubsection}{\numberline {8.1.1}The Tenth EVD Outbreak in Eastern DRC (2018--2019)}{22}{subsubsection.8.1.1}%
+\contentsline {subsubsection}{\numberline {8.1.2}Operationalizing One Health in EVD Control}{23}{subsubsection.8.1.2}%
+\contentsline {subsubsection}{\numberline {8.1.3}The Ebola: Intensified Preparedness Programme (IPP)}{23}{subsubsection.8.1.3}%
+\contentsline {subsubsection}{\numberline {8.1.4}Public Health Strategies for Optimal Community Participation}{23}{subsubsection.8.1.4}%
+\contentsline {section}{\numberline {9}Case Studies in Zoonotic Viruses}{24}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Case Study 1: Zoonotic Influenza}{24}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}Case Study 2: Ebola Virus Disease (EVD)}{25}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}SARS-CoV-2: Origins, Variant Evolution, and Epidemiologic Dynamics}{26}{subsection.9.3}%
+\contentsline {subsubsection}{\numberline {9.3.1}Case Study: Leptospirosis and Wild Otters in Southern Chile}{27}{subsubsection.9.3.1}%
+\contentsline {subsection}{\numberline {9.4}Case Study 3: Vectorborne Diseases}{27}{subsection.9.4}%
+\contentsline {subsubsection}{\numberline {9.4.1}West Nile Virus (WNV): Catalyst for One Health}{27}{subsubsection.9.4.1}%
+\contentsline {subsubsection}{\numberline {9.4.2}Zika Virus}{27}{subsubsection.9.4.2}%
+\contentsline {subsubsection}{\numberline {9.4.3}Dengue Virus and \textit {Wolbachia} Biocontrol}{28}{subsubsection.9.4.3}%
+\contentsline {subsubsection}{\numberline {9.4.4}Rift Valley Fever (RVF)}{28}{subsubsection.9.4.4}%
+\contentsline {subsubsection}{\numberline {9.4.5}Integrated Vector Control Strategies}{28}{subsubsection.9.4.5}%
+\contentsline {subsection}{\numberline {9.5}Case Study 4: Environmental pathogens}{29}{subsection.9.5}%
+\contentsline {subsubsection}{\numberline {9.5.1}White-Nose Syndrome (WNS) in Bats}{29}{subsubsection.9.5.1}%
+\contentsline {subsubsection}{\numberline {9.5.2}Valley Fever (Coccidioidomycosis)}{29}{subsubsection.9.5.2}%
+\contentsline {subsubsection}{\numberline {9.5.3}Introduction to Antimicrobial Resistance (AMR)}{29}{subsubsection.9.5.3}%
